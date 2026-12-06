@@ -134,9 +134,9 @@
       "family": "Seed-Coder",
       "params": "8B",
       "tasks": 736,
-      "status": "running",
-      "status_note_zh": "Stage 04 +RLVR (GRPO) 正在 Colab L4 上运行中",
-      "status_note_en": "Stage 04 +RLVR (GRPO) currently running on Colab L4",
+      "status": "done",
+      "status_note_zh": "736 题全四阶段已收官 · 5/5 Layer-5 质量门禁 PASS（0 泄露）",
+      "status_note_en": "All 4 stages (736 tasks) complete · 5/5 Layer-5 QA gates PASS (0 leaks)",
       "accent": "#2563EB",
       "accent_dark": "#5B9BFF",
       "stages": [
@@ -152,9 +152,9 @@
           "compiled": 42,
           "strict_compiled": 32,
           "by_benchmark": {
-            "humaneval": { "pass_at_1": 6.49, "compile_at_1": null, "strict_compile_at_1": null },
-            "mbpp": { "pass_at_1": 2.82, "compile_at_1": null, "strict_compile_at_1": null },
-            "mceval_hard": { "pass_at_1": 1.76, "compile_at_1": null, "strict_compile_at_1": null }
+            "humaneval": { "pass_at_1": 6.49, "compile_at_1": 9.09, "strict_compile_at_1": 8.44 },
+            "mbpp": { "pass_at_1": 2.82, "compile_at_1": 4.51, "strict_compile_at_1": 2.25 },
+            "mceval_hard": { "pass_at_1": 1.76, "compile_at_1": 5.29, "strict_compile_at_1": 4.85 }
           }
         },
         {
@@ -170,7 +170,11 @@
           "solved": 32,
           "compiled": 48,
           "strict_compiled": 8,
-          "by_benchmark": null
+          "by_benchmark": {
+            "humaneval": { "pass_at_1": 14.29, "compile_at_1": 16.23, "strict_compile_at_1": 1.95 },
+            "mbpp": { "pass_at_1": 1.13, "compile_at_1": 2.82, "strict_compile_at_1": 0.85 },
+            "mceval_hard": { "pass_at_1": 2.64, "compile_at_1": 5.73, "strict_compile_at_1": 0.88 }
+          }
         },
         {
           "stage": "plus_sft",
@@ -194,17 +198,21 @@
         {
           "stage": "plus_rlvr",
           "label": "+RLVR",
-          "status": "running",
-          "note_zh": "GRPO 24 steps 运行中 · 结果待写入",
-          "note_en": "GRPO 24 steps running · Pending",
-          "val_ppl": null,
-          "compile_at_1": null,
-          "strict_compile_at_1": null,
-          "pass_at_1": null,
-          "solved": null,
-          "compiled": null,
-          "strict_compiled": null,
-          "by_benchmark": null
+          "status": "done",
+          "note_zh": "GRPO 24 steps · 192 次 Wasm 沙箱验证",
+          "note_en": "GRPO 24 steps · 192 Wasm sandbox rollouts",
+          "val_ppl": 1.279,
+          "compile_at_1": 64.67,
+          "strict_compile_at_1": 61.41,
+          "pass_at_1": 41.03,
+          "solved": 302,
+          "compiled": 476,
+          "strict_compiled": 452,
+          "by_benchmark": {
+            "humaneval": { "pass_at_1": 48.70, "compile_at_1": 68.18, "strict_compile_at_1": 66.23 },
+            "mbpp": { "pass_at_1": 52.39, "compile_at_1": 75.49, "strict_compile_at_1": 73.52 },
+            "mceval_hard": { "pass_at_1": 18.06, "compile_at_1": 45.37, "strict_compile_at_1": 39.21 }
+          }
         }
       ]
     },
@@ -387,10 +395,10 @@
       "kind": "baseline"
     },
     {
-      "label_zh": "Seed-Coder-8B +CPT +SFT (本实验 · 8.2% CPT + 0.44 轮 SFT)",
-      "label_en": "Seed-Coder-8B +CPT +SFT (Ours · Partial Epoch LoRA r=16)",
+      "label_zh": "Seed-Coder-8B +CPT +SFT +RLVR (本实验 · 8.2% CPT + 0.44 轮 SFT + 24 步 RLVR)",
+      "label_en": "Seed-Coder-8B +CPT +SFT +RLVR (Ours · Partial Epoch LoRA r=16)",
       "model_tag": "8B LoRA",
-      "mceval_hard": 15.42,
+      "mceval_hard": 18.06,
       "kind": "ours"
     },
     {

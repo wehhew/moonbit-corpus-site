@@ -136,9 +136,9 @@ const FALLBACK_DATA = {
       family: "Seed-Coder",
       params: "8B",
       tasks: 736,
-      status: "running",
-      status_note_zh: "Stage 04 +RLVR (GRPO) 正在 Colab L4 上运行中",
-      status_note_en: "Stage 04 +RLVR (GRPO) currently running on Colab L4",
+      status: "done",
+      status_note_zh: "736 题全四阶段已收官 · 5/5 Layer-5 质量门禁 PASS（0 泄露）",
+      status_note_en: "All 4 stages (736 tasks) complete · 5/5 Layer-5 QA gates PASS (0 leaks)",
       accent: "#2563EB",
       accent_dark: "#5B9BFF",
       stages: [
@@ -154,9 +154,9 @@ const FALLBACK_DATA = {
           compiled: 42,
           strict_compiled: 32,
           by_benchmark: {
-            humaneval: { pass_at_1: 6.49, compile_at_1: null, strict_compile_at_1: null },
-            mbpp: { pass_at_1: 2.82, compile_at_1: null, strict_compile_at_1: null },
-            mceval_hard: { pass_at_1: 1.76, compile_at_1: null, strict_compile_at_1: null },
+            humaneval: { pass_at_1: 6.49, compile_at_1: 9.09, strict_compile_at_1: 8.44 },
+            mbpp: { pass_at_1: 2.82, compile_at_1: 4.51, strict_compile_at_1: 2.25 },
+            mceval_hard: { pass_at_1: 1.76, compile_at_1: 5.29, strict_compile_at_1: 4.85 },
           },
         },
         {
@@ -172,7 +172,11 @@ const FALLBACK_DATA = {
           solved: 32,
           compiled: 48,
           strict_compiled: 8,
-          by_benchmark: null,
+          by_benchmark: {
+            humaneval: { pass_at_1: 14.29, compile_at_1: 16.23, strict_compile_at_1: 1.95 },
+            mbpp: { pass_at_1: 1.13, compile_at_1: 2.82, strict_compile_at_1: 0.85 },
+            mceval_hard: { pass_at_1: 2.64, compile_at_1: 5.73, strict_compile_at_1: 0.88 },
+          },
         },
         {
           stage: "plus_sft",
@@ -196,17 +200,21 @@ const FALLBACK_DATA = {
         {
           stage: "plus_rlvr",
           label: "+RLVR",
-          status: "running",
-          note_zh: "GRPO 24 steps 运行中 · 结果待写入",
-          note_en: "GRPO 24 steps running · Pending",
-          val_ppl: null,
-          compile_at_1: null,
-          strict_compile_at_1: null,
-          pass_at_1: null,
-          solved: null,
-          compiled: null,
-          strict_compiled: null,
-          by_benchmark: null,
+          status: "done",
+          note_zh: "GRPO 24 steps · 192 次 Wasm 沙箱验证",
+          note_en: "GRPO 24 steps · 192 Wasm sandbox rollouts",
+          val_ppl: 1.279,
+          compile_at_1: 64.67,
+          strict_compile_at_1: 61.41,
+          pass_at_1: 41.03,
+          solved: 302,
+          compiled: 476,
+          strict_compiled: 452,
+          by_benchmark: {
+            humaneval: { pass_at_1: 48.7, compile_at_1: 68.18, strict_compile_at_1: 66.23 },
+            mbpp: { pass_at_1: 52.39, compile_at_1: 75.49, strict_compile_at_1: 73.52 },
+            mceval_hard: { pass_at_1: 18.06, compile_at_1: 45.37, strict_compile_at_1: 39.21 },
+          },
         },
       ],
     },
@@ -389,10 +397,10 @@ const FALLBACK_DATA = {
       kind: "baseline",
     },
     {
-      label_zh: "Seed-Coder-8B +CPT +SFT (本实验 · 8.2% CPT + 0.44 轮 SFT)",
-      label_en: "Seed-Coder-8B +CPT +SFT (Ours · Partial Epoch LoRA r=16)",
+      label_zh: "Seed-Coder-8B +CPT +SFT +RLVR (本实验 · 8.2% CPT + 0.44 轮 SFT + 24 步 RLVR)",
+      label_en: "Seed-Coder-8B +CPT +SFT +RLVR (Ours · Partial Epoch LoRA r=16)",
       model_tag: "8B LoRA",
-      mceval_hard: 15.42,
+      mceval_hard: 18.06,
       kind: "ours",
     },
     {
@@ -411,11 +419,12 @@ const I18N = {
     nav_breakdown: "分题集拆解",
     nav_corpus: "语料结构",
     nav_pipeline: "五阶段流程",
-    hero_live_eyebrow: "LIVE VERIFICATION · 736 LOCKED HOLDOUTS",
+    nav_sponsor: "赞助算力",
+    hero_live_eyebrow: "OPEN-SOURCE RELEASE · 736 LOCKED HOLDOUTS",
     hero_title_html:
       '经编译器与 Wasm 沙箱静态验证的<br class="hero-br" /><span class="brand-accent">MoonBit 1.0</span> 大模型训练语料',
     hero_subtitle:
-      "覆盖继续预训练（CPT）、零警告微调（SFT）与可验证强化学习（RLVR）。全量语料已通过 Stage-6 静态门禁，当前正在 736 道锁定保留题上以原生 BF16 进行双模型代理实测。",
+      "覆盖继续预训练（CPT）、零警告微调（SFT）与可验证强化学习（RLVR）。全量语料已通过 Stage-6 静态门禁，Seed-Coder-8B-Base 736 题全四阶段已收官（pass@1 3.26% → 41.03%，12.59×）。",
     sec_bench_eyebrow: "01 / 4-STAGE PROXY ABLATION",
     sec_bench_title: "双模型四阶段实测看板（736 题全量）",
     sec_bench_desc:
@@ -424,16 +433,16 @@ const I18N = {
     sec_break_title: "分题集实测拆解 & 外部论文基准对照",
     sec_break_desc:
       "HumanEval（154 题）、MBPP（355 题）与 McEval-Hard（227 题）全部采用确定性贪婪解码一次盲写（@1，零编译器重试），在真机 Wasm 沙箱中执行完整单元测试。",
-    card_seed_break_title: "Seed-Coder-8B-Base 分题集跃升（Baseline → +SFT）",
-    card_seed_break_sub: "仅喂入 8.2% CPT（3.93M tok）+ 0.44 轮 SFT，三大评测集均录得大幅绝对跃升。",
+    card_seed_break_title: "Seed-Coder-8B-Base 分题集跃升（Baseline → +RLVR）",
+    card_seed_break_sub: "仅喂入 8.2% CPT（3.93M tok）+ 0.44 轮 SFT + 24 步 RLVR，三大评测集均录得大幅绝对跃升。",
     card_ext_ref_title: "McEval-Hard 难题横向参照（对比 IEEE TSE 官方论文）",
     card_ext_ref_sub: "参照《No Resource, No Benchmarks, No Problem?》公布的 MoonBit McEval-Hard pass@1 水平（统一 0%–30% 标尺）。",
     sec_corpus_eyebrow: "03 / VERIFIED CORPUS ANATOMY",
     sec_corpus_title: "全量 v1 语料组成与 Stage-6 静态质量门禁",
     sec_corpus_desc:
-      "覆盖 mooncakes.io 全量 4,106 个模块、官方仓与 339 个社区仓；经物理 LICENSE/SPDX 门控后 ~3,320 个宽容许可模块入库。静态编译、去重与 Wasm 探针门禁已全部通过，Layer-5 双模型代理实测进行中。",
+      "覆盖 mooncakes.io 全量 4,106 个模块、官方仓与 339 个社区仓；经物理 LICENSE/SPDX 门控后 ~3,320 个宽容许可模块入库。Stage-6 静态编译、去重与 Wasm 探针门禁及 Seed-Coder-8B Layer-5 全部 5 项门禁均已通过。",
     qa_ledger_title: "STAGE-6 STATIC AUDIT LEDGER",
-    qa_ledger_status: "6 / 6 STATIC GATES PASSED · LAYER-5 PROXY LIVE",
+    qa_ledger_status: "6 / 6 STATIC GATES PASSED · SEED-8B 5 / 5 LAYER-5 PASS",
     sec_pipe_eyebrow: "04 / END-TO-END VERIFICATION",
     sec_pipe_title: "五阶段验证流程与当前实时进度",
     sec_pipe_desc:
@@ -451,20 +460,21 @@ const I18N = {
     th_pass: "pass@1 (Δ vs Base)",
     th_solved: "一次通过",
     partial_note:
-      "<strong>说明（为何仍远未达语料上限）：</strong>当前 Colab L4 代理验证每模型仅跑 <code>CPT 120 steps (3.93M / 47.63M tok = 8.2%)</code> + <code>SFT 200 steps (0.44 epoch)</code> + <code>LoRA r=16</code>，且评测采用单次无反馈盲写（<code>max_new_tokens=512</code>）。跑满全量 epoch 或切换 32B 基座后仍有显著上升空间。",
+      "<strong>说明（为何仍远未达语料上限）：</strong>当前 Colab L4 代理验证每模型仅跑 <code>CPT 120 steps (3.93M / 47.63M tok = 8.2%)</code> + <code>SFT 200 steps (0.44 epoch)</code> + <code>RLVR 24 steps</code>（<code>LoRA r=16</code>），且评测采用单次无反馈盲写（<code>max_new_tokens=512</code>）。跑满全量 epoch 或切换 32B 基座后仍有显著上升空间。",
     ext_ref_note:
-      "<strong>解读：</strong>前沿通用模型裸跑 MoonBit McEval-Hard 仅 ~0–1%，官方论文用 4 倍参数量的 <code>Qwen2.5-Coder-32B</code> 做 CPT 达到 ~25.86%；本实验仅用 <strong>8B LoRA (r=16)</strong> 喂入 8.2% CPT + 0.44 轮 SFT 即从 1.76% 跃升至 <strong>15.42%（8.75×）</strong>。",
+      "<strong>解读：</strong>前沿通用模型裸跑 MoonBit McEval-Hard 仅 ~0–1%，官方论文用 4 倍参数量的 <code>Qwen2.5-Coder-32B</code> 做 CPT 达到 ~25.86%；本实验仅用 <strong>8B LoRA (r=16)</strong> 喂入 8.2% CPT + 0.44 轮 SFT + 24 步 RLVR 即从 1.76% 跃升至 <strong>18.06%（10.26×）</strong>。",
   },
   en: {
     nav_benchmarks: "Benchmarks",
     nav_breakdown: "Breakdown",
     nav_corpus: "Corpus",
     nav_pipeline: "Pipeline",
-    hero_live_eyebrow: "LIVE VERIFICATION · 736 LOCKED HOLDOUTS",
+    nav_sponsor: "Sponsor Compute",
+    hero_live_eyebrow: "OPEN-SOURCE RELEASE · 736 LOCKED HOLDOUTS",
     hero_title_html:
       'Compiler- &amp; Wasm-Verified<br class="hero-br" /> <span class="brand-accent">MoonBit 1.0</span> LLM Training Corpus',
     hero_subtitle:
-      "End-to-end CPT, zero-warning SFT, and verifiable RLVR corpus suite. Stage-6 static compiler & sandbox QA passed; live dual-model BF16 proxy verification is running across 736 locked holdout tasks.",
+      "End-to-end CPT, zero-warning SFT, and verifiable RLVR corpus suite. Stage-6 static QA passed and Seed-Coder-8B-Base completed all 4 stages across 736 locked holdout tasks (pass@1 3.26% → 41.03%, 12.59×).",
     sec_bench_eyebrow: "01 / 4-STAGE PROXY ABLATION",
     sec_bench_title: "Dual-Model 4-Stage Evaluation Dashboard (736 Tasks)",
     sec_bench_desc:
@@ -473,16 +483,16 @@ const I18N = {
     sec_break_title: "Per-Benchmark Breakdown & Literature Reference",
     sec_break_desc:
       "HumanEval (154), MBPP (355), and McEval-Hard (227) are all evaluated with deterministic greedy decoding (@1, zero compiler retries) inside a real MoonBit 1.0 + Wasm sandbox.",
-    card_seed_break_title: "Seed-Coder-8B-Base Per-Benchmark Leap (Baseline → +SFT)",
-    card_seed_break_sub: "Substantial absolute gains across all three suites with only 8.2% CPT + 0.44 epoch SFT fed.",
+    card_seed_break_title: "Seed-Coder-8B-Base Per-Benchmark Leap (Baseline → +RLVR)",
+    card_seed_break_sub: "Substantial absolute gains across all three suites with only 8.2% CPT + 0.44 epoch SFT + 24 RLVR steps.",
     card_ext_ref_title: "McEval-Hard Comparison vs Published IEEE TSE Benchmark",
     card_ext_ref_sub: "Contextualized against published MoonBit McEval-Hard pass@1 scores (unified 0%–30% scale).",
     sec_corpus_eyebrow: "03 / VERIFIED CORPUS ANATOMY",
     sec_corpus_title: "Full-Scale v1 Corpus & Stage-6 Static QA Ledger",
     sec_corpus_desc:
-      "Harvested from 4,106 mooncakes.io modules, official repos, and 339 community repos; ~3,320 permissive modules passed physical license gating. All Stage-6 static checks passed while Layer-5 dual-model proxy evals are running.",
+      "Harvested from 4,106 mooncakes.io modules, official repos, and 339 community repos; ~3,320 permissive modules passed physical license gating. All Stage-6 static checks and Seed-Coder-8B 5/5 Layer-5 QA gates passed.",
     qa_ledger_title: "STAGE-6 STATIC AUDIT LEDGER",
-    qa_ledger_status: "6 / 6 STATIC GATES PASSED · LAYER-5 PROXY LIVE",
+    qa_ledger_status: "6 / 6 STATIC GATES PASSED · SEED-8B 5 / 5 LAYER-5 PASS",
     sec_pipe_eyebrow: "04 / END-TO-END VERIFICATION",
     sec_pipe_title: "5-Stage Verification Pipeline & Live Progress",
     sec_pipe_desc:
@@ -500,9 +510,9 @@ const I18N = {
     th_pass: "pass@1 (Δ vs Base)",
     th_solved: "Solved @1",
     partial_note:
-      "<strong>Why this is still well below the corpus ceiling:</strong> Current Colab L4 proxy runs feed only <code>CPT 120 steps (3.93M / 47.63M tok = 8.2%)</code> + <code>SFT 200 steps (0.44 epoch)</code> with <code>LoRA r=16</code>, evaluated via single-shot greedy decoding (<code>max_new_tokens=512</code>, zero compiler retries).",
+      "<strong>Why this is still well below the corpus ceiling:</strong> Current Colab L4 proxy runs feed only <code>CPT 120 steps (3.93M / 47.63M tok = 8.2%)</code> + <code>SFT 200 steps (0.44 epoch)</code> + <code>RLVR 24 steps</code> with <code>LoRA r=16</code>, evaluated via single-shot greedy decoding (<code>max_new_tokens=512</code>, zero compiler retries).",
     ext_ref_note:
-      "<strong>Takeaway:</strong> Frontier zero-shot LLMs average ~0–1% on MoonBit McEval-Hard; the IEEE TSE paper reaches ~25.86% using a 4× larger <code>Qwen2.5-Coder-32B + CPT</code>. Our <strong>8B LoRA (r=16)</strong> already leaps from 1.76% to <strong>15.42% (8.75×)</strong> on partial epochs.",
+      "<strong>Takeaway:</strong> Frontier zero-shot LLMs average ~0–1% on MoonBit McEval-Hard; the IEEE TSE paper reaches ~25.86% using a 4× larger <code>Qwen2.5-Coder-32B + CPT</code>. Our <strong>8B LoRA (r=16)</strong> already leaps from 1.76% to <strong>18.06% (10.26×)</strong> on partial epochs + 24 GRPO steps.",
   },
 };
 
@@ -689,8 +699,8 @@ function renderHeroProofAndRail() {
 
     sparkNodes += `
       <text x="${p.x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="${
-      idx === 2 ? "var(--text-primary)" : "var(--text-tertiary)"
-    }" font-family="var(--font-mono)" font-size="10" font-weight="${idx === 2 ? 600 : 500}">${p.label}</text>`;
+      isPeak ? "var(--text-primary)" : "var(--text-tertiary)"
+    }" font-family="var(--font-mono)" font-size="10" font-weight="${isPeak ? 600 : 500}">${p.label}</text>`;
   });
 
   const liveBadgeText =
@@ -754,11 +764,11 @@ function renderHeroProofAndRail() {
     {
       label: "DECONTAM & SANDBOX QA",
       value: `0 / ${totalTasks}`,
-      inline: `<span class="rail-delta">Static QA PASS</span>`,
+      inline: `<span class="rail-delta">5/5 Layer-5 PASS</span>`,
       sub:
         state.lang === "zh"
-          ? "Stage-6 全过 · Layer-5 代理实测中"
-          : "Stage-6 passed · Layer-5 proxy live",
+          ? "Stage-6 全过 · Seed-8B 零泄露验证通过"
+          : "Stage-6 passed · Seed-8B 0-leak PASS",
     },
   ];
 
@@ -855,16 +865,17 @@ function renderStageChartAndTable() {
   // Minimal monochrome workbench status line
   const statusBox = document.getElementById("activeModelStatus");
   if (state.modelTab === "compare") {
+    const allDone = modelsToShow.every((m) => m.status === "done");
     const anyRunning = modelsToShow.some((m) => m.status === "running");
     const txt =
       state.lang === "zh"
-        ? anyRunning
-          ? "Seed-Coder +RLVR 运行中 · Qwen2.5-Coder-7B 排队中"
-          : "双模型 736 题全四阶段已收官"
-        : anyRunning
-        ? "Seed-Coder +RLVR live · Qwen2.5-Coder-7B queued"
-        : "Dual-model 736-task 4-stage runs complete";
-    statusBox.innerHTML = `<span class="status-dot ${anyRunning ? "running" : "done"}"></span><span>${txt}</span>`;
+        ? allDone
+          ? "双模型 736 题全四阶段已收官"
+          : "Seed-Coder 4/4 已收官 (41.03%) · Qwen2.5-Coder-7B 待接续"
+        : allDone
+        ? "Dual-model 736-task 4-stage runs complete"
+        : "Seed-Coder 4/4 verified (41.03%) · Qwen2.5-Coder-7B queued";
+    statusBox.innerHTML = `<span class="status-dot ${allDone ? "done" : anyRunning ? "running" : "done"}"></span><span>${txt}</span>`;
   } else {
     const m = modelsToShow[0];
     const note = state.lang === "zh" ? m.status_note_zh : m.status_note_en;
@@ -1140,13 +1151,18 @@ function moveTooltip(e) {
 function renderBreakdowns() {
   const seed = state.data.models[0];
   const baseB = seed.stages[0].by_benchmark;
-  const sftB = seed.stages[2].by_benchmark;
+  const bestStage =
+    seed.stages[3] && seed.stages[3].status === "done" && seed.stages[3].by_benchmark
+      ? seed.stages[3]
+      : seed.stages[2];
+  const sftB = bestStage.by_benchmark;
+  const bestLabel = bestStage.label;
   const hp = state.data.meta.hyperparams;
 
   // Legend for Bullet Chart
   document.getElementById("bulletLegend").innerHTML = `
-    <span class="legend-item"><span class="legend-swatch-pass"></span><span>+SFT pass@1</span></span>
-    <span class="legend-item"><span class="legend-swatch-compile"></span><span>+SFT compile@1</span></span>
+    <span class="legend-item"><span class="legend-swatch-pass"></span><span>${bestLabel} pass@1</span></span>
+    <span class="legend-item"><span class="legend-swatch-compile"></span><span>${bestLabel} compile@1</span></span>
     <span class="legend-item"><span class="legend-swatch-base"></span><span>Baseline pass@1</span></span>`;
 
   const items = [
@@ -1183,7 +1199,7 @@ function renderBreakdowns() {
             <div class="bullet-anchor" style="left:${bPct.toFixed(2)}%" title="Baseline pass@1: ${bVal.toFixed(2)}%"></div>
           </div>
           <div class="bullet-sub">
-            <span>+SFT compile@1: ${sComp.toFixed(2)}%</span>
+            <span>${bestLabel} compile@1: ${sComp.toFixed(2)}%</span>
             <span>strict_compile@1: ${sStrict.toFixed(2)}%</span>
           </div>
         </div>`;
