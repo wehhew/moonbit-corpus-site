@@ -35,42 +35,50 @@
       {
         "id": "cpt_permissive",
         "rows": 2037,
+        "hero_stat": "47.63M",
+        "hero_unit_zh": "tokens · 849 仓库簇 · 2,037 包",
+        "hero_unit_en": "tokens · 849 repo clusters · 2,037 packs",
         "metric_label_zh": "47.63M tokens · 849 仓库簇",
         "metric_label_en": "47.63M tokens · 849 repo clusters",
         "detail_zh": "767 tier1_verified + 1,270 tier2_migrated；单簇占比上限 1.11% (≤8%)；含 AST 对齐 FIM 区间",
         "detail_en": "767 tier1_verified + 1,270 tier2_migrated; max single-cluster share 1.11% (≤8%); AST-aligned FIM spans",
-        "license": "Permissive Only",
-        "share_pct": 100
+        "license": "Permissive Only"
       },
       {
         "id": "sft_permissive",
         "rows": 3607,
+        "hero_stat": "3,607",
+        "hero_unit_zh": "条指令样本 · 100% 零警告编译",
+        "hero_unit_en": "instruction pairs · 100% --deny-warn",
         "metric_label_zh": "3,607 条指令样本 · 100% 零警告编译",
         "metric_label_en": "3,607 instruction pairs · 100% --deny-warn",
         "detail_zh": "3,213 docstring_to_code + 394 compiler_repair；全部通过 moon check --deny-warn 校验",
         "detail_en": "3,213 docstring_to_code + 394 compiler_repair; 100% verified under moon check --deny-warn",
-        "license": "Permissive Only (0% ShareAlike)",
-        "share_pct": 72
+        "license": "Permissive · 0% ShareAlike"
       },
       {
         "id": "rl_verifiable",
         "rows": 275,
+        "hero_stat": "275",
+        "hero_unit_zh": "道可验证题 · 64 独占簇",
+        "hero_unit_en": "verifiable tasks · 64 exclusive clusters",
         "metric_label_zh": "252 train + 23 val · 64 独占簇",
         "metric_label_en": "252 train + 23 val · 64 exclusive clusters",
-        "detail_zh": "零权限 Wasm 沙箱验证；正/负双探针校验 (ref_score=1.0, cheat_score=0.0)",
-        "detail_en": "Zero-privilege Wasm sandbox; positive/negative probe verified (ref_score=1.0, cheat_score=0.0)",
-        "license": "Permissive (RL-Exclusive)",
-        "share_pct": 34
+        "detail_zh": "252 train + 23 val；零权限 Wasm 沙箱验证；正/负双探针校验 (ref_score=1.0, cheat_score=0.0)",
+        "detail_en": "252 train + 23 val; zero-privilege Wasm sandbox; positive/negative probe verified (ref_score=1.0, cheat_score=0.0)",
+        "license": "Permissive · RL-Exclusive"
       },
       {
         "id": "cpt_docs_cc_by_sa",
         "rows": 23,
+        "hero_stat": "23",
+        "hero_unit_zh": "篇官方文档 · 物理隔离分片",
+        "hero_unit_en": "official docs · physically isolated",
         "metric_label_zh": "23 篇官方文档 · 物理隔离",
         "metric_label_en": "23 official docs · physically isolated",
         "detail_zh": "经 git log --follow 与 git blame 逐行版权溯源的 moonbit-docs 1.0 官方文档，独立封装不混入宽容许可分片",
         "detail_en": "Line-level git blame provenance-verified official moonbit-docs, isolated from permissive configs",
-        "license": "CC-BY-SA-4.0 (Isolated)",
-        "share_pct": 16
+        "license": "CC-BY-SA-4.0 · Isolated"
       }
     ],
     "qa_gates": [
@@ -112,8 +120,8 @@
       {
         "key": "static_qa",
         "value": "PASS",
-        "label_zh": "五层静态门禁 Violations = []",
-        "label_en": "5-Layer Static QA Violations = []",
+        "label_zh": "Stage-6 静态门禁 Violations = []",
+        "label_en": "Stage-6 Static QA Violations = []",
         "passed": true
       }
     ]
@@ -127,9 +135,10 @@
       "params": "8B",
       "tasks": 736,
       "status": "running",
-      "status_note_zh": "阶段 4 +RLVR (GRPO) 正在 Colab L4 上运行中",
-      "status_note_en": "Stage 4 +RLVR (GRPO) currently running on Colab L4",
-      "accent": "#4285F4",
+      "status_note_zh": "Stage 04 +RLVR (GRPO) 正在 Colab L4 上运行中",
+      "status_note_en": "Stage 04 +RLVR (GRPO) currently running on Colab L4",
+      "accent": "#2563EB",
+      "accent_dark": "#5B9BFF",
       "stages": [
         {
           "stage": "baseline",
@@ -209,7 +218,8 @@
       "status": "queued",
       "status_note_zh": "Baseline 736 题已完成；阶段 2–4 排队中（Seed-Coder 完成后自动接续）",
       "status_note_en": "736-task Baseline complete; Stages 2–4 queued right after Seed-Coder",
-      "accent": "#9B72CB",
+      "accent": "#7B61FF",
+      "accent_dark": "#A78BFA",
       "stages": [
         {
           "stage": "baseline",
@@ -283,9 +293,10 @@
       "params": "1.5B",
       "tasks": 36,
       "status": "done",
-      "status_note_zh": "1.2% 小样本先导验证（52 CPT + 50 SFT + 12 RLVR），五层 QA 门禁 5/5 全绿",
-      "status_note_en": "1.2% pilot validation (52 CPT + 50 SFT + 12 RLVR), 5/5 Layer-5 QA gates passed",
-      "accent": "#D96570",
+      "status_note_zh": "1.2% 小样本先导验证（52 CPT + 50 SFT + 12 RLVR），36 题全四阶段已收官",
+      "status_note_en": "1.2% pilot validation (52 CPT + 50 SFT + 12 RLVR), 36-task 4-stage run complete",
+      "accent": "#C85A67",
+      "accent_dark": "#E07A86",
       "stages": [
         {
           "stage": "baseline",
