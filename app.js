@@ -412,7 +412,8 @@ const I18N = {
     nav_corpus: "语料结构",
     nav_pipeline: "五阶段流程",
     hero_live_eyebrow: "LIVE VERIFICATION · 736 LOCKED HOLDOUTS",
-    hero_title_html: '经编译器与 Wasm 沙箱静态验证的 <span class="brand-accent">MoonBit 1.0</span> 大模型训练语料',
+    hero_title_html:
+      '经编译器与 Wasm 沙箱静态验证的<br class="hero-br" /><span class="brand-accent">MoonBit 1.0</span> 大模型训练语料',
     hero_subtitle:
       "覆盖继续预训练（CPT）、零警告微调（SFT）与可验证强化学习（RLVR）。全量语料已通过 Stage-6 静态门禁，当前正在 736 道锁定保留题上以原生 BF16 进行双模型代理实测。",
     sec_bench_eyebrow: "01 / 4-STAGE PROXY ABLATION",
@@ -460,7 +461,8 @@ const I18N = {
     nav_corpus: "Corpus",
     nav_pipeline: "Pipeline",
     hero_live_eyebrow: "LIVE VERIFICATION · 736 LOCKED HOLDOUTS",
-    hero_title_html: 'Compiler- &amp; Wasm-Verified <span class="brand-accent">MoonBit 1.0</span> LLM Training Corpus',
+    hero_title_html:
+      'Compiler- &amp; Wasm-Verified<br class="hero-br" /> <span class="brand-accent">MoonBit 1.0</span> LLM Training Corpus',
     hero_subtitle:
       "End-to-end CPT, zero-warning SFT, and verifiable RLVR corpus suite. Stage-6 static compiler & sandbox QA passed; live dual-model BF16 proxy verification is running across 736 locked holdout tasks.",
     sec_bench_eyebrow: "01 / 4-STAGE PROXY ABLATION",
@@ -631,8 +633,8 @@ function renderHeroProofAndRail() {
   const proofEl = document.getElementById("heroProofCard");
   const W = 380;
   const H = 104;
-  const padL = 22;
-  const padR = 26;
+  const padL = 38;
+  const padR = 38;
   const padT = 22;
   const padB = 26;
   const plotW = W - padL - padR;
@@ -755,8 +757,8 @@ function renderHeroProofAndRail() {
       inline: `<span class="rail-delta">Static QA PASS</span>`,
       sub:
         state.lang === "zh"
-          ? "Stage-6 静态门禁全过 · Layer-5 代理进行中"
-          : "Stage-6 static QA passed · Layer-5 proxy live",
+          ? "Stage-6 全过 · Layer-5 代理实测中"
+          : "Stage-6 passed · Layer-5 proxy live",
     },
   ];
 
@@ -1405,10 +1407,12 @@ function renderPipeline() {
             <div class="pipe-node">${nodeHtml}</div>
             <div class="pipe-connector ${connectorClass}"></div>
           </div>
-          <div class="pipe-num">STAGE ${s.num}</div>
-          <h3 class="pipe-title">${state.lang === "zh" ? s.title_zh : s.title_en}</h3>
-          <p class="pipe-body">${state.lang === "zh" ? s.body_zh : s.body_en}</p>
-          <div class="pipe-status">${statusText}</div>
+          <div class="pipe-content">
+            <div class="pipe-num">STAGE ${s.num}</div>
+            <h3 class="pipe-title">${state.lang === "zh" ? s.title_zh : s.title_en}</h3>
+            <p class="pipe-body">${state.lang === "zh" ? s.body_zh : s.body_en}</p>
+            <div class="pipe-status">${statusText}</div>
+          </div>
         </article>`;
     })
     .join("");
