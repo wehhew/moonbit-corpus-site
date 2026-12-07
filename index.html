@@ -6,7 +6,7 @@
     <title>moonbit-corpus · MoonBit 1.0 LLM Corpus & Benchmarks</title>
     <meta
       name="description"
-      content="Compiler- and Wasm-sandbox-verified MoonBit 1.0 LLM training corpus (CPT / SFT / RLVR) and dual-model 736-task holdout evaluation dashboard."
+      content="Compiler- and Wasm-sandbox-verified MoonBit 1.0 LLM training corpus (CPT / SFT / RLVR) and three-family 736-task holdout evaluation dashboard."
     />
     <link
       rel="icon"
@@ -47,6 +47,7 @@
           <a href="#breakdown" data-i18n="nav_breakdown">分题集拆解</a>
           <a href="#corpus" data-i18n="nav_corpus">语料结构</a>
           <a href="#pipeline" data-i18n="nav_pipeline">五阶段流程</a>
+          <a href="#community" data-i18n="nav_community">开放榜单</a>
           <a href="https://github.com/wehhew/moonbit-corpus" target="_blank" rel="noopener">GitHub</a>
           <a href="https://huggingface.co/datasets/wehhew/moonbit-corpus" target="_blank" rel="noopener">Hugging Face</a>
         </nav>
@@ -70,7 +71,7 @@
             <div class="hero-copy">
               <div class="hero-eyebrow">
                 <span class="live-dot" aria-hidden="true"></span>
-                <span data-i18n="hero_live_eyebrow">OPEN-SOURCE RELEASE · 736 LOCKED HOLDOUTS</span>
+                <span data-i18n="hero_live_eyebrow">3 MODEL FAMILIES · 12 / 12 STAGES VERIFIED · 736 HOLDOUTS</span>
               </div>
 
               <h1 class="hero-title" id="heroTitle">
@@ -78,7 +79,7 @@
               </h1>
 
               <p class="hero-subtitle" data-i18n="hero_subtitle">
-                覆盖继续预训练（CPT）、零警告微调（SFT）与可验证强化学习（RLVR）。全量语料已通过 Stage-6 静态门禁，Seed-Coder-8B-Base 736 题全四阶段已收官（pass@1 3.26% → 41.03%，12.59×）。
+                覆盖继续预训练（CPT）、零警告微调（SFT）与可验证强化学习（RLVR）。字节 Seed-Coder-8B、阿里 Qwen2.5-Coder-7B 与 Google Gemma-4-E4B 三大家族 736 题全四阶段已全部收官（pass@1 跃升 12.6×–48.6×，15/15 Layer-5 零泄露门禁通过）。
               </p>
 
               <div class="hero-specs" aria-label="Verification Specifications">
@@ -107,9 +108,9 @@
           <div class="section-header">
             <div class="section-heading">
               <div class="section-eyebrow" data-i18n="sec_bench_eyebrow">01 / 4-STAGE PROXY ABLATION</div>
-              <h2 class="section-title" data-i18n="sec_bench_title">双模型四阶段实测看板（736 题全量）</h2>
+              <h2 class="section-title" data-i18n="sec_bench_title">三家族四阶段实测看板（736 题全量 · 12 / 12 已收官）</h2>
               <p class="section-desc" data-i18n="sec_bench_desc">
-                同时汇报绝对分数与相对 Baseline 的净提升（Δ pp / val_ppl）。尚未跑完的实验阶段在零基线上诚实留空槽位，待真机出分后直接写入 benchmarks.json。
+                字节 Seed-Coder-8B、阿里 Qwen2.5-Coder-7B 与 Google Gemma-4-E4B 锁定完全一致的数据切分、原生 BF16 超参与 Wasm 评测沙箱，同步汇报绝对分数与相对 Baseline 净提升（Δ pp / val_ppl）。
               </p>
             </div>
             <div class="editorial-tabs" id="modelTabs" role="tablist" aria-label="Model view"></div>
@@ -152,13 +153,16 @@
 
           <div class="split-board">
             <div class="split-col">
-              <div class="col-head">
-                <h3 class="col-title" data-i18n="card_seed_break_title">
-                  Seed-Coder-8B-Base 分题集跃升（Baseline → +RLVR）
-                </h3>
-                <p class="col-sub" data-i18n="card_seed_break_sub">
-                  仅喂入 8.2% CPT（3.93M tok）+ 0.44 轮 SFT + 24 步 RLVR，三大评测集均录得大幅绝对跃升。
-                </p>
+              <div class="col-head col-head-flex">
+                <div>
+                  <h3 class="col-title" id="breakdownModelTitle" data-i18n="card_seed_break_title">
+                    分题集跃升（Baseline → +RLVR）
+                  </h3>
+                  <p class="col-sub" data-i18n="card_seed_break_sub">
+                    仅喂入 8.2% CPT（3.93M tok）+ 0.44 轮 SFT + 24 步 RLVR，三大评测集均录得大幅绝对跃升。
+                  </p>
+                </div>
+                <div class="mini-switcher" id="breakdownModelTabs" role="tablist" aria-label="Breakdown model selector"></div>
               </div>
 
               <div class="bullet-legend" id="bulletLegend"></div>
@@ -189,9 +193,9 @@
           <div class="section-header">
             <div class="section-heading">
               <div class="section-eyebrow" data-i18n="sec_corpus_eyebrow">03 / VERIFIED CORPUS ANATOMY</div>
-              <h2 class="section-title" data-i18n="sec_corpus_title">全量 v1 语料组成与 Stage-6 静态质量门禁</h2>
+              <h2 class="section-title" data-i18n="sec_corpus_title">全量 v1 语料组成与 Stage-6 / Layer-5 质量门禁</h2>
               <p class="section-desc" data-i18n="sec_corpus_desc">
-                覆盖 mooncakes.io 全量 4,106 个模块、官方仓与 339 个社区仓；经物理 LICENSE/SPDX 门控后 ~3,320 个宽容许可模块入库。Stage-6 静态编译、去重与 Wasm 探针门禁及 Seed-Coder-8B Layer-5 全部 5 项门禁均已通过。
+                覆盖 mooncakes.io 全量 4,106 个模块、官方仓与 339 个社区仓；经物理 LICENSE/SPDX 门控后 ~3,320 个宽容许可模块入库。Stage-6 静态门禁及三大家族全部 15 / 15 项 Layer-5 门禁均已通过（0 泄露）。
               </p>
             </div>
           </div>
@@ -200,8 +204,8 @@
 
           <div class="qa-ledger">
             <div class="qa-ledger-head">
-              <span class="qa-ledger-title" data-i18n="qa_ledger_title">STAGE-6 STATIC AUDIT LEDGER</span>
-              <span class="qa-ledger-status" data-i18n="qa_ledger_status">6 / 6 STATIC GATES PASSED · SEED-8B 5 / 5 LAYER-5 PASS</span>
+              <span class="qa-ledger-title" data-i18n="qa_ledger_title">STAGE-6 &amp; LAYER-5 AUDIT LEDGER</span>
+              <span class="qa-ledger-status" data-i18n="qa_ledger_status">6 / 6 STATIC GATES · 15 / 15 THREE-FAMILY LAYER-5 PASS</span>
             </div>
             <div class="qa-grid" id="qaGrid"></div>
           </div>
@@ -214,14 +218,31 @@
           <div class="section-header">
             <div class="section-heading">
               <div class="section-eyebrow" data-i18n="sec_pipe_eyebrow">04 / END-TO-END VERIFICATION</div>
-              <h2 class="section-title" data-i18n="sec_pipe_title">五阶段验证流程与当前实时进度</h2>
+              <h2 class="section-title" data-i18n="sec_pipe_title">五阶段验证流程与三家族跨模型结论</h2>
               <p class="section-desc" data-i18n="sec_pipe_desc">
-                两家独立基座模型（Seed-Coder-8B 与 Qwen2.5-Coder-7B）锁定完全一致的数据切分、超参数与评测沙箱，确保提分结论归因于语料质量而非基座偶然性。
+                Seed-Coder-8B、Qwen2.5-Coder-7B 与 Gemma-4-E4B 三家独立基座锁定完全一致的数据切分、超参数与评测沙箱：三者零警告编译率全部收敛至 61.4%–65.5%，充分证明提分源于语料质量而非基座偶然性。
               </p>
             </div>
           </div>
 
           <div class="pipeline-track" id="pipelineStepper"></div>
+        </div>
+      </section>
+
+      <!-- 05 / Open Community Leaderboard & Compute Sponsorship -->
+      <section class="section" id="community">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-heading">
+              <div class="section-eyebrow" data-i18n="sec_comm_eyebrow">05 / OPEN LEADERBOARD &amp; COMPUTE</div>
+              <h2 class="section-title" data-i18n="sec_comm_title">开放评测榜单 &amp; 算力赞助共建</h2>
+              <p class="section-desc" data-i18n="sec_comm_desc">
+                欢迎社区提交任意开源/闭源或自训模型在锁死 736 题基准上的真机成绩；也欢迎算力赞助与定制编译器验证语料 / RLVR 沙箱流水线合作。
+              </p>
+            </div>
+          </div>
+
+          <div class="split-board community-board" id="communityBoard"></div>
         </div>
       </section>
     </main>
@@ -242,6 +263,6 @@
     </footer>
 
     <div id="chartTooltip" class="chart-tooltip" role="tooltip"></div>
-    <script type="module" src="./app.js?v=2"></script>
+    <script type="module" src="./app.js?v=3"></script>
   </body>
 </html>

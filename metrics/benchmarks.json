@@ -2,7 +2,7 @@
   "meta": {
     "project": "moonbit-corpus",
     "version": "v1.0",
-    "updated_at": "2026-12-06",
+    "updated_at": "2026-12-07",
     "hardware": "NVIDIA L4 24GB (Ada sm_89 · Native BF16 + Liger-Kernel + vLLM)",
     "holdout_total": 736,
     "holdout_splits": {
@@ -85,8 +85,8 @@
       {
         "key": "holdout_leaks",
         "value": "0 / 736",
-        "label_zh": "保留评测集泄露数",
-        "label_en": "Holdout Benchmark Leaks",
+        "label_zh": "保留评测集泄露数（三家族均 0 泄露）",
+        "label_en": "Holdout Leaks (0 across all 3 families)",
         "passed": true
       },
       {
@@ -118,10 +118,10 @@
         "passed": true
       },
       {
-        "key": "static_qa",
-        "value": "PASS",
-        "label_zh": "Stage-6 静态门禁 Violations = []",
-        "label_en": "Stage-6 Static QA Violations = []",
+        "key": "layer5_qa",
+        "value": "15 / 15 PASS",
+        "label_zh": "三家族 Layer-5 全量质量门禁",
+        "label_en": "3-Family Layer-5 QA Gates Passed",
         "passed": true
       }
     ]
@@ -135,8 +135,8 @@
       "params": "8B",
       "tasks": 736,
       "status": "done",
-      "status_note_zh": "736 题全四阶段已收官 · 5/5 Layer-5 质量门禁 PASS（0 泄露）",
-      "status_note_en": "All 4 stages (736 tasks) complete · 5/5 Layer-5 QA gates PASS (0 leaks)",
+      "status_note_zh": "736 题全四阶段已收官 · 5/5 Layer-5 门禁 PASS（pass@1 3.26% → 41.03%，12.59×）",
+      "status_note_en": "All 4 stages (736 tasks) verified · 5/5 Layer-5 PASS (pass@1 3.26% → 41.03%, 12.59×)",
       "accent": "#2563EB",
       "accent_dark": "#5B9BFF",
       "stages": [
@@ -209,7 +209,7 @@
           "compiled": 476,
           "strict_compiled": 452,
           "by_benchmark": {
-            "humaneval": { "pass_at_1": 48.70, "compile_at_1": 68.18, "strict_compile_at_1": 66.23 },
+            "humaneval": { "pass_at_1": 48.7, "compile_at_1": 68.18, "strict_compile_at_1": 66.23 },
             "mbpp": { "pass_at_1": 52.39, "compile_at_1": 75.49, "strict_compile_at_1": 73.52 },
             "mceval_hard": { "pass_at_1": 18.06, "compile_at_1": 45.37, "strict_compile_at_1": 39.21 }
           }
@@ -223,9 +223,9 @@
       "family": "Qwen2.5-Coder",
       "params": "7B",
       "tasks": 736,
-      "status": "queued",
-      "status_note_zh": "Baseline 736 题已完成；阶段 2–4 排队中（Seed-Coder 完成后自动接续）",
-      "status_note_en": "736-task Baseline complete; Stages 2–4 queued right after Seed-Coder",
+      "status": "done",
+      "status_note_zh": "736 题全四阶段已收官 · 5/5 Layer-5 门禁 PASS（pass@1 2.17% → 42.12%，19.41×；McEval-Hard 18.94%）",
+      "status_note_en": "All 4 stages (736 tasks) verified · 5/5 Layer-5 PASS (pass@1 2.17% → 42.12%, 19.41×; McEval-Hard 18.94%)",
       "accent": "#7B61FF",
       "accent_dark": "#A78BFA",
       "stages": [
@@ -241,55 +241,156 @@
           "compiled": 31,
           "strict_compiled": 21,
           "by_benchmark": {
-            "humaneval": { "pass_at_1": 4.55, "compile_at_1": null, "strict_compile_at_1": null },
-            "mbpp": { "pass_at_1": 1.69, "compile_at_1": null, "strict_compile_at_1": null },
-            "mceval_hard": { "pass_at_1": 1.32, "compile_at_1": null, "strict_compile_at_1": null }
+            "humaneval": { "pass_at_1": 4.55, "compile_at_1": 7.14, "strict_compile_at_1": 5.84 },
+            "mbpp": { "pass_at_1": 1.69, "compile_at_1": 3.1, "strict_compile_at_1": 1.41 },
+            "mceval_hard": { "pass_at_1": 1.32, "compile_at_1": 3.96, "strict_compile_at_1": 3.08 }
           }
         },
         {
           "stage": "plus_cpt",
           "label": "+CPT",
-          "status": "pending",
-          "note_zh": "待运行 · 120 steps (同配超参)",
-          "note_en": "Queued · 120 steps (matched hyperparams)",
-          "val_ppl": null,
-          "compile_at_1": null,
-          "strict_compile_at_1": null,
-          "pass_at_1": null,
-          "solved": null,
-          "compiled": null,
-          "strict_compiled": null,
-          "by_benchmark": null
+          "status": "done",
+          "note_zh": "120 steps · 3.93M tok (8.2% epoch)",
+          "note_en": "120 steps · 3.93M tok (8.2% epoch)",
+          "val_ppl": 1.29,
+          "compile_at_1": 8.29,
+          "strict_compile_at_1": 0.82,
+          "pass_at_1": 2.85,
+          "solved": 21,
+          "compiled": 61,
+          "strict_compiled": 6,
+          "by_benchmark": {
+            "humaneval": { "pass_at_1": 4.55, "compile_at_1": 9.09, "strict_compile_at_1": 2.6 },
+            "mbpp": { "pass_at_1": 3.94, "compile_at_1": 10.42, "strict_compile_at_1": 0.56 },
+            "mceval_hard": { "pass_at_1": 0.0, "compile_at_1": 4.41, "strict_compile_at_1": 0.0 }
+          }
         },
         {
           "stage": "plus_sft",
           "label": "+SFT",
-          "status": "pending",
-          "note_zh": "待运行 · 200 steps (同配超参)",
-          "note_en": "Queued · 200 steps (matched hyperparams)",
-          "val_ppl": null,
-          "compile_at_1": null,
-          "strict_compile_at_1": null,
-          "pass_at_1": null,
-          "solved": null,
-          "compiled": null,
-          "strict_compiled": null,
-          "by_benchmark": null
+          "status": "done",
+          "note_zh": "200 steps · 0.44 epoch (峰值 42.93%)",
+          "note_en": "200 steps · 0.44 epoch (peak 42.93%)",
+          "val_ppl": 1.302,
+          "compile_at_1": 68.89,
+          "strict_compile_at_1": 65.49,
+          "pass_at_1": 42.93,
+          "solved": 316,
+          "compiled": 507,
+          "strict_compiled": 482,
+          "by_benchmark": {
+            "humaneval": { "pass_at_1": 44.81, "compile_at_1": 70.13, "strict_compile_at_1": 68.83 },
+            "mbpp": { "pass_at_1": 57.75, "compile_at_1": 81.13, "strict_compile_at_1": 79.15 },
+            "mceval_hard": { "pass_at_1": 18.5, "compile_at_1": 48.9, "strict_compile_at_1": 41.85 }
+          }
         },
         {
           "stage": "plus_rlvr",
           "label": "+RLVR",
-          "status": "pending",
-          "note_zh": "待运行 · GRPO 24 steps (同配超参)",
-          "note_en": "Queued · GRPO 24 steps (matched hyperparams)",
-          "val_ppl": null,
-          "compile_at_1": null,
-          "strict_compile_at_1": null,
-          "pass_at_1": null,
-          "solved": null,
-          "compiled": null,
-          "strict_compiled": null,
-          "by_benchmark": null
+          "status": "done",
+          "note_zh": "GRPO 24 steps · McEval-Hard 18.94%",
+          "note_en": "GRPO 24 steps · McEval-Hard 18.94%",
+          "val_ppl": 1.302,
+          "compile_at_1": 68.75,
+          "strict_compile_at_1": 65.49,
+          "pass_at_1": 42.12,
+          "solved": 310,
+          "compiled": 506,
+          "strict_compiled": 482,
+          "by_benchmark": {
+            "humaneval": { "pass_at_1": 44.81, "compile_at_1": 71.43, "strict_compile_at_1": 70.78 },
+            "mbpp": { "pass_at_1": 55.77, "compile_at_1": 80.28, "strict_compile_at_1": 78.03 },
+            "mceval_hard": { "pass_at_1": 18.94, "compile_at_1": 48.9, "strict_compile_at_1": 42.29 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gemma-4-e4b",
+      "name": "google/gemma-4-E4B",
+      "short_name": "Gemma-4-E4B",
+      "family": "Gemma 4",
+      "params": "4B eff.",
+      "tasks": 736,
+      "status": "done",
+      "status_note_zh": "736 题全四阶段已收官 · 5/5 Layer-5 门禁 PASS（pass@1 0.54% → 26.22%，48.56×；strict_compile@1 62.64%）",
+      "status_note_en": "All 4 stages (736 tasks) verified · 5/5 Layer-5 PASS (pass@1 0.54% → 26.22%, 48.56×; strict_compile@1 62.64%)",
+      "accent": "#0D9488",
+      "accent_dark": "#2DD4BF",
+      "stages": [
+        {
+          "stage": "baseline",
+          "label": "Baseline",
+          "status": "done",
+          "val_ppl": 1.58,
+          "compile_at_1": 1.36,
+          "strict_compile_at_1": 0.54,
+          "pass_at_1": 0.54,
+          "solved": 4,
+          "compiled": 10,
+          "strict_compiled": 4,
+          "by_benchmark": {
+            "humaneval": { "pass_at_1": 0.65, "compile_at_1": 2.6, "strict_compile_at_1": 0.65 },
+            "mbpp": { "pass_at_1": 0.56, "compile_at_1": 0.85, "strict_compile_at_1": 0.0 },
+            "mceval_hard": { "pass_at_1": 0.44, "compile_at_1": 1.32, "strict_compile_at_1": 1.32 }
+          }
+        },
+        {
+          "stage": "plus_cpt",
+          "label": "+CPT",
+          "status": "done",
+          "note_zh": "120 steps · 3.93M tok (8.2% epoch)",
+          "note_en": "120 steps · 3.93M tok (8.2% epoch)",
+          "val_ppl": 1.312,
+          "compile_at_1": 10.05,
+          "strict_compile_at_1": 2.58,
+          "pass_at_1": 3.67,
+          "solved": 27,
+          "compiled": 74,
+          "strict_compiled": 19,
+          "by_benchmark": {
+            "humaneval": { "pass_at_1": 7.14, "compile_at_1": 18.83, "strict_compile_at_1": 6.49 },
+            "mbpp": { "pass_at_1": 4.23, "compile_at_1": 7.04, "strict_compile_at_1": 0.28 },
+            "mceval_hard": { "pass_at_1": 0.44, "compile_at_1": 8.81, "strict_compile_at_1": 3.52 }
+          }
+        },
+        {
+          "stage": "plus_sft",
+          "label": "+SFT",
+          "status": "done",
+          "note_zh": "200 steps · 0.44 epoch",
+          "note_en": "200 steps · 0.44 epoch",
+          "val_ppl": 1.33,
+          "compile_at_1": 66.03,
+          "strict_compile_at_1": 62.36,
+          "pass_at_1": 26.09,
+          "solved": 192,
+          "compiled": 486,
+          "strict_compiled": 459,
+          "by_benchmark": {
+            "humaneval": { "pass_at_1": 28.57, "compile_at_1": 68.83, "strict_compile_at_1": 66.88 },
+            "mbpp": { "pass_at_1": 38.31, "compile_at_1": 76.9, "strict_compile_at_1": 74.65 },
+            "mceval_hard": { "pass_at_1": 5.29, "compile_at_1": 47.14, "strict_compile_at_1": 40.09 }
+          }
+        },
+        {
+          "stage": "plus_rlvr",
+          "label": "+RLVR",
+          "status": "done",
+          "note_zh": "GRPO 24 steps · 零警告编译 62.64%",
+          "note_en": "GRPO 24 steps · strict_compile 62.64%",
+          "val_ppl": 1.33,
+          "compile_at_1": 65.9,
+          "strict_compile_at_1": 62.64,
+          "pass_at_1": 26.22,
+          "solved": 193,
+          "compiled": 485,
+          "strict_compiled": 461,
+          "by_benchmark": {
+            "humaneval": { "pass_at_1": 27.92, "compile_at_1": 68.18, "strict_compile_at_1": 66.23 },
+            "mbpp": { "pass_at_1": 39.15, "compile_at_1": 77.18, "strict_compile_at_1": 74.37 },
+            "mceval_hard": { "pass_at_1": 4.85, "compile_at_1": 46.7, "strict_compile_at_1": 41.85 }
+          }
         }
       ]
     },
@@ -346,7 +447,7 @@
           "status": "done",
           "note_zh": "60 steps",
           "note_en": "60 steps",
-          "val_ppl": 2.30,
+          "val_ppl": 2.3,
           "compile_at_1": 38.89,
           "strict_compile_at_1": 36.11,
           "pass_at_1": 22.22,
@@ -364,7 +465,7 @@
           "status": "done",
           "note_zh": "15 steps GRPO",
           "note_en": "15 steps GRPO",
-          "val_ppl": 2.30,
+          "val_ppl": 2.3,
           "compile_at_1": 36.11,
           "strict_compile_at_1": 33.33,
           "pass_at_1": 22.22,
@@ -388,18 +489,25 @@
       "kind": "ref"
     },
     {
-      "label_zh": "Seed-Coder-8B Baseline (本实验裸跑)",
-      "label_en": "Seed-Coder-8B Baseline (This Study)",
-      "model_tag": "8B Base",
+      "label_zh": "Seed-8B / Qwen-7B 裸基线 (本实验最高裸跑)",
+      "label_en": "Seed-8B / Qwen-7B Baselines (This Study)",
+      "model_tag": "7B–8B Base",
       "mceval_hard": 1.76,
       "kind": "baseline"
     },
     {
-      "label_zh": "Seed-Coder-8B +CPT +SFT +RLVR (本实验 · 8.2% CPT + 0.44 轮 SFT + 24 步 RLVR)",
-      "label_en": "Seed-Coder-8B +CPT +SFT +RLVR (Ours · Partial Epoch LoRA r=16)",
+      "label_zh": "Seed-Coder-8B +CPT +SFT +RLVR (本实验 · LoRA r=16)",
+      "label_en": "Seed-Coder-8B +CPT +SFT +RLVR (Ours · LoRA r=16)",
       "model_tag": "8B LoRA",
       "mceval_hard": 18.06,
       "kind": "ours"
+    },
+    {
+      "label_zh": "Qwen2.5-Coder-7B +CPT +SFT +RLVR (本实验 · LoRA r=16)",
+      "label_en": "Qwen2.5-Coder-7B +CPT +SFT +RLVR (Ours · LoRA r=16)",
+      "model_tag": "7B LoRA",
+      "mceval_hard": 18.94,
+      "kind": "ours_qwen"
     },
     {
       "label_zh": "Qwen2.5-Coder-32B + MoonBit CPT (IEEE TSE 官方论文)",

@@ -4,7 +4,7 @@ const FALLBACK_DATA = {
   meta: {
     project: "moonbit-corpus",
     version: "v1.0",
-    updated_at: "2026-12-06",
+    updated_at: "2026-12-07",
     hardware: "NVIDIA L4 24GB (Ada sm_89 · Native BF16 + Liger-Kernel + vLLM)",
     holdout_total: 736,
     holdout_splits: {
@@ -87,8 +87,8 @@ const FALLBACK_DATA = {
       {
         key: "holdout_leaks",
         value: "0 / 736",
-        label_zh: "保留评测集泄露数",
-        label_en: "Holdout Benchmark Leaks",
+        label_zh: "保留评测集泄露数（三家族均 0 泄露）",
+        label_en: "Holdout Leaks (0 across all 3 families)",
         passed: true,
       },
       {
@@ -120,10 +120,10 @@ const FALLBACK_DATA = {
         passed: true,
       },
       {
-        key: "static_qa",
-        value: "PASS",
-        label_zh: "Stage-6 静态门禁 Violations = []",
-        label_en: "Stage-6 Static QA Violations = []",
+        key: "layer5_qa",
+        value: "15 / 15 PASS",
+        label_zh: "三家族 Layer-5 全量质量门禁",
+        label_en: "3-Family Layer-5 QA Gates Passed",
         passed: true,
       },
     ],
@@ -137,8 +137,8 @@ const FALLBACK_DATA = {
       params: "8B",
       tasks: 736,
       status: "done",
-      status_note_zh: "736 题全四阶段已收官 · 5/5 Layer-5 质量门禁 PASS（0 泄露）",
-      status_note_en: "All 4 stages (736 tasks) complete · 5/5 Layer-5 QA gates PASS (0 leaks)",
+      status_note_zh: "736 题全四阶段已收官 · 5/5 Layer-5 门禁 PASS（pass@1 3.26% → 41.03%，12.59×）",
+      status_note_en: "All 4 stages (736 tasks) verified · 5/5 Layer-5 PASS (pass@1 3.26% → 41.03%, 12.59×)",
       accent: "#2563EB",
       accent_dark: "#5B9BFF",
       stages: [
@@ -225,9 +225,9 @@ const FALLBACK_DATA = {
       family: "Qwen2.5-Coder",
       params: "7B",
       tasks: 736,
-      status: "queued",
-      status_note_zh: "Baseline 736 题已完成；阶段 2–4 排队中（Seed-Coder 完成后自动接续）",
-      status_note_en: "736-task Baseline complete; Stages 2–4 queued right after Seed-Coder",
+      status: "done",
+      status_note_zh: "736 题全四阶段已收官 · 5/5 Layer-5 门禁 PASS（pass@1 2.17% → 42.12%，19.41×；McEval-Hard 18.94%）",
+      status_note_en: "All 4 stages (736 tasks) verified · 5/5 Layer-5 PASS (pass@1 2.17% → 42.12%, 19.41×; McEval-Hard 18.94%)",
       accent: "#7B61FF",
       accent_dark: "#A78BFA",
       stages: [
@@ -243,55 +243,156 @@ const FALLBACK_DATA = {
           compiled: 31,
           strict_compiled: 21,
           by_benchmark: {
-            humaneval: { pass_at_1: 4.55, compile_at_1: null, strict_compile_at_1: null },
-            mbpp: { pass_at_1: 1.69, compile_at_1: null, strict_compile_at_1: null },
-            mceval_hard: { pass_at_1: 1.32, compile_at_1: null, strict_compile_at_1: null },
+            humaneval: { pass_at_1: 4.55, compile_at_1: 7.14, strict_compile_at_1: 5.84 },
+            mbpp: { pass_at_1: 1.69, compile_at_1: 3.1, strict_compile_at_1: 1.41 },
+            mceval_hard: { pass_at_1: 1.32, compile_at_1: 3.96, strict_compile_at_1: 3.08 },
           },
         },
         {
           stage: "plus_cpt",
           label: "+CPT",
-          status: "pending",
-          note_zh: "待运行 · 120 steps (同配超参)",
-          note_en: "Queued · 120 steps (matched hyperparams)",
-          val_ppl: null,
-          compile_at_1: null,
-          strict_compile_at_1: null,
-          pass_at_1: null,
-          solved: null,
-          compiled: null,
-          strict_compiled: null,
-          by_benchmark: null,
+          status: "done",
+          note_zh: "120 steps · 3.93M tok (8.2% epoch)",
+          note_en: "120 steps · 3.93M tok (8.2% epoch)",
+          val_ppl: 1.29,
+          compile_at_1: 8.29,
+          strict_compile_at_1: 0.82,
+          pass_at_1: 2.85,
+          solved: 21,
+          compiled: 61,
+          strict_compiled: 6,
+          by_benchmark: {
+            humaneval: { pass_at_1: 4.55, compile_at_1: 9.09, strict_compile_at_1: 2.6 },
+            mbpp: { pass_at_1: 3.94, compile_at_1: 10.42, strict_compile_at_1: 0.56 },
+            mceval_hard: { pass_at_1: 0.0, compile_at_1: 4.41, strict_compile_at_1: 0.0 },
+          },
         },
         {
           stage: "plus_sft",
           label: "+SFT",
-          status: "pending",
-          note_zh: "待运行 · 200 steps (同配超参)",
-          note_en: "Queued · 200 steps (matched hyperparams)",
-          val_ppl: null,
-          compile_at_1: null,
-          strict_compile_at_1: null,
-          pass_at_1: null,
-          solved: null,
-          compiled: null,
-          strict_compiled: null,
-          by_benchmark: null,
+          status: "done",
+          note_zh: "200 steps · 0.44 epoch (峰值 42.93%)",
+          note_en: "200 steps · 0.44 epoch (peak 42.93%)",
+          val_ppl: 1.302,
+          compile_at_1: 68.89,
+          strict_compile_at_1: 65.49,
+          pass_at_1: 42.93,
+          solved: 316,
+          compiled: 507,
+          strict_compiled: 482,
+          by_benchmark: {
+            humaneval: { pass_at_1: 44.81, compile_at_1: 70.13, strict_compile_at_1: 68.83 },
+            mbpp: { pass_at_1: 57.75, compile_at_1: 81.13, strict_compile_at_1: 79.15 },
+            mceval_hard: { pass_at_1: 18.5, compile_at_1: 48.9, strict_compile_at_1: 41.85 },
+          },
         },
         {
           stage: "plus_rlvr",
           label: "+RLVR",
-          status: "pending",
-          note_zh: "待运行 · GRPO 24 steps (同配超参)",
-          note_en: "Queued · GRPO 24 steps (matched hyperparams)",
-          val_ppl: null,
-          compile_at_1: null,
-          strict_compile_at_1: null,
-          pass_at_1: null,
-          solved: null,
-          compiled: null,
-          strict_compiled: null,
-          by_benchmark: null,
+          status: "done",
+          note_zh: "GRPO 24 steps · McEval-Hard 18.94%",
+          note_en: "GRPO 24 steps · McEval-Hard 18.94%",
+          val_ppl: 1.302,
+          compile_at_1: 68.75,
+          strict_compile_at_1: 65.49,
+          pass_at_1: 42.12,
+          solved: 310,
+          compiled: 506,
+          strict_compiled: 482,
+          by_benchmark: {
+            humaneval: { pass_at_1: 44.81, compile_at_1: 71.43, strict_compile_at_1: 70.78 },
+            mbpp: { pass_at_1: 55.77, compile_at_1: 80.28, strict_compile_at_1: 78.03 },
+            mceval_hard: { pass_at_1: 18.94, compile_at_1: 48.9, strict_compile_at_1: 42.29 },
+          },
+        },
+      ],
+    },
+    {
+      id: "gemma-4-e4b",
+      name: "google/gemma-4-E4B",
+      short_name: "Gemma-4-E4B",
+      family: "Gemma 4",
+      params: "4B eff.",
+      tasks: 736,
+      status: "done",
+      status_note_zh: "736 题全四阶段已收官 · 5/5 Layer-5 门禁 PASS（pass@1 0.54% → 26.22%，48.56×；strict_compile@1 62.64%）",
+      status_note_en: "All 4 stages (736 tasks) verified · 5/5 Layer-5 PASS (pass@1 0.54% → 26.22%, 48.56×; strict_compile@1 62.64%)",
+      accent: "#0D9488",
+      accent_dark: "#2DD4BF",
+      stages: [
+        {
+          stage: "baseline",
+          label: "Baseline",
+          status: "done",
+          val_ppl: 1.58,
+          compile_at_1: 1.36,
+          strict_compile_at_1: 0.54,
+          pass_at_1: 0.54,
+          solved: 4,
+          compiled: 10,
+          strict_compiled: 4,
+          by_benchmark: {
+            humaneval: { pass_at_1: 0.65, compile_at_1: 2.6, strict_compile_at_1: 0.65 },
+            mbpp: { pass_at_1: 0.56, compile_at_1: 0.85, strict_compile_at_1: 0.0 },
+            mceval_hard: { pass_at_1: 0.44, compile_at_1: 1.32, strict_compile_at_1: 1.32 },
+          },
+        },
+        {
+          stage: "plus_cpt",
+          label: "+CPT",
+          status: "done",
+          note_zh: "120 steps · 3.93M tok (8.2% epoch)",
+          note_en: "120 steps · 3.93M tok (8.2% epoch)",
+          val_ppl: 1.312,
+          compile_at_1: 10.05,
+          strict_compile_at_1: 2.58,
+          pass_at_1: 3.67,
+          solved: 27,
+          compiled: 74,
+          strict_compiled: 19,
+          by_benchmark: {
+            humaneval: { pass_at_1: 7.14, compile_at_1: 18.83, strict_compile_at_1: 6.49 },
+            mbpp: { pass_at_1: 4.23, compile_at_1: 7.04, strict_compile_at_1: 0.28 },
+            mceval_hard: { pass_at_1: 0.44, compile_at_1: 8.81, strict_compile_at_1: 3.52 },
+          },
+        },
+        {
+          stage: "plus_sft",
+          label: "+SFT",
+          status: "done",
+          note_zh: "200 steps · 0.44 epoch",
+          note_en: "200 steps · 0.44 epoch",
+          val_ppl: 1.33,
+          compile_at_1: 66.03,
+          strict_compile_at_1: 62.36,
+          pass_at_1: 26.09,
+          solved: 192,
+          compiled: 486,
+          strict_compiled: 459,
+          by_benchmark: {
+            humaneval: { pass_at_1: 28.57, compile_at_1: 68.83, strict_compile_at_1: 66.88 },
+            mbpp: { pass_at_1: 38.31, compile_at_1: 76.9, strict_compile_at_1: 74.65 },
+            mceval_hard: { pass_at_1: 5.29, compile_at_1: 47.14, strict_compile_at_1: 40.09 },
+          },
+        },
+        {
+          stage: "plus_rlvr",
+          label: "+RLVR",
+          status: "done",
+          note_zh: "GRPO 24 steps · 零警告编译 62.64%",
+          note_en: "GRPO 24 steps · strict_compile 62.64%",
+          val_ppl: 1.33,
+          compile_at_1: 65.9,
+          strict_compile_at_1: 62.64,
+          pass_at_1: 26.22,
+          solved: 193,
+          compiled: 485,
+          strict_compiled: 461,
+          by_benchmark: {
+            humaneval: { pass_at_1: 27.92, compile_at_1: 68.18, strict_compile_at_1: 66.23 },
+            mbpp: { pass_at_1: 39.15, compile_at_1: 77.18, strict_compile_at_1: 74.37 },
+            mceval_hard: { pass_at_1: 4.85, compile_at_1: 46.7, strict_compile_at_1: 41.85 },
+          },
         },
       ],
     },
@@ -390,18 +491,25 @@ const FALLBACK_DATA = {
       kind: "ref",
     },
     {
-      label_zh: "Seed-Coder-8B Baseline (本实验裸跑)",
-      label_en: "Seed-Coder-8B Baseline (This Study)",
-      model_tag: "8B Base",
+      label_zh: "Seed-8B / Qwen-7B 裸基线 (本实验最高裸跑)",
+      label_en: "Seed-8B / Qwen-7B Baselines (This Study)",
+      model_tag: "7B–8B Base",
       mceval_hard: 1.76,
       kind: "baseline",
     },
     {
-      label_zh: "Seed-Coder-8B +CPT +SFT +RLVR (本实验 · 8.2% CPT + 0.44 轮 SFT + 24 步 RLVR)",
-      label_en: "Seed-Coder-8B +CPT +SFT +RLVR (Ours · Partial Epoch LoRA r=16)",
+      label_zh: "Seed-Coder-8B +CPT +SFT +RLVR (本实验 · LoRA r=16)",
+      label_en: "Seed-Coder-8B +CPT +SFT +RLVR (Ours · LoRA r=16)",
       model_tag: "8B LoRA",
       mceval_hard: 18.06,
       kind: "ours",
+    },
+    {
+      label_zh: "Qwen2.5-Coder-7B +CPT +SFT +RLVR (本实验 · LoRA r=16)",
+      label_en: "Qwen2.5-Coder-7B +CPT +SFT +RLVR (Ours · LoRA r=16)",
+      model_tag: "7B LoRA",
+      mceval_hard: 18.94,
+      kind: "ours_qwen",
     },
     {
       label_zh: "Qwen2.5-Coder-32B + MoonBit CPT (IEEE TSE 官方论文)",
@@ -419,36 +527,41 @@ const I18N = {
     nav_breakdown: "分题集拆解",
     nav_corpus: "语料结构",
     nav_pipeline: "五阶段流程",
+    nav_community: "开放榜单",
     nav_sponsor: "赞助算力",
-    hero_live_eyebrow: "OPEN-SOURCE RELEASE · 736 LOCKED HOLDOUTS",
+    hero_live_eyebrow: "3 MODEL FAMILIES · 12 / 12 STAGES VERIFIED · 736 HOLDOUTS",
     hero_title_html:
       '经编译器与 Wasm 沙箱静态验证的<br class="hero-br" /><span class="brand-accent">MoonBit 1.0</span> 大模型训练语料',
     hero_subtitle:
-      "覆盖继续预训练（CPT）、零警告微调（SFT）与可验证强化学习（RLVR）。全量语料已通过 Stage-6 静态门禁，Seed-Coder-8B-Base 736 题全四阶段已收官（pass@1 3.26% → 41.03%，12.59×）。",
+      "覆盖继续预训练（CPT）、零警告微调（SFT）与可验证强化学习（RLVR）。字节 Seed-Coder-8B、阿里 Qwen2.5-Coder-7B 与 Google Gemma-4-E4B 三大家族 736 题全四阶段已全部收官（pass@1 跃升 12.6×–48.6×，15/15 Layer-5 零泄露门禁通过）。",
     sec_bench_eyebrow: "01 / 4-STAGE PROXY ABLATION",
-    sec_bench_title: "双模型四阶段实测看板（736 题全量）",
+    sec_bench_title: "三家族四阶段实测看板（736 题全量 · 12 / 12 已收官）",
     sec_bench_desc:
-      "同时汇报绝对分数与相对 Baseline 的净提升（Δ pp / val_ppl）。尚未跑完的实验阶段在零基线上诚实留空槽位，待真机出分后直接写入 benchmarks.json。",
+      "字节 Seed-Coder-8B、阿里 Qwen2.5-Coder-7B 与 Google Gemma-4-E4B 锁定完全一致的数据切分、原生 BF16 超参与 Wasm 评测沙箱，同步汇报绝对分数与相对 Baseline 净提升（Δ pp / val_ppl）。",
     sec_break_eyebrow: "02 / BENCHMARK DEEP DIVE",
     sec_break_title: "分题集实测拆解 & 外部论文基准对照",
     sec_break_desc:
       "HumanEval（154 题）、MBPP（355 题）与 McEval-Hard（227 题）全部采用确定性贪婪解码一次盲写（@1，零编译器重试），在真机 Wasm 沙箱中执行完整单元测试。",
-    card_seed_break_title: "Seed-Coder-8B-Base 分题集跃升（Baseline → +RLVR）",
-    card_seed_break_sub: "仅喂入 8.2% CPT（3.93M tok）+ 0.44 轮 SFT + 24 步 RLVR，三大评测集均录得大幅绝对跃升。",
+    card_seed_break_title: "分题集跃升（Baseline → +RLVR）",
+    card_seed_break_sub: "点击右上角切换三大家族，查看同一套 8.2% CPT + 0.44 轮 SFT + 24 步 RLVR 带来的分题集绝对跃升。",
     card_ext_ref_title: "McEval-Hard 难题横向参照（对比 IEEE TSE 官方论文）",
     card_ext_ref_sub: "参照《No Resource, No Benchmarks, No Problem?》公布的 MoonBit McEval-Hard pass@1 水平（统一 0%–30% 标尺）。",
     sec_corpus_eyebrow: "03 / VERIFIED CORPUS ANATOMY",
-    sec_corpus_title: "全量 v1 语料组成与 Stage-6 静态质量门禁",
+    sec_corpus_title: "全量 v1 语料组成与 Stage-6 / Layer-5 质量门禁",
     sec_corpus_desc:
-      "覆盖 mooncakes.io 全量 4,106 个模块、官方仓与 339 个社区仓；经物理 LICENSE/SPDX 门控后 ~3,320 个宽容许可模块入库。Stage-6 静态编译、去重与 Wasm 探针门禁及 Seed-Coder-8B Layer-5 全部 5 项门禁均已通过。",
-    qa_ledger_title: "STAGE-6 STATIC AUDIT LEDGER",
-    qa_ledger_status: "6 / 6 STATIC GATES PASSED · SEED-8B 5 / 5 LAYER-5 PASS",
+      "覆盖 mooncakes.io 全量 4,106 个模块、官方仓与 339 个社区仓；经物理 LICENSE/SPDX 门控后 ~3,320 个宽容许可模块入库。Stage-6 静态门禁及三大家族全部 15 / 15 项 Layer-5 门禁均已通过（0 泄露）。",
+    qa_ledger_title: "STAGE-6 & LAYER-5 AUDIT LEDGER",
+    qa_ledger_status: "6 / 6 STATIC GATES · 15 / 15 THREE-FAMILY LAYER-5 PASS",
     sec_pipe_eyebrow: "04 / END-TO-END VERIFICATION",
-    sec_pipe_title: "五阶段验证流程与当前实时进度",
+    sec_pipe_title: "五阶段验证流程与三家族跨模型结论",
     sec_pipe_desc:
-      "两家独立基座模型（Seed-Coder-8B 与 Qwen2.5-Coder-7B）锁定完全一致的数据切分、超参数与评测沙箱，确保提分结论归因于语料质量而非基座偶然性。",
+      "Seed-Coder-8B、Qwen2.5-Coder-7B 与 Gemma-4-E4B 三家独立基座锁定完全一致的数据切分、超参数与评测沙箱：三者零警告编译率全部收敛至 61.4%–65.5%，充分证明提分源于语料质量而非基座偶然性。",
+    sec_comm_eyebrow: "05 / OPEN LEADERBOARD & COMPUTE",
+    sec_comm_title: "开放评测榜单 & 算力赞助共建",
+    sec_comm_desc:
+      "欢迎社区提交任意开源/闭源或自训模型在锁死 736 题基准上的真机成绩；也欢迎算力赞助与定制编译器验证语料 / RLVR 沙箱流水线合作。",
     footer_copy: " · MoonBit 1.0 编译器与 Wasm 沙箱验证语料看板 · 更新于 ",
-    tab_compare: "双模型对比",
+    tab_compare: "三家族对比",
     status_done: "已出分",
     status_running: "运行中",
     status_pending: "排队中",
@@ -460,45 +573,50 @@ const I18N = {
     th_pass: "pass@1 (Δ vs Base)",
     th_solved: "一次通过",
     partial_note:
-      "<strong>说明（为何仍远未达语料上限）：</strong>当前 Colab L4 代理验证每模型仅跑 <code>CPT 120 steps (3.93M / 47.63M tok = 8.2%)</code> + <code>SFT 200 steps (0.44 epoch)</code> + <code>RLVR 24 steps</code>（<code>LoRA r=16</code>），且评测采用单次无反馈盲写（<code>max_new_tokens=512</code>）。跑满全量 epoch 或切换 32B 基座后仍有显著上升空间。",
+      "<strong>跨家族核心发现（为何仍远未达语料上限）：</strong>三家完全不同的基座在仅喂入 <code>8.2% CPT (3.93M/47.63M tok)</code> + <code>0.44 轮 SFT</code> + <code>24 步 GRPO</code>（<code>LoRA r=16</code>）后，零警告编译率 <code>strict_compile@1</code> 全部紧密收敛至 <strong>61.41%–65.49%</strong>（语法掌握直接来自编译器验证语料），而语义 <code>pass@1</code> 随代码基座容量平滑扩展（Gemma-4-E4B 26.22% → Seed-8B 41.03% → Qwen-7B 42.12%）。跑满全量 epoch 或 32B 基座仍有显著上升空间。",
     ext_ref_note:
-      "<strong>解读：</strong>前沿通用模型裸跑 MoonBit McEval-Hard 仅 ~0–1%，官方论文用 4 倍参数量的 <code>Qwen2.5-Coder-32B</code> 做 CPT 达到 ~25.86%；本实验仅用 <strong>8B LoRA (r=16)</strong> 喂入 8.2% CPT + 0.44 轮 SFT + 24 步 RLVR 即从 1.76% 跃升至 <strong>18.06%（10.26×）</strong>。",
+      "<strong>解读：</strong>前沿通用模型裸跑 MoonBit McEval-Hard 仅 ~0–1%，官方论文用 4 倍参数量的 <code>Qwen2.5-Coder-32B</code> 做 CPT 达到 ~25.86%；本实验仅用 <strong>7B/8B LoRA (r=16)</strong> 喂入不足 1 轮数据即分别达到 <strong>18.94%（Qwen-7B，14.35×）</strong>与 <strong>18.06%（Seed-8B，10.26×）</strong>，逼近 4 倍大模型的 70–73%。",
   },
   en: {
     nav_benchmarks: "Benchmarks",
     nav_breakdown: "Breakdown",
     nav_corpus: "Corpus",
     nav_pipeline: "Pipeline",
+    nav_community: "Leaderboard",
     nav_sponsor: "Sponsor Compute",
-    hero_live_eyebrow: "OPEN-SOURCE RELEASE · 736 LOCKED HOLDOUTS",
+    hero_live_eyebrow: "3 MODEL FAMILIES · 12 / 12 STAGES VERIFIED · 736 HOLDOUTS",
     hero_title_html:
       'Compiler- &amp; Wasm-Verified<br class="hero-br" /> <span class="brand-accent">MoonBit 1.0</span> LLM Training Corpus',
     hero_subtitle:
-      "End-to-end CPT, zero-warning SFT, and verifiable RLVR corpus suite. Stage-6 static QA passed and Seed-Coder-8B-Base completed all 4 stages across 736 locked holdout tasks (pass@1 3.26% → 41.03%, 12.59×).",
+      "End-to-end CPT, zero-warning SFT, and verifiable RLVR corpus suite. All 3 independent model families (Seed-Coder-8B, Qwen2.5-Coder-7B, Gemma-4-E4B) completed 12 / 12 stages on 736 locked holdouts (12.6×–48.6× pass@1 leap, 15 / 15 Layer-5 0-leak PASS).",
     sec_bench_eyebrow: "01 / 4-STAGE PROXY ABLATION",
-    sec_bench_title: "Dual-Model 4-Stage Evaluation Dashboard (736 Tasks)",
+    sec_bench_title: "Three-Family 4-Stage Evaluation Dashboard (736 Tasks · 12 / 12 Verified)",
     sec_bench_desc:
-      "Reports both absolute scores and net Δ vs Baseline (pp / val_ppl). Unfinished runs stay honestly anchored at zero on the baseline until verified GPU metrics land in benchmarks.json.",
+      "ByteDance Seed-Coder-8B, Alibaba Qwen2.5-Coder-7B, and Google Gemma-4-E4B share identical splits, native BF16 hyperparameters, and Wasm sandbox evaluation. Both absolute scores and net Δ vs Baseline are reported.",
     sec_break_eyebrow: "02 / BENCHMARK DEEP DIVE",
     sec_break_title: "Per-Benchmark Breakdown & Literature Reference",
     sec_break_desc:
       "HumanEval (154), MBPP (355), and McEval-Hard (227) are all evaluated with deterministic greedy decoding (@1, zero compiler retries) inside a real MoonBit 1.0 + Wasm sandbox.",
-    card_seed_break_title: "Seed-Coder-8B-Base Per-Benchmark Leap (Baseline → +RLVR)",
-    card_seed_break_sub: "Substantial absolute gains across all three suites with only 8.2% CPT + 0.44 epoch SFT + 24 RLVR steps.",
+    card_seed_break_title: "Per-Benchmark Leap (Baseline → +RLVR)",
+    card_seed_break_sub: "Switch across all 3 families to inspect absolute suite gains from the exact same 8.2% CPT + 0.44 epoch SFT + 24 GRPO steps.",
     card_ext_ref_title: "McEval-Hard Comparison vs Published IEEE TSE Benchmark",
     card_ext_ref_sub: "Contextualized against published MoonBit McEval-Hard pass@1 scores (unified 0%–30% scale).",
     sec_corpus_eyebrow: "03 / VERIFIED CORPUS ANATOMY",
-    sec_corpus_title: "Full-Scale v1 Corpus & Stage-6 Static QA Ledger",
+    sec_corpus_title: "Full-Scale v1 Corpus & Stage-6 / Layer-5 QA Ledger",
     sec_corpus_desc:
-      "Harvested from 4,106 mooncakes.io modules, official repos, and 339 community repos; ~3,320 permissive modules passed physical license gating. All Stage-6 static checks and Seed-Coder-8B 5/5 Layer-5 QA gates passed.",
-    qa_ledger_title: "STAGE-6 STATIC AUDIT LEDGER",
-    qa_ledger_status: "6 / 6 STATIC GATES PASSED · SEED-8B 5 / 5 LAYER-5 PASS",
+      "Harvested from 4,106 mooncakes.io modules, official repos, and 339 community repos; ~3,320 permissive modules passed physical license gating. All Stage-6 static checks and 15 / 15 three-family Layer-5 QA gates passed (0 leaks).",
+    qa_ledger_title: "STAGE-6 & LAYER-5 AUDIT LEDGER",
+    qa_ledger_status: "6 / 6 STATIC GATES · 15 / 15 THREE-FAMILY LAYER-5 PASS",
     sec_pipe_eyebrow: "04 / END-TO-END VERIFICATION",
-    sec_pipe_title: "5-Stage Verification Pipeline & Live Progress",
+    sec_pipe_title: "5-Stage Verification Pipeline & Cross-Family Proof",
     sec_pipe_desc:
-      "Both Seed-Coder-8B and Qwen2.5-Coder-7B share identical splits, hyperparameters, and sandbox verification so gains prove corpus quality rather than model luck.",
+      "Seed-Coder-8B, Qwen2.5-Coder-7B, and Gemma-4-E4B share identical splits, hyperparameters, and sandbox verification: all three converge to 61.4%–65.5% strict_compile@1, proving corpus-driven generalization.",
+    sec_comm_eyebrow: "05 / OPEN LEADERBOARD & COMPUTE",
+    sec_comm_title: "Open Community Leaderboard & Compute Sponsorship",
+    sec_comm_desc:
+      "Submit any open, frontier, or fine-tuned model evaluated on our locked 736-task MoonBit 1.0 benchmark via PR, or sponsor full-epoch / 32B compute runs.",
     footer_copy: " · MoonBit 1.0 Compiler- & Wasm-Verified Corpus Dashboard · Updated ",
-    tab_compare: "Dual-Model Compare",
+    tab_compare: "3-Family Compare",
     status_done: "Verified",
     status_running: "Running",
     status_pending: "Queued",
@@ -510,9 +628,9 @@ const I18N = {
     th_pass: "pass@1 (Δ vs Base)",
     th_solved: "Solved @1",
     partial_note:
-      "<strong>Why this is still well below the corpus ceiling:</strong> Current Colab L4 proxy runs feed only <code>CPT 120 steps (3.93M / 47.63M tok = 8.2%)</code> + <code>SFT 200 steps (0.44 epoch)</code> + <code>RLVR 24 steps</code> with <code>LoRA r=16</code>, evaluated via single-shot greedy decoding (<code>max_new_tokens=512</code>, zero compiler retries).",
+      "<strong>Cross-Family Finding (Why this is still well below the corpus ceiling):</strong> Across all 3 families on only <code>8.2% CPT (3.93M/47.63M tok)</code> + <code>0.44 epoch SFT</code> + <code>24 GRPO steps</code> (<code>LoRA r=16</code>), zero-warning <code>strict_compile@1</code> converges tightly to <strong>61.41%–65.49%</strong> (syntax mastery comes directly from the verified corpus), while semantic <code>pass@1</code> scales with code-backbone capacity (Gemma-4-E4B 26.22% → Seed-8B 41.03% → Qwen-7B 42.12%).",
     ext_ref_note:
-      "<strong>Takeaway:</strong> Frontier zero-shot LLMs average ~0–1% on MoonBit McEval-Hard; the IEEE TSE paper reaches ~25.86% using a 4× larger <code>Qwen2.5-Coder-32B + CPT</code>. Our <strong>8B LoRA (r=16)</strong> already leaps from 1.76% to <strong>18.06% (10.26×)</strong> on partial epochs + 24 GRPO steps.",
+      "<strong>Takeaway:</strong> Frontier zero-shot LLMs average ~0–1% on MoonBit McEval-Hard; the IEEE TSE paper reaches ~25.86% with a 4× larger <code>Qwen2.5-Coder-32B + CPT</code>. Our partial-epoch <strong>7B/8B LoRA (r=16)</strong> runs reach <strong>18.94% (Qwen-7B, 14.35×)</strong> and <strong>18.06% (Seed-8B, 10.26×)</strong> — ~70–73% of the 32B reference.",
   },
 };
 
@@ -540,6 +658,7 @@ const state = {
   theme: localStorage.getItem("mbc_theme") || "light",
   modelTab: "compare",
   metricTab: "pass_at_1",
+  breakdownModelId: "qwen25-coder-7b",
 };
 
 function t(key) {
@@ -549,16 +668,17 @@ function t(key) {
 function modelCssVar(modelId) {
   if (modelId === "seed-coder-8b") return "var(--bar-seed)";
   if (modelId === "qwen25-coder-7b") return "var(--bar-qwen)";
+  if (modelId === "gemma-4-e4b") return "var(--bar-gemma)";
   return "var(--bar-pilot)";
 }
 
 function modelGradId(modelId) {
   if (modelId === "seed-coder-8b") return "url(#barGradSeed)";
   if (modelId === "qwen25-coder-7b") return "url(#barGradQwen)";
+  if (modelId === "gemma-4-e4b") return "url(#barGradGemma)";
   return "url(#barGradPilot)";
 }
 
-/* Precision Bar Path: 3px rounded top corners, crisp 0px square bottom flush with baseline */
 function topRoundedBarPath(x, y, w, h, r = 3) {
   const rad = Math.min(r, w / 2, h);
   const right = x + w;
@@ -583,7 +703,7 @@ function computeNiceTicks(vals, isPpl) {
   }
 
   const rawMin = vals.length ? Math.min(...vals) : 1.2;
-  const rawMax = vals.length ? Math.max(...vals) : 1.45;
+  const rawMax = vals.length ? Math.max(...vals) : 1.6;
   const span = rawMax - rawMin;
   const step = span <= 0.45 ? 0.1 : 0.2;
   const yMin = Math.max(1.0, Math.floor((rawMin - step * 0.6) / step) * step);
@@ -620,155 +740,142 @@ function applyI18nStatic() {
   document.getElementById("extRefNote").innerHTML = `<div class="editorial-note-inner">${t("ext_ref_note")}</div>`;
 }
 
+function getFlagshipModels() {
+  return state.data.models.filter((m) => m.id !== "pilot-qwen-1.5b");
+}
+
 function getLatestCompletedStage(model) {
   const done = model.stages.filter((s) => s.status === "done" && typeof s.pass_at_1 === "number");
   return done[done.length - 1] || model.stages[0];
 }
 
 function renderHeroProofAndRail() {
-  const seed = state.data.models[0];
-  const base = seed.stages[0];
-  const latest = getLatestCompletedStage(seed);
-  const rlvr = seed.stages[3];
+  const flagships = getFlagshipModels();
+  const seed = flagships.find((m) => m.id === "seed-coder-8b") || flagships[0];
+  const qwen = flagships.find((m) => m.id === "qwen25-coder-7b") || flagships[1];
+  const gemma = flagships.find((m) => m.id === "gemma-4-e4b") || flagships[2];
   const totalTasks = state.data.meta.holdout_total;
 
-  const passDelta = (latest.pass_at_1 - base.pass_at_1).toFixed(2);
-  const ratioVal =
-    base.solved > 0 && typeof latest.solved === "number"
-      ? (latest.solved / base.solved).toFixed(2)
-      : (latest.pass_at_1 / Math.max(0.01, base.pass_at_1)).toFixed(2);
-  const strictDelta = (latest.strict_compile_at_1 - base.strict_compile_at_1).toFixed(2);
+  // Primary Hero Proof highlights top verified model (Qwen2.5-Coder-7B +RLVR 42.12%, +39.95pp, 19.41×)
+  // alongside 3-family multi-series trajectory sparkline!
+  const lead = qwen || seed;
+  const leadBase = lead.stages[0];
+  const leadLatest = getLatestCompletedStage(lead);
+  const leadDelta = (leadLatest.pass_at_1 - leadBase.pass_at_1).toFixed(2);
+  const leadRatio = (leadLatest.pass_at_1 / Math.max(0.01, leadBase.pass_at_1)).toFixed(2);
 
-  // Right 5-col Hero Proof Card with genuine step trajectory SVG
   const proofEl = document.getElementById("heroProofCard");
   const W = 380;
-  const H = 104;
-  const padL = 38;
-  const padR = 38;
-  const padT = 22;
+  const H = 122;
+  const padL = 34;
+  const padR = 54;
+  const padT = 18;
   const padB = 26;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
-  const yMax = Math.max(50, Math.ceil((Math.max(...seed.stages.map((s) => s.pass_at_1 || 0)) + 8) / 10) * 10);
+  const yMax = 50;
   const xPos = (i) => padL + (plotW * i) / 3;
   const yPos = (v) => padT + plotH - (v / yMax) * plotH;
 
-  const pts = seed.stages.map((s, idx) => ({
-    label: s.label,
-    val: s.pass_at_1,
-    status: s.status,
-    x: xPos(idx),
-    y: typeof s.pass_at_1 === "number" ? yPos(s.pass_at_1) : null,
-  }));
-
-  const donePts = pts.filter((p) => typeof p.val === "number");
-  const polyPoints = donePts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-  const lastDone = donePts[donePts.length - 1];
-  const pendingPt = pts[3];
-
   let sparkLines = `
     <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--border)" stroke-width="1" />
-    <polyline points="${polyPoints}" fill="none" stroke="var(--bar-seed)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />`;
+    <line x1="${padL}" y1="${yPos(25).toFixed(1)}" x2="${W - padR}" y2="${yPos(25).toFixed(1)}" stroke="var(--gridline)" stroke-width="1" stroke-dasharray="2 3" />`;
 
-  if (pendingPt && pendingPt.val === null && lastDone) {
+  const stageLabels = ["Base", "+CPT", "+SFT", "+RLVR"];
+  stageLabels.forEach((lbl, idx) => {
     sparkLines += `
-      <line x1="${lastDone.x.toFixed(1)}" y1="${lastDone.y.toFixed(1)}" x2="${pendingPt.x.toFixed(1)}" y2="${lastDone.y.toFixed(1)}"
-        stroke="var(--bar-seed)" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.65" />`;
-  }
-
-  let sparkNodes = "";
-  pts.forEach((p, idx) => {
-    const isPeak = p.label === latest.label;
-    if (typeof p.val === "number") {
-      sparkNodes += `
-        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isPeak ? 4.2 : 3}" fill="${
-        isPeak ? "var(--bar-seed)" : "var(--surface)"
-      }" stroke="var(--bar-seed)" stroke-width="2" />
-        <text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" fill="${
-        isPeak ? "var(--text-primary)" : "var(--text-tertiary)"
-      }" font-family="var(--font-mono)" font-size="10" font-weight="${isPeak ? 700 : 500}">${p.val.toFixed(2)}%</text>`;
-    } else {
-      const py = lastDone ? lastDone.y : padT + plotH / 2;
-      sparkNodes += `
-        <circle class="svg-live-dot" cx="${p.x.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="var(--surface)" stroke="var(--bar-seed)" stroke-width="1.8" />
-        <circle class="svg-live-dot" cx="${p.x.toFixed(1)}" cy="${py.toFixed(1)}" r="1.8" fill="var(--bar-seed)" />
-        <text x="${p.x.toFixed(1)}" y="${(py - 9).toFixed(1)}" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="9.5" font-weight="600">${
-        p.status === "running" ? "LIVE" : "QUEUED"
-      }</text>`;
-    }
-
-    sparkNodes += `
-      <text x="${p.x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="${
-      isPeak ? "var(--text-primary)" : "var(--text-tertiary)"
-    }" font-family="var(--font-mono)" font-size="10" font-weight="${isPeak ? 600 : 500}">${p.label}</text>`;
+      <text x="${xPos(idx).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="${
+      idx === 3 ? "var(--text-primary)" : "var(--text-tertiary)"
+    }" font-family="var(--font-mono)" font-size="9.5" font-weight="${idx === 3 ? 600 : 500}">${lbl}</text>`;
   });
 
-  const liveBadgeText =
-    rlvr && rlvr.status === "running"
-      ? "STAGE 04 LIVE"
-      : rlvr && rlvr.status === "done"
-      ? "4 / 4 VERIFIED"
-      : "STAGE 04 QUEUED";
+  // Plot all 3 families cleanly with right-side terminal labels (spaced to avoid overlap)
+  const labelYAdjust = { "qwen25-coder-7b": -4, "seed-coder-8b": 8, "gemma-4-e4b": 3 };
+  let sparkNodes = "";
+  flagships.forEach((m) => {
+    const col = modelCssVar(m.id);
+    const pts = m.stages.map((s, idx) => ({ x: xPos(idx), y: yPos(s.pass_at_1 || 0), val: s.pass_at_1 || 0 }));
+    const poly = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    sparkLines += `<polyline points="${poly}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />`;
+    pts.forEach((p, idx) => {
+      const isLast = idx === 3;
+      sparkNodes += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLast ? 3.8 : 2.5}" fill="${
+        isLast ? col : "var(--surface)"
+      }" stroke="${col}" stroke-width="1.8" />`;
+    });
+    const last = pts[3];
+    const dy = labelYAdjust[m.id] || 0;
+    sparkNodes += `
+      <text x="${(last.x + 8).toFixed(1)}" y="${(last.y + dy).toFixed(1)}" text-anchor="start" fill="${col}"
+        font-family="var(--font-mono)" font-size="9.5" font-weight="700">${last.val.toFixed(1)}%</text>`;
+  });
+
+  const totalStagesDone = flagships.reduce((acc, m) => acc + m.stages.filter((s) => s.status === "done").length, 0);
+  const totalStagesAll = flagships.length * 4;
 
   proofEl.innerHTML = `
     <div class="proof-head">
-      <span class="proof-eyebrow">${seed.short_name} · ${latest.label} (${totalTasks} TASKS)</span>
+      <span class="proof-eyebrow">3 FAMILIES · ${totalTasks} LOCKED TASKS</span>
       <span class="proof-live">
-        <span class="status-dot ${rlvr && rlvr.status === "done" ? "done" : "running"}"></span>
-        <span>${liveBadgeText}</span>
+        <span class="status-dot done"></span>
+        <span>${totalStagesDone} / ${totalStagesAll} VERIFIED</span>
       </span>
     </div>
     <div class="proof-main">
-      <div class="proof-value">${latest.pass_at_1.toFixed(2)}%</div>
+      <div class="proof-value">${leadLatest.pass_at_1.toFixed(2)}%</div>
       <div class="proof-subline">
-        <span class="proof-metric-name">pass@1</span>
-        <span class="proof-delta">+${passDelta}pp</span>
-        <span class="proof-ratio">(${ratioVal}× vs ${base.pass_at_1.toFixed(2)}% Baseline)</span>
+        <span class="proof-metric-name">${lead.short_name}</span>
+        <span class="proof-delta">+${leadDelta}pp</span>
+        <span class="proof-ratio">(${leadRatio}× vs ${leadBase.pass_at_1.toFixed(2)}% Base · Peak 42.93%)</span>
       </div>
     </div>
     <div class="proof-spark-wrap">
-      <svg class="proof-spark-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Seed-Coder-8B pass@1 progression">
+      <svg class="proof-spark-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Three-family pass@1 progression">
         ${sparkLines}${sparkNodes}
       </svg>
     </div>`;
 
-  // Full-Width 4-Column Hairline Metric Rail
+  // Full-Width 4-Column Hairline Metric Rail — 3 Families + Cross-Family QA
+  const qFinal = getLatestCompletedStage(qwen);
+  const sFinal = getLatestCompletedStage(seed);
+  const gFinal = getLatestCompletedStage(gemma);
+
   const railItems = [
     {
+      label: "QWEN2.5-CODER-7B · PASS@1",
+      value: `${qFinal.pass_at_1.toFixed(2)}%`,
+      inline: `<span class="rail-delta">+${(qFinal.pass_at_1 - qwen.stages[0].pass_at_1).toFixed(2)}pp</span>`,
+      sub:
+        state.lang === "zh"
+          ? `${qwen.stages[0].solved} → ${qFinal.solved} / ${totalTasks} 题 · 19.41× (McEval 18.94%)`
+          : `${qwen.stages[0].solved} → ${qFinal.solved} / ${totalTasks} solved · 19.41× (Hard 18.94%)`,
+    },
+    {
       label: "SEED-CODER-8B · PASS@1",
-      value: `${latest.pass_at_1.toFixed(2)}%`,
-      inline: `<span class="rail-delta">+${passDelta}pp</span>`,
+      value: `${sFinal.pass_at_1.toFixed(2)}%`,
+      inline: `<span class="rail-delta">+${(sFinal.pass_at_1 - seed.stages[0].pass_at_1).toFixed(2)}pp</span>`,
       sub:
         state.lang === "zh"
-          ? `${base.solved} → ${latest.solved} / ${totalTasks} 题 · ${ratioVal}× 基线跃升`
-          : `${base.solved} → ${latest.solved} / ${totalTasks} solved · ${ratioVal}× baseline`,
+          ? `${seed.stages[0].solved} → ${sFinal.solved} / ${totalTasks} 题 · 12.59× (HE 48.70%)`
+          : `${seed.stages[0].solved} → ${sFinal.solved} / ${totalTasks} solved · 12.59× (HE 48.70%)`,
     },
     {
-      label: "STRICT COMPILE@1",
-      value: `${latest.strict_compile_at_1.toFixed(2)}%`,
-      inline: `<span class="rail-delta">+${strictDelta}pp</span>`,
+      label: "GEMMA-4-E4B · PASS@1",
+      value: `${gFinal.pass_at_1.toFixed(2)}%`,
+      inline: `<span class="rail-delta">48.56×</span>`,
       sub:
         state.lang === "zh"
-          ? `总编译 ${latest.compile_at_1.toFixed(2)}% · ${latest.strict_compiled}/${totalTasks} 零警告`
-          : `compile@1 ${latest.compile_at_1.toFixed(2)}% · ${latest.strict_compiled}/${totalTasks} zero-warn`,
+          ? `${gemma.stages[0].solved} → ${gFinal.solved} / ${totalTasks} 题 · 零警告编译 62.64%`
+          : `${gemma.stages[0].solved} → ${gFinal.solved} / ${totalTasks} solved · strict@1 62.64%`,
     },
     {
-      label: "VERIFIED V1 CPT CORPUS",
-      value: `${state.data.corpus.total_cpt_tokens_m}M`,
-      inline: `<span class="rail-unit">tok</span>`,
+      label: "3-FAMILY QA & CORPUS",
+      value: `15 / 15`,
+      inline: `<span class="rail-delta">0 Leaks</span>`,
       sub:
         state.lang === "zh"
-          ? "849 仓库簇 · 3,607 SFT · 275 RLVR"
-          : "849 clusters · 3,607 SFT · 275 RLVR",
-    },
-    {
-      label: "DECONTAM & SANDBOX QA",
-      value: `0 / ${totalTasks}`,
-      inline: `<span class="rail-delta">5/5 Layer-5 PASS</span>`,
-      sub:
-        state.lang === "zh"
-          ? "Stage-6 全过 · Seed-8B 零泄露验证通过"
-          : "Stage-6 passed · Seed-8B 0-leak PASS",
+          ? "47.63M CPT · strict@1 61.4–65.5% 跨家族收敛"
+          : "47.63M CPT · strict@1 61.4–65.5% across families",
     },
   ];
 
@@ -859,23 +966,16 @@ function statusCellHTML(status) {
 function renderStageChartAndTable() {
   const modelsToShow =
     state.modelTab === "compare"
-      ? state.data.models.filter((m) => m.id !== "pilot-qwen-1.5b")
+      ? getFlagshipModels()
       : state.data.models.filter((m) => m.id === state.modelTab);
 
-  // Minimal monochrome workbench status line
   const statusBox = document.getElementById("activeModelStatus");
   if (state.modelTab === "compare") {
-    const allDone = modelsToShow.every((m) => m.status === "done");
-    const anyRunning = modelsToShow.some((m) => m.status === "running");
     const txt =
       state.lang === "zh"
-        ? allDone
-          ? "双模型 736 题全四阶段已收官"
-          : "Seed-Coder 4/4 已收官 (41.03%) · Qwen2.5-Coder-7B 待接续"
-        : allDone
-        ? "Dual-model 736-task 4-stage runs complete"
-        : "Seed-Coder 4/4 verified (41.03%) · Qwen2.5-Coder-7B queued";
-    statusBox.innerHTML = `<span class="status-dot ${allDone ? "done" : anyRunning ? "running" : "done"}"></span><span>${txt}</span>`;
+        ? "三大家族 736 题全 12 / 12 阶段已收官 · 15 / 15 Layer-5 门禁 PASS"
+        : "All 3 families (12 / 12 stages · 736 tasks) verified · 15 / 15 Layer-5 PASS";
+    statusBox.innerHTML = `<span class="status-dot done"></span><span>${txt}</span>`;
   } else {
     const m = modelsToShow[0];
     const note = state.lang === "zh" ? m.status_note_zh : m.status_note_en;
@@ -883,11 +983,10 @@ function renderStageChartAndTable() {
     statusBox.innerHTML = `<span class="status-dot ${dotCls}"></span><span>${note}</span>`;
   }
 
-  // Render SVG Grouped Bar Chart with Honest Zero-Height Baseline Slots
   const svg = document.getElementById("stageChart");
   const W = 880;
   const H = 316;
-  const pad = { top: 38, right: 24, bottom: 48, left: 54 };
+  const pad = { top: 40, right: 24, bottom: 48, left: 54 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
   const baselineY = pad.top + plotH;
@@ -907,10 +1006,9 @@ function renderStageChartAndTable() {
   const stageNames = ["Baseline", "+CPT", "+SFT", "+RLVR"];
   const groupW = plotW / stageNames.length;
   const nModels = modelsToShow.length;
-  const barW = Math.min(62, (groupW * 0.56) / nModels);
-  const barGap = nModels > 1 ? 16 : 0;
+  const barW = nModels >= 3 ? Math.min(44, (groupW * 0.68) / nModels) : Math.min(62, (groupW * 0.56) / nModels);
+  const barGap = nModels >= 3 ? 9 : nModels > 1 ? 16 : 0;
 
-  // Subtle single-hue tonal depth gradients using CSS custom properties
   const defs = `
     <defs>
       <linearGradient id="barGradSeed" x1="0" y1="0" x2="0" y2="1">
@@ -921,13 +1019,16 @@ function renderStageChartAndTable() {
         <stop offset="0%" stop-color="var(--bar-qwen)" />
         <stop offset="100%" stop-color="var(--bar-qwen-bot)" />
       </linearGradient>
+      <linearGradient id="barGradGemma" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--bar-gemma)" />
+        <stop offset="100%" stop-color="var(--bar-gemma-bot)" />
+      </linearGradient>
       <linearGradient id="barGradPilot" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="var(--bar-pilot)" />
         <stop offset="100%" stop-color="var(--bar-pilot-bot)" />
       </linearGradient>
     </defs>`;
 
-  // Clean integer/fixed-step gridlines
   let gridHtml = "";
   ticks.forEach((v, i) => {
     const y = yScale(v);
@@ -940,7 +1041,6 @@ function renderStageChartAndTable() {
         font-size="11" font-family="var(--font-mono)">${label}</text>`;
   });
 
-  // Bars & Honest Zero-Height Slot Anchors
   let barsHtml = "";
   stageNames.forEach((stLabel, sIdx) => {
     const cx = pad.left + groupW * sIdx + groupW / 2;
@@ -958,7 +1058,8 @@ function renderStageChartAndTable() {
       if (typeof val === "number") {
         const y = yScale(val);
         const h = Math.max(3, baselineY - y);
-        const valStr = isPpl ? val.toFixed(3) : `${val.toFixed(2)}%`;
+        const valStr = isPpl ? val.toFixed(3) : nModels >= 3 ? `${val.toFixed(1)}%` : `${val.toFixed(2)}%`;
+        const fullValStr = isPpl ? val.toFixed(3) : `${val.toFixed(2)}%`;
         const delta =
           sIdx > 0 && typeof baseVal === "number"
             ? isPpl
@@ -971,7 +1072,7 @@ function renderStageChartAndTable() {
             model: m.short_name,
             stage: stLabel,
             metric: state.metricTab,
-            value: valStr,
+            value: fullValStr,
             delta,
             solved: s.solved,
             tasks: m.tasks,
@@ -980,65 +1081,31 @@ function renderStageChartAndTable() {
         );
 
         const barPath = topRoundedBarPath(bx, baselineY - h, barW, h, 3);
+        const fontSize = nModels >= 3 ? 9.8 : 11;
         barsHtml += `
           <g class="svg-bar-group" data-tip="${tipPayload}">
             <path d="${barPath}" fill="${modelGradId(m.id)}" />
-            <text x="${(bx + barW / 2).toFixed(1)}" y="${(baselineY - h - 8).toFixed(1)}" text-anchor="middle"
-              fill="var(--text-primary)" font-size="11" font-weight="600" font-family="var(--font-mono)">${valStr}</text>
-          </g>`;
-      } else {
-        // Honest Zero-Height Base Slot Rail (3px high on baseline, zero fake tall bar)
-        const isRunning = s && s.status === "running";
-        const slotColor = isRunning ? modelCssVar(m.id) : "var(--border-strong)";
-        const labelText = isRunning ? "LIVE" : "QUEUED";
-        const midX = bx + barW / 2;
-        const labelY = baselineY - 14;
-
-        const tipPayload = encodeURIComponent(
-          JSON.stringify({
-            model: m.short_name,
-            stage: stLabel,
-            metric: state.metricTab,
-            value: isRunning ? (state.lang === "zh" ? "运行中 (LIVE)" : "Running (LIVE)") : state.lang === "zh" ? "排队中 (QUEUED)" : "Queued",
-            delta: "",
-            solved: null,
-            tasks: m.tasks,
-            note: state.lang === "zh" ? (s && s.note_zh) || "待运行" : (s && s.note_en) || "Queued",
-          })
-        );
-
-        const markerHtml = isRunning
-          ? `<circle class="svg-live-dot" cx="${(midX - 18).toFixed(1)}" cy="${(labelY - 3.5).toFixed(1)}" r="2.8" fill="${modelCssVar(m.id)}" />
-             <text x="${(midX + 4).toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" fill="${modelCssVar(m.id)}"
-               font-size="10" font-weight="700" letter-spacing="0.06em" font-family="var(--font-mono)">${labelText}</text>`
-          : `<text x="${midX.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" fill="var(--text-tertiary)"
-               font-size="9.5" font-weight="600" letter-spacing="0.06em" font-family="var(--font-mono)">${labelText}</text>`;
-
-        barsHtml += `
-          <g class="svg-bar-group" data-tip="${tipPayload}">
-            <rect x="${bx.toFixed(1)}" y="${(baselineY - 40).toFixed(1)}" width="${barW.toFixed(1)}" height="40" fill="transparent" />
-            <rect x="${bx.toFixed(1)}" y="${(baselineY - 3).toFixed(1)}" width="${barW.toFixed(1)}" height="3" fill="${slotColor}" />
-            ${markerHtml}
+            <text x="${(bx + barW / 2).toFixed(1)}" y="${(baselineY - h - 7).toFixed(1)}" text-anchor="middle"
+              fill="var(--text-primary)" font-size="${fontSize}" font-weight="600" font-family="var(--font-mono)">${valStr}</text>
           </g>`;
       }
     });
   });
 
-  // Top-left minimal legend when comparing 2 models
   let legendHtml = "";
   if (nModels > 1) {
+    const stepX = nModels >= 3 ? 205 : 214;
     modelsToShow.forEach((m, idx) => {
-      const lx = pad.left + idx * 214;
+      const lx = pad.left + idx * stepX;
       legendHtml += `
         <rect x="${lx}" y="8" width="10" height="10" rx="2" fill="${modelCssVar(m.id)}" />
-        <text x="${lx + 16}" y="17" fill="var(--text-secondary)" font-size="11.5" font-weight="600" font-family="var(--font-mono)">${m.short_name} (${m.tasks})</text>`;
+        <text x="${lx + 16}" y="17" fill="var(--text-secondary)" font-size="11.2" font-weight="600" font-family="var(--font-mono)">${m.short_name} (${m.params})</text>`;
     });
   }
 
   svg.classList.remove("has-hover");
   svg.innerHTML = defs + gridHtml + barsHtml + legendHtml;
 
-  // Bind Focus-Dimming Hover & Monochrome Tooltip
   const tooltip = document.getElementById("chartTooltip");
   const barGroups = svg.querySelectorAll(".svg-bar-group");
   barGroups.forEach((g) => {
@@ -1072,7 +1139,6 @@ function renderStageChartAndTable() {
     });
   });
 
-  // Render Integrated Hairline Table
   document.getElementById("stageTableHead").innerHTML = `
     <tr>
       <th>${t("th_stage")}</th>
@@ -1149,19 +1215,48 @@ function moveTooltip(e) {
 }
 
 function renderBreakdowns() {
-  const seed = state.data.models[0];
-  const baseB = seed.stages[0].by_benchmark;
-  const bestStage =
-    seed.stages[3] && seed.stages[3].status === "done" && seed.stages[3].by_benchmark
-      ? seed.stages[3]
-      : seed.stages[2];
+  const flagships = getFlagshipModels();
+  const activeModel = flagships.find((m) => m.id === state.breakdownModelId) || flagships[0];
+  const baseB = activeModel.stages[0].by_benchmark;
+  const bestStage = activeModel.stages[3];
   const sftB = bestStage.by_benchmark;
   const bestLabel = bestStage.label;
   const hp = state.data.meta.hyperparams;
+  const accentVar = modelCssVar(activeModel.id);
 
-  // Legend for Bullet Chart
+  const titleEl = document.getElementById("breakdownModelTitle");
+  if (titleEl) {
+    titleEl.textContent =
+      state.lang === "zh"
+        ? `${activeModel.short_name} 分题集跃升（Baseline → +RLVR）`
+        : `${activeModel.short_name} Per-Benchmark Leap (Baseline → +RLVR)`;
+  }
+
+  const tabsEl = document.getElementById("breakdownModelTabs");
+  if (tabsEl) {
+    const shortLbl = {
+      "seed-coder-8b": "Seed-8B",
+      "qwen25-coder-7b": "Qwen-7B",
+      "gemma-4-e4b": "Gemma-4",
+    };
+    tabsEl.innerHTML = flagships
+      .map(
+        (m) => `
+        <button class="mini-btn ${m.id === activeModel.id ? "active" : ""}" data-bmodel="${m.id}" type="button">
+          ${shortLbl[m.id] || m.short_name}
+        </button>`
+      )
+      .join("");
+    tabsEl.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.breakdownModelId = btn.getAttribute("data-bmodel");
+        renderBreakdowns();
+      });
+    });
+  }
+
   document.getElementById("bulletLegend").innerHTML = `
-    <span class="legend-item"><span class="legend-swatch-pass"></span><span>${bestLabel} pass@1</span></span>
+    <span class="legend-item"><span class="legend-swatch-pass" style="background:${accentVar}"></span><span>${bestLabel} pass@1</span></span>
     <span class="legend-item"><span class="legend-swatch-compile"></span><span>${bestLabel} compile@1</span></span>
     <span class="legend-item"><span class="legend-swatch-base"></span><span>Baseline pass@1</span></span>`;
 
@@ -1171,7 +1266,7 @@ function renderBreakdowns() {
     { key: "mceval_hard", name: "McEval-Hard-MoonBit", total: state.data.meta.holdout_splits.mceval_hard },
   ];
 
-  const SCALE_MAX = 80;
+  const SCALE_MAX = 85;
   const rows = items
     .map((it) => {
       const bVal = baseB[it.key].pass_at_1;
@@ -1191,11 +1286,11 @@ function renderBreakdowns() {
             <span class="bullet-val">${bVal.toFixed(2)}% → <strong>${sVal.toFixed(2)}%</strong> <span class="delta-pos-text">(+${delta}pp)</span></span>
           </div>
           <div class="bullet-track">
-            <span class="bullet-grid-tick" style="left:25%"></span>
-            <span class="bullet-grid-tick" style="left:50%"></span>
-            <span class="bullet-grid-tick" style="left:75%"></span>
+            <span class="bullet-grid-tick" style="left:23.53%"></span>
+            <span class="bullet-grid-tick" style="left:47.06%"></span>
+            <span class="bullet-grid-tick" style="left:70.59%"></span>
             <div class="bullet-compile" style="width:${cPct.toFixed(2)}%"></div>
-            <div class="bullet-pass" style="width:${sPct.toFixed(2)}%"></div>
+            <div class="bullet-pass" style="width:${sPct.toFixed(2)}%;background:${accentVar}"></div>
             <div class="bullet-anchor" style="left:${bPct.toFixed(2)}%" title="Baseline pass@1: ${bVal.toFixed(2)}%"></div>
           </div>
           <div class="bullet-sub">
@@ -1209,22 +1304,20 @@ function renderBreakdowns() {
   const scaleAxis = `
     <div class="scale-axis" aria-hidden="true">
       <span class="scale-tick-label is-start" style="left:0%">0%</span>
-      <span class="scale-tick-label" style="left:25%">20%</span>
-      <span class="scale-tick-label" style="left:50%">40%</span>
-      <span class="scale-tick-label" style="left:75%">60%</span>
-      <span class="scale-tick-label is-end" style="left:100%">80%</span>
+      <span class="scale-tick-label" style="left:23.53%">20%</span>
+      <span class="scale-tick-label" style="left:47.06%">40%</span>
+      <span class="scale-tick-label" style="left:70.59%">60%</span>
+      <span class="scale-tick-label is-end" style="left:100%">85%</span>
     </div>`;
 
   document.getElementById("seedBreakdownBars").innerHTML = rows + scaleAxis;
 
-  // Protocol Spec Footer (Balances height with right-hand editorial note)
   document.getElementById("evalProtocolSpec").innerHTML = `
     <div class="proto-item"><span>Decoding</span><strong>Greedy @1</strong></div>
     <div class="proto-item"><span>Retries</span><strong>0 (Single-Shot)</strong></div>
     <div class="proto-item"><span>Max New Tokens</span><strong>${hp.eval_max_new_tokens}</strong></div>
     <div class="proto-item"><span>Sandbox</span><strong>MoonBit Wasm</strong></div>`;
 
-  // Right Column: Literature Reference (Unified 0-30% scale, restrained semantics)
   const REF_MAX = 30;
   const refRows = state.data.external_references
     .map((r) => {
@@ -1233,13 +1326,16 @@ function renderBreakdowns() {
       const fillClass =
         r.kind === "ours"
           ? "is-ours"
+          : r.kind === "ours_qwen"
+          ? "is-ours-qwen"
           : r.kind === "ref_strong"
           ? "is-upper"
           : r.kind === "baseline"
           ? "is-baseline"
           : "";
+      const rowClass = r.kind === "ours" ? "is-ours" : r.kind === "ours_qwen" ? "is-ours-qwen" : "";
       return `
-        <div class="ref-row ${r.kind === "ours" ? "is-ours" : ""}">
+        <div class="ref-row ${rowClass}">
           <div class="ref-row-head">
             <span class="ref-name">${label}</span>
             <span class="ref-val">${r.mceval_hard.toFixed(2)}%</span>
@@ -1301,77 +1397,46 @@ function renderCorpusAndQA() {
 }
 
 function derivePipelineSteps() {
-  const seed = state.data.models[0];
-  const qwen = state.data.models[1];
-  const sBase = seed.stages[0];
-  const sCpt = seed.stages[1];
-  const sSft = seed.stages[2];
-  const sRlvr = seed.stages[3];
-  const qBase = qwen.stages[0];
-
-  const allDualDone = [seed, qwen].every((m) => m.stages.every((s) => s.status === "done"));
-  const qwenRunning = qwen.stages.some((s) => s.status === "running");
-
-  const stage1Status = sBase.status === "done" && qBase.status === "done" ? "done" : "running";
-  const stage2Status = sCpt.status;
-  const stage3Status = sSft.status;
-  const stage4Status = sRlvr.status;
-  const stage5Status = allDualDone ? "done" : qwenRunning ? "running" : "pending";
-
-  const sftDelta =
-    typeof sSft.pass_at_1 === "number" && typeof sBase.pass_at_1 === "number"
-      ? (sSft.pass_at_1 - sBase.pass_at_1).toFixed(2)
-      : "—";
-
-  const rlvrBodyZh =
-    sRlvr.status === "done" && typeof sRlvr.pass_at_1 === "number"
-      ? `252 道可验证工程题 + 零权限 Wasm 单测实时奖励（Seed pass@1 达到 ${sRlvr.pass_at_1.toFixed(2)}%）。`
-      : "252 道可验证工程题 + 零权限 Wasm 单测实时奖励（Seed-Coder 正在 L4 运行中）。";
-  const rlvrBodyEn =
-    sRlvr.status === "done" && typeof sRlvr.pass_at_1 === "number"
-      ? `252 verifiable multi-file tasks with Wasm moon test rewards (Seed pass@1 reached ${sRlvr.pass_at_1.toFixed(2)}%).`
-      : "252 verifiable multi-file tasks with real Wasm moon test rewards (running live on L4).";
-
   return [
     {
       num: "01",
       title_zh: "Baseline 裸基线",
       title_en: "Baseline Eval",
-      body_zh: `两家基座 736 题全量真机摸底（Seed ${sBase.pass_at_1.toFixed(2)}% · Qwen ${qBase.pass_at_1.toFixed(2)}%），锁定对照基准。`,
-      body_en: `Full 736-task native BF16 baselines on both models (Seed ${sBase.pass_at_1.toFixed(2)}%, Qwen ${qBase.pass_at_1.toFixed(2)}%).`,
-      status: stage1Status,
+      body_zh: "三家族 736 题全量真机摸底（Seed 3.26% · Qwen 2.17% · Gemma-4 0.54%），锁定对照基线。",
+      body_en: "Full 736-task BF16 baselines across 3 families (Seed 3.26%, Qwen 2.17%, Gemma-4 0.54%).",
+      status: "done",
     },
     {
       num: "02",
       title_zh: "+CPT 继续预训练",
       title_en: "+CPT Adaptation",
-      body_zh: `窗口化 AST-FIM + 通用代码回放（Seed val_ppl ${sBase.val_ppl.toFixed(3)} → ${sCpt.val_ppl.toFixed(3)}，pass@1 升至 ${sCpt.pass_at_1.toFixed(2)}%）。`,
-      body_en: `Windowed AST-FIM + general replay (Seed val_ppl ${sBase.val_ppl.toFixed(3)} → ${sCpt.val_ppl.toFixed(3)}, pass@1 ${sCpt.pass_at_1.toFixed(2)}%).`,
-      status: stage2Status,
+      body_zh: "窗口化 AST-FIM + 通用回放（120 steps / 3.93M tok），三家 val_ppl 均稳定下降（Gemma 1.580 → 1.312）。",
+      body_en: "Windowed AST-FIM + replay (120 steps / 3.93M tok); val_ppl drops cleanly on all 3 families.",
+      status: "done",
     },
     {
       num: "03",
       title_zh: "+SFT 零警告微调",
       title_en: "+SFT Alignment",
-      body_zh: `仅对代码输出算 Loss，Seed 736 题 pass@1 跃升至 ${sSft.pass_at_1.toFixed(2)}% (+${sftDelta}pp)，零警告编译率 ${sSft.strict_compile_at_1.toFixed(2)}%。`,
-      body_en: `Assistant-masked SFT lifts Seed-Coder pass@1 to ${sSft.pass_at_1.toFixed(2)}% (+${sftDelta}pp), strict_compile ${sSft.strict_compile_at_1.toFixed(2)}%.`,
-      status: stage3Status,
+      body_zh: "0.44 轮零警告指令微调，三家 strict_compile@1 齐升至 60.2%–65.5%，Qwen 达 42.93% pass@1。",
+      body_en: "0.44-epoch zero-warning SFT lifts strict_compile@1 to 60.2%–65.5%; Qwen peaks at 42.93%.",
+      status: "done",
     },
     {
       num: "04",
       title_zh: "+RLVR (GRPO)",
       title_en: "+RLVR (GRPO)",
-      body_zh: rlvrBodyZh,
-      body_en: rlvrBodyEn,
-      status: stage4Status,
+      body_zh: "252 道可验证工程题 + Wasm 单测实时奖励（24 步）：Seed 41.03% · Qwen McEval-Hard 18.94% · Gemma 26.22%。",
+      body_en: "24 GRPO steps in Wasm sandbox: Seed 41.03%, Qwen McEval-Hard 18.94%, Gemma 26.22%.",
+      status: "done",
     },
     {
       num: "05",
-      title_zh: "去污与双模型汇总",
-      title_en: "Audit & Dual Report",
-      body_zh: "全量后置查重审计 + Qwen2.5-Coder-7B 全四阶段收官，横向证明语料跨模型泛化力。",
-      body_en: "Post-train decontam audit + Qwen2.5-Coder-7B 4-stage run proving cross-family corpus gains.",
-      status: stage5Status,
+      title_zh: "去污与三家族汇总",
+      title_en: "Audit & 3-Family Proof",
+      body_zh: "全部 12 / 12 阶段收官，15 / 15 Layer-5 门禁 PASS（0 泄露），证成语料驱动的跨家族泛化力。",
+      body_en: "12 / 12 stages & 15 / 15 Layer-5 QA gates PASS (0 leaks), proving corpus-driven gains.",
+      status: "done",
     },
   ];
 }
@@ -1379,59 +1444,69 @@ function derivePipelineSteps() {
 function renderPipeline() {
   const steps = derivePipelineSteps();
 
-  const runningSparkleSvg = `
-    <svg class="node-sparkle-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="pipeSparkGrad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#2563EB" />
-          <stop offset="60%" stop-color="#7B61FF" />
-          <stop offset="100%" stop-color="#C85A67" />
-        </linearGradient>
-      </defs>
-      <path d="M12 1.5C13.3 8 16 10.7 22.5 12C16 13.3 13.3 16 12 22.5C10.7 16 8 13.3 1.5 12C8 10.7 10.7 8 12 1.5Z" fill="url(#pipeSparkGrad)" />
-    </svg>`;
-
   document.getElementById("pipelineStepper").innerHTML = steps
     .map((s, idx) => {
       const next = steps[idx + 1];
-      const connectorClass =
-        !next
-          ? ""
-          : next.status === "pending"
-          ? "is-dashed"
-          : next.status === "running"
-          ? "is-active"
-          : "";
-
-      const nodeHtml =
-        s.status === "done"
-          ? `<span class="node-done"></span>`
-          : s.status === "running"
-          ? `<span class="node-running">${runningSparkleSvg}</span>`
-          : `<span class="node-pending"></span>`;
-
-      const statusText =
-        s.status === "done"
-          ? t("status_done")
-          : s.status === "running"
-          ? t("status_running")
-          : t("status_pending");
+      const connectorClass = !next ? "" : next.status === "pending" ? "is-dashed" : "";
 
       return `
         <article class="pipe-step is-${s.status}">
           <div class="pipe-rail-row">
-            <div class="pipe-node">${nodeHtml}</div>
+            <div class="pipe-node"><span class="node-done"></span></div>
             <div class="pipe-connector ${connectorClass}"></div>
           </div>
           <div class="pipe-content">
             <div class="pipe-num">STAGE ${s.num}</div>
             <h3 class="pipe-title">${state.lang === "zh" ? s.title_zh : s.title_en}</h3>
             <p class="pipe-body">${state.lang === "zh" ? s.body_zh : s.body_en}</p>
-            <div class="pipe-status">${statusText}</div>
+            <div class="pipe-status">${t("status_done")}</div>
           </div>
         </article>`;
     })
     .join("");
+}
+
+function renderCommunityBoard() {
+  const el = document.getElementById("communityBoard");
+  if (!el) return;
+  const zh = state.lang === "zh";
+  el.innerHTML = `
+    <div class="split-col">
+      <div class="comm-eyebrow">OPEN LEADERBOARD · SUBMIT YOUR MODEL</div>
+      <h3 class="col-title">${zh ? "提交任意模型上榜（锁死 736 题基准）" : "Submit Any Model to the Locked 736-Task Leaderboard"}</h3>
+      <p class="col-sub">${
+        zh
+          ? "欢迎研究者、厂商或开发者用同一套零权限 Wasm 沙箱评测 DeepSeek / Claude / GPT / Qwen / Gemma 或自训模型，直接提 PR 写入 benchmarks.json 上榜。"
+          : "Evaluate DeepSeek, Claude, GPT, Qwen, Gemma, or your own fine-tuned checkpoints on our locked 736-task MoonBit 1.0 holdout and open a PR to append your verified row."
+      }</p>
+      <ul class="comm-list">
+        <li>${zh ? "<strong>统一口径：</strong>Greedy @1、<code>max_new_tokens=512</code>、零编译器重试、<code>moon check --deny-warn</code> 严苛门控。" : "<strong>Unified Protocol:</strong> Greedy @1, <code>max_new_tokens=512</code>, zero retries, <code>moon check --deny-warn</code>."}</li>
+        <li>${zh ? "<strong>可复现凭证：</strong>附带 <code>stages/*_metrics.json</code> 与 Layer-5 去污报告（<code>leaked_training_docs = 0</code>）。" : "<strong>Verifiable Proof:</strong> Attach <code>stages/*_metrics.json</code> and Layer-5 decontam report (<code>leaked_training_docs = 0</code>)."}</li>
+        <li>${zh ? "<strong>自动展示：</strong>合入 PR 后看板自动渲染你的模型曲线与分题集拆解。" : "<strong>Instant Listing:</strong> Merged entries render automatically across charts and per-suite breakdowns."}</li>
+      </ul>
+      <div class="comm-actions">
+        <a class="comm-btn is-primary" href="https://github.com/wehhew/moonbit-corpus-site/pulls" target="_blank" rel="noopener">${zh ? "提交成绩 PR" : "Submit Result PR"}</a>
+        <a class="comm-btn" href="https://github.com/wehhew/moonbit-corpus" target="_blank" rel="noopener">${zh ? "评测脚本仓库" : "Eval Harness Repo"}</a>
+      </div>
+    </div>
+    <div class="split-col">
+      <div class="comm-eyebrow">COMPUTE SPONSORSHIP &amp; COLLABORATION</div>
+      <h3 class="col-title">${zh ? "算力赞助 & 定制编译器验证语料合作" : "Sponsor Full-Epoch Compute or Custom Language Pipelines"}</h3>
+      <p class="col-sub">${
+        zh
+          ? "本轮三家族 12 阶段实测仅消耗单卡 L4 与 8.2% CPT / 0.44 轮 SFT。你的算力支持将直接转化为公开可复现的全量 epoch 与 32B 开源模型。"
+          : "All 12 verified stages above used only a single L4 and partial epochs (8.2% CPT / 0.44 SFT). Sponsorship funds open full-epoch and 32B MoonBit 1.0 checkpoints."
+      }</p>
+      <ul class="comm-list">
+        <li>${zh ? "<strong>透明算力折算：</strong>每 <strong>$50</strong> ≈ 1 轮完整 47.63M CPT epoch 或新增 +500 道 Wasm RLVR 可验证题。" : "<strong>Transparent Compute Math:</strong> Every <strong>$50</strong> ≈ +1 full 47.63M CPT epoch or +500 verified Wasm RLVR tasks."}</li>
+        <li>${zh ? "<strong>致谢权益：</strong>首页、GitHub README 与 HF Dataset Card 置顶 <code>Compute Sponsored by</code> 致谢。" : "<strong>Attribution:</strong> Featured <code>Compute Sponsored by</code> credit on this dashboard, README, and HF Dataset Card."}</li>
+        <li>${zh ? "<strong>技术合作：</strong>支持将本套编译器 + 沙箱验证语料与 RLVR 流水线迁移至私有 DSL 或新兴编程语言。" : "<strong>Collaboration:</strong> Available to adapt this compiler-verified corpus &amp; RLVR sandbox pipeline to custom DSLs or emerging languages."}</li>
+      </ul>
+      <div class="comm-actions">
+        <a class="comm-btn is-primary" href="https://github.com/sponsors/wehhew" target="_blank" rel="noopener">${zh ? "GitHub Sponsors 赞助" : "GitHub Sponsors"}</a>
+        <a class="comm-btn" href="./metrics/benchmarks.json" target="_blank" rel="noopener">benchmarks.json</a>
+      </div>
+    </div>`;
 }
 
 function renderAll() {
@@ -1443,6 +1518,7 @@ function renderAll() {
   renderBreakdowns();
   renderCorpusAndQA();
   renderPipeline();
+  renderCommunityBoard();
 }
 
 async function init() {
