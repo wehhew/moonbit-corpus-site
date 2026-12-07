@@ -556,10 +556,10 @@ const I18N = {
     sec_pipe_title: "端到端验证流程与三家族跨模型结论",
     sec_pipe_desc:
       "Seed-Coder-8B、Qwen2.5-Coder-7B 与 Gemma-4-E4B 三家独立基座锁定完全一致的数据切分、超参数与评测沙箱：三者零警告编译率全部收敛至 61.4%–65.5%，充分证明提分源于语料质量而非基座偶然性。",
-    sec_comm_eyebrow: "05 / OPEN LEADERBOARD & COMPUTE",
-    sec_comm_title: "开放评测榜单 & 算力赞助共建",
+    sec_comm_eyebrow: "05 / OPEN LEADERBOARD & CONTRIBUTE",
+    sec_comm_title: "开放评测榜单 & 社区语料共建",
     sec_comm_desc:
-      "欢迎社区提交任意开源/闭源或自训模型在锁死 736 题基准上的真机成绩；也欢迎算力赞助与定制编译器验证语料 / RLVR 沙箱流水线合作。",
+      "欢迎社区提交任意开源/闭源或自训模型在锁死 736 题基准上的真机成绩，也欢迎推荐更多宽松协议 MoonBit 1.0 优质代码库或探讨定制语料流水线合作。",
     footer_copy: " · MoonBit 1.0 编译器与 Wasm 沙箱验证语料看板 · 更新于 ",
     tab_compare: "三家族对比",
     status_done: "已出分",
@@ -611,10 +611,10 @@ const I18N = {
     sec_pipe_title: "End-to-End Verification Pipeline & Cross-Family Proof",
     sec_pipe_desc:
       "Seed-Coder-8B, Qwen2.5-Coder-7B, and Gemma-4-E4B share identical splits, hyperparameters, and sandbox verification: all three converge to 61.4%–65.5% strict_compile@1, proving corpus-driven generalization.",
-    sec_comm_eyebrow: "05 / OPEN LEADERBOARD & COMPUTE",
-    sec_comm_title: "Open Community Leaderboard & Compute Sponsorship",
+    sec_comm_eyebrow: "05 / OPEN LEADERBOARD & CONTRIBUTE",
+    sec_comm_title: "Open Community Leaderboard & Corpus Collaboration",
     sec_comm_desc:
-      "Submit any open, frontier, or fine-tuned model evaluated on our locked 736-task MoonBit 1.0 benchmark via PR, or sponsor full-epoch / 32B compute runs.",
+      "Submit any open, frontier, or fine-tuned model evaluated on our locked 736-task MoonBit 1.0 benchmark via PR, or contribute new permissive MoonBit 1.0 repositories.",
     footer_copy: " · MoonBit 1.0 Compiler- & Wasm-Verified Corpus Dashboard · Updated ",
     tab_compare: "3-Family Compare",
     status_done: "Verified",
@@ -1490,20 +1490,20 @@ function renderCommunityBoard() {
       </div>
     </div>
     <div class="split-col">
-      <div class="comm-eyebrow">COMPUTE SPONSORSHIP &amp; COLLABORATION</div>
-      <h3 class="col-title">${zh ? "算力赞助 & 定制编译器验证语料合作" : "Sponsor Full-Epoch Compute or Custom Language Pipelines"}</h3>
+      <div class="comm-eyebrow">CONTRIBUTE SOURCES &amp; COLLABORATE</div>
+      <h3 class="col-title">${zh ? "社区数据源共建 & 定制语料流水线合作" : "Contribute Permissive Sources & Pipeline Collaboration"}</h3>
       <p class="col-sub">${
         zh
-          ? "本轮三家族 12 阶段实测仅消耗单卡 L4 与 8.2% CPT / 0.44 轮 SFT。你的算力支持将直接转化为公开可复现的全量 epoch 与 32B 开源模型。"
-          : "All 12 verified stages above used only a single L4 and partial epochs (8.2% CPT / 0.44 SFT). Sponsorship funds open full-epoch and 32B MoonBit 1.0 checkpoints."
+          ? "欢迎通过清单 PR 推荐更多宽松协议 MoonBit 1.0 仓库（无需提交源码副本），并自动经 4 层进清洗前预查重门禁防重复与防 RL 串味。"
+          : "Recommend permissive MoonBit 1.0 repositories via manifest PR (no raw source copies in Git), automatically screened by our 4-layer pre-cleaning dedup & RL-isolation CLI."
       }</p>
       <ul class="comm-list">
-        <li>${zh ? "<strong>透明算力折算：</strong>每 <strong>¥350（约 $50）</strong> ≈ 1 轮完整 47.63M CPT epoch 或新增 +500 道 Wasm RLVR 可验证题。" : "<strong>Transparent Compute Math:</strong> Every <strong>¥350 (~$50)</strong> ≈ +1 full 47.63M CPT epoch or +500 verified Wasm RLVR tasks."}</li>
-        <li>${zh ? "<strong>致谢权益：</strong>首页、GitHub README 与 HF Dataset Card 置顶 <code>Compute Sponsored by</code> 致谢。" : "<strong>Attribution:</strong> Featured <code>Compute Sponsored by</code> credit on this dashboard, README, and HF Dataset Card."}</li>
-        <li>${zh ? "<strong>技术合作：</strong>支持将本套编译器 + 沙箱验证语料与 RLVR 流水线迁移至私有 DSL 或新兴编程语言。" : "<strong>Collaboration:</strong> Available to adapt this compiler-verified corpus &amp; RLVR sandbox pipeline to custom DSLs or emerging languages."}</li>
+        <li>${zh ? "<strong>交清单不交源码：</strong>向 <code>configs/community_sources.yaml</code> 提交仓库 URL 与 SPDX 协议即可。" : "<strong>Manifest-Only Delivery:</strong> Append repo URL and permissive SPDX to <code>configs/community_sources.yaml</code>."}</li>
+        <li>${zh ? "<strong>4 层进清洗前查重：</strong>通过 <code>mbcorpus precheck-incoming</code> 毫秒拦截重复 URL、改名 Fork、近重复与 RL 冲突。" : "<strong>4-Layer Pre-Ingest Dedup:</strong> Run <code>mbcorpus precheck-incoming</code> to filter duplicate URLs, forks, near-dups, and RL conflicts."}</li>
+        <li>${zh ? "<strong>技术与算力合作：</strong>支持将本套编译器 + Wasm 沙箱验证语料与 RLVR 流水线迁移至私有 DSL 或新兴编程语言，欢迎在 Issue 联系。" : "<strong>Collaboration:</strong> Open to full-epoch compute collaborations and adapting this compiler-verified corpus &amp; RLVR pipeline to other languages or DSLs via GitHub Issues."}</li>
       </ul>
       <div class="comm-actions">
-        <a class="comm-btn is-primary" href="https://afdian.com/a/wehhew" target="_blank" rel="noopener">${zh ? "前往爱发电赞助" : "Sponsor on Afdian"}</a>
+        <a class="comm-btn is-primary" href="https://github.com/wehhew/moonbit-corpus/issues" target="_blank" rel="noopener">${zh ? "推荐数据源 / 合作交流" : "Submit Source / Contact"}</a>
         <a class="comm-btn" href="./metrics/benchmarks.json" target="_blank" rel="noopener">benchmarks.json</a>
       </div>
     </div>`;
