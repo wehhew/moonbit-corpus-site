@@ -528,7 +528,7 @@ const I18N = {
     nav_corpus: "语料结构",
     nav_pipeline: "验证流程",
     nav_community: "开放榜单",
-    nav_sponsor: "赞助算力",
+    nav_sponsor: "爱发电赞助",
     hero_live_eyebrow: "3 MODEL FAMILIES · 12 / 12 STAGES VERIFIED · 736 HOLDOUTS",
     hero_title_html:
       '经编译器与 Wasm 沙箱静态验证的<br class="hero-br" /><span class="brand-accent">MoonBit 1.0</span> 大模型训练语料',
@@ -583,7 +583,7 @@ const I18N = {
     nav_corpus: "Corpus",
     nav_pipeline: "Pipeline",
     nav_community: "Leaderboard",
-    nav_sponsor: "Sponsor Compute",
+    nav_sponsor: "Afdian",
     hero_live_eyebrow: "3 MODEL FAMILIES · 12 / 12 STAGES VERIFIED · 736 HOLDOUTS",
     hero_title_html:
       'Compiler- &amp; Wasm-Verified<br class="hero-br" /> <span class="brand-accent">MoonBit 1.0</span> LLM Training Corpus',
@@ -1498,12 +1498,12 @@ function renderCommunityBoard() {
           : "All 12 verified stages above used only a single L4 and partial epochs (8.2% CPT / 0.44 SFT). Sponsorship funds open full-epoch and 32B MoonBit 1.0 checkpoints."
       }</p>
       <ul class="comm-list">
-        <li>${zh ? "<strong>透明算力折算：</strong>每 <strong>$50</strong> ≈ 1 轮完整 47.63M CPT epoch 或新增 +500 道 Wasm RLVR 可验证题。" : "<strong>Transparent Compute Math:</strong> Every <strong>$50</strong> ≈ +1 full 47.63M CPT epoch or +500 verified Wasm RLVR tasks."}</li>
+        <li>${zh ? "<strong>透明算力折算：</strong>每 <strong>¥350（约 $50）</strong> ≈ 1 轮完整 47.63M CPT epoch 或新增 +500 道 Wasm RLVR 可验证题。" : "<strong>Transparent Compute Math:</strong> Every <strong>¥350 (~$50)</strong> ≈ +1 full 47.63M CPT epoch or +500 verified Wasm RLVR tasks."}</li>
         <li>${zh ? "<strong>致谢权益：</strong>首页、GitHub README 与 HF Dataset Card 置顶 <code>Compute Sponsored by</code> 致谢。" : "<strong>Attribution:</strong> Featured <code>Compute Sponsored by</code> credit on this dashboard, README, and HF Dataset Card."}</li>
         <li>${zh ? "<strong>技术合作：</strong>支持将本套编译器 + 沙箱验证语料与 RLVR 流水线迁移至私有 DSL 或新兴编程语言。" : "<strong>Collaboration:</strong> Available to adapt this compiler-verified corpus &amp; RLVR sandbox pipeline to custom DSLs or emerging languages."}</li>
       </ul>
       <div class="comm-actions">
-        <a class="comm-btn is-primary" href="https://github.com/sponsors/wehhew" target="_blank" rel="noopener">${zh ? "GitHub Sponsors 赞助" : "GitHub Sponsors"}</a>
+        <a class="comm-btn is-primary" href="https://afdian.com/a/wehhew" target="_blank" rel="noopener">${zh ? "前往爱发电赞助" : "Sponsor on Afdian"}</a>
         <a class="comm-btn" href="./metrics/benchmarks.json" target="_blank" rel="noopener">benchmarks.json</a>
       </div>
     </div>`;
