@@ -38,12 +38,12 @@ const FALLBACK_DATA = {
         id: "cpt_permissive",
         rows: 2037,
         hero_stat: "47.63M",
-        hero_unit_zh: "tokens · 849 仓库簇 · 2,037 包",
-        hero_unit_en: "tokens · 849 repo clusters · 2,037 packs",
-        metric_label_zh: "47.63M tokens · 849 仓库簇",
-        metric_label_en: "47.63M tokens · 849 repo clusters",
-        detail_zh: "767 tier1_verified + 1,270 tier2_migrated；单簇占比上限 1.11% (≤8%)；含 AST 对齐 FIM 区间",
-        detail_en: "767 tier1_verified + 1,270 tier2_migrated; max single-cluster share 1.11% (≤8%); AST-aligned FIM spans",
+        hero_unit_zh: "tokens · 849 独立代码库 · 2,037 包",
+        hero_unit_en: "tokens · 849 source repos · 2,037 packs",
+        metric_label_zh: "47.63M tokens · 849 独立代码库",
+        metric_label_en: "47.63M tokens · 849 source repos",
+        detail_zh: "767 个原生 1.0 编译通过 + 1,270 个经 AST 自动迁移至 1.0；单代码库占比上限 1.11% (≤8%)；含 AST 对齐 FIM 补全区间",
+        detail_en: "767 native MoonBit 1.0 verified + 1,270 AST-migrated to 1.0; max single-repo share 1.11% (≤8%); includes AST-aligned FIM spans",
         license: "Permissive Only",
       },
       {
@@ -54,31 +54,31 @@ const FALLBACK_DATA = {
         hero_unit_en: "instruction pairs · 100% --deny-warn",
         metric_label_zh: "3,607 条指令样本 · 100% 零警告编译",
         metric_label_en: "3,607 instruction pairs · 100% --deny-warn",
-        detail_zh: "3,213 docstring_to_code + 394 compiler_repair；全部通过 moon check --deny-warn 校验",
-        detail_en: "3,213 docstring_to_code + 394 compiler_repair; 100% verified under moon check --deny-warn",
+        detail_zh: "3,213 条需求生成代码 + 394 条编译报错修复；全部通过 moon check --deny-warn 严苛校验",
+        detail_en: "3,213 docstring-to-code + 394 compiler-error repair pairs; 100% verified under moon check --deny-warn",
         license: "Permissive · 0% ShareAlike",
       },
       {
         id: "rl_verifiable",
         rows: 275,
         hero_stat: "275",
-        hero_unit_zh: "道可验证题 · 64 独占簇",
-        hero_unit_en: "verifiable tasks · 64 exclusive clusters",
-        metric_label_zh: "252 train + 23 val · 64 独占簇",
-        metric_label_en: "252 train + 23 val · 64 exclusive clusters",
-        detail_zh: "252 train + 23 val；零权限 Wasm 沙箱验证；正/负双探针校验 (ref_score=1.0, cheat_score=0.0)",
-        detail_en: "252 train + 23 val; zero-privilege Wasm sandbox; positive/negative probe verified (ref_score=1.0, cheat_score=0.0)",
+        hero_unit_zh: "道可验证题 · 64 个 RL 专属代码库",
+        hero_unit_en: "verifiable tasks · 64 RL-only repos",
+        metric_label_zh: "252 train + 23 val · 64 个 RL 专属代码库",
+        metric_label_en: "252 train + 23 val · 64 RL-only repos",
+        detail_zh: "252 训练 + 23 验证；零权限 Wasm 沙箱单测评分；反作弊双检通过（标准解 1.0，占位/作弊代码 0.0）",
+        detail_en: "252 train + 23 val; zero-privilege Wasm sandbox unit-test scoring; anti-cheat verified (reference=1.0, stub/cheat=0.0)",
         license: "Permissive · RL-Exclusive",
       },
       {
         id: "cpt_docs_cc_by_sa",
         rows: 23,
         hero_stat: "23",
-        hero_unit_zh: "篇官方文档 · 物理隔离分片",
-        hero_unit_en: "official docs · physically isolated",
-        metric_label_zh: "23 篇官方文档 · 物理隔离",
-        metric_label_en: "23 official docs · physically isolated",
-        detail_zh: "经 git log --follow 与 git blame 逐行版权溯源的 moonbit-docs 1.0 官方文档，独立封装不混入宽容许可分片",
+        hero_unit_zh: "篇官方文档 · 独立协议隔离",
+        hero_unit_en: "official docs · license isolated",
+        metric_label_zh: "23 篇官方文档 · 独立协议隔离",
+        metric_label_en: "23 official docs · license isolated",
+        detail_zh: "经 git log --follow 与 git blame 逐行版权溯源的 moonbit-docs 1.0 官方文档，独立封装不混入宽松协议分片",
         detail_en: "Line-level git blame provenance-verified official moonbit-docs, isolated from permissive configs",
         license: "CC-BY-SA-4.0 · Isolated",
       },
@@ -100,30 +100,30 @@ const FALLBACK_DATA = {
       },
       {
         key: "cluster_overlap",
-        value: "∅ (0)",
-        label_zh: "(CPT ∪ SFT) ∩ RL 簇重叠",
-        label_en: "(CPT ∪ SFT) ∩ RL Cluster Overlap",
+        value: "0",
+        label_zh: "CPT / SFT 与 RL 数据源重叠数",
+        label_en: "CPT / SFT vs RL Source Overlap",
         passed: true,
       },
       {
         key: "max_cluster_share",
         value: "1.11%",
-        label_zh: "单仓库簇最高 Token 占比 (阈值 ≤8%)",
-        label_en: "Max Single-Cluster Share (Cap ≤8%)",
+        label_zh: "单代码库最高 Token 占比（上限 ≤8%）",
+        label_en: "Max Single-Repo Token Share (Cap ≤8%)",
         passed: true,
       },
       {
         key: "reward_seam",
         value: "1.0 / 0.0",
-        label_zh: "RLVR 奖励探针 (真解=1.0 / 作弊桩=0.0)",
-        label_en: "RLVR Seam Check (Ref=1.0 / Cheat=0.0)",
+        label_zh: "RLVR 反作弊双检（标准解=1.0 / 作弊=0.0）",
+        label_en: "RLVR Anti-Cheat Check (Ref=1.0 / Cheat=0.0)",
         passed: true,
       },
       {
-        key: "layer5_qa",
+        key: "eval_qa",
         value: "15 / 15 PASS",
-        label_zh: "三家族 Layer-5 全量质量门禁",
-        label_en: "3-Family Layer-5 QA Gates Passed",
+        label_zh: "三家族自动化评测质量门禁全过",
+        label_en: "3-Family Automated Eval QA Gates Passed",
         passed: true,
       },
     ],
@@ -137,8 +137,8 @@ const FALLBACK_DATA = {
       params: "8B",
       tasks: 736,
       status: "done",
-      status_note_zh: "736 题全四阶段已收官 · 5/5 Layer-5 门禁 PASS（pass@1 3.26% → 41.03%，12.59×）",
-      status_note_en: "All 4 stages (736 tasks) verified · 5/5 Layer-5 PASS (pass@1 3.26% → 41.03%, 12.59×)",
+      status_note_zh: "736 题全四阶段已收官 · 0 泄露核验通过（pass@1 3.26% → 41.03%，12.59×）",
+      status_note_en: "All 4 stages (736 tasks) verified · 0-leak audit passed (pass@1 3.26% → 41.03%, 12.59×)",
       accent: "#2563EB",
       accent_dark: "#5B9BFF",
       stages: [
@@ -226,8 +226,8 @@ const FALLBACK_DATA = {
       params: "7B",
       tasks: 736,
       status: "done",
-      status_note_zh: "736 题全四阶段已收官 · 5/5 Layer-5 门禁 PASS（pass@1 2.17% → 42.12%，19.41×；McEval-Hard 18.94%）",
-      status_note_en: "All 4 stages (736 tasks) verified · 5/5 Layer-5 PASS (pass@1 2.17% → 42.12%, 19.41×; McEval-Hard 18.94%)",
+      status_note_zh: "736 题全四阶段已收官 · 0 泄露核验通过（pass@1 2.17% → 42.12%，19.41×；McEval-Hard 18.94%）",
+      status_note_en: "All 4 stages (736 tasks) verified · 0-leak audit passed (pass@1 2.17% → 42.12%, 19.41×; McEval-Hard 18.94%)",
       accent: "#7B61FF",
       accent_dark: "#A78BFA",
       stages: [
@@ -315,8 +315,8 @@ const FALLBACK_DATA = {
       params: "4B eff.",
       tasks: 736,
       status: "done",
-      status_note_zh: "736 题全四阶段已收官 · 5/5 Layer-5 门禁 PASS（pass@1 0.54% → 26.22%，48.56×；strict_compile@1 62.64%）",
-      status_note_en: "All 4 stages (736 tasks) verified · 5/5 Layer-5 PASS (pass@1 0.54% → 26.22%, 48.56×; strict_compile@1 62.64%)",
+      status_note_zh: "736 题全四阶段已收官 · 0 泄露核验通过（pass@1 0.54% → 26.22%，48.56×；strict_compile@1 62.64%）",
+      status_note_en: "All 4 stages (736 tasks) verified · 0-leak audit passed (pass@1 0.54% → 26.22%, 48.56×; strict_compile@1 62.64%)",
       accent: "#0D9488",
       accent_dark: "#2DD4BF",
       stages: [
@@ -398,14 +398,14 @@ const FALLBACK_DATA = {
     },
     {
       id: "pilot-qwen-1.5b",
-      name: "Qwen/Qwen2.5-Coder-1.5B (Pilot · T4)",
-      short_name: "Pilot 1.5B",
-      family: "Pilot Validation",
+      name: "Qwen/Qwen2.5-Coder-1.5B (1.5B · T4)",
+      short_name: "Qwen 1.5B (T4)",
+      family: "1.5B Sanity Check",
       params: "1.5B",
       tasks: 36,
       status: "done",
-      status_note_zh: "1.2% 小样本先导验证（52 CPT + 50 SFT + 12 RLVR），36 题全四阶段已收官",
-      status_note_en: "1.2% pilot validation (52 CPT + 50 SFT + 12 RLVR), 36-task 4-stage run complete",
+      status_note_zh: "1.2% 小样本早期验证（52 CPT + 50 SFT + 12 RLVR），36 题全四阶段已收官",
+      status_note_en: "1.2% small-sample early check (52 CPT + 50 SFT + 12 RLVR), 36-task 4-stage run complete",
       accent: "#C85A67",
       accent_dark: "#E07A86",
       stages: [
@@ -526,15 +526,15 @@ const I18N = {
     nav_benchmarks: "评测看板",
     nav_breakdown: "分题集拆解",
     nav_corpus: "语料结构",
-    nav_pipeline: "五阶段流程",
+    nav_pipeline: "验证流程",
     nav_community: "开放榜单",
     nav_sponsor: "赞助算力",
     hero_live_eyebrow: "3 MODEL FAMILIES · 12 / 12 STAGES VERIFIED · 736 HOLDOUTS",
     hero_title_html:
       '经编译器与 Wasm 沙箱静态验证的<br class="hero-br" /><span class="brand-accent">MoonBit 1.0</span> 大模型训练语料',
     hero_subtitle:
-      "覆盖继续预训练（CPT）、零警告微调（SFT）与可验证强化学习（RLVR）。字节 Seed-Coder-8B、阿里 Qwen2.5-Coder-7B 与 Google Gemma-4-E4B 三大家族 736 题全四阶段已全部收官（pass@1 跃升 12.6×–48.6×，15/15 Layer-5 零泄露门禁通过）。",
-    sec_bench_eyebrow: "01 / 4-STAGE PROXY ABLATION",
+      "覆盖继续预训练（CPT）、零警告微调（SFT）与可验证强化学习（RLVR）。字节 Seed-Coder-8B、阿里 Qwen2.5-Coder-7B 与 Google Gemma-4-E4B 三大家族 736 题全四阶段已全部收官（pass@1 跃升 12.6×–48.6×，零数据泄露核验通过）。",
+    sec_bench_eyebrow: "01 / 4-STAGE ABLATION",
     sec_bench_title: "三家族四阶段实测看板（736 题全量 · 12 / 12 已收官）",
     sec_bench_desc:
       "字节 Seed-Coder-8B、阿里 Qwen2.5-Coder-7B 与 Google Gemma-4-E4B 锁定完全一致的数据切分、原生 BF16 超参与 Wasm 评测沙箱，同步汇报绝对分数与相对 Baseline 净提升（Δ pp / val_ppl）。",
@@ -547,13 +547,13 @@ const I18N = {
     card_ext_ref_title: "McEval-Hard 难题横向参照（对比 IEEE TSE 官方论文）",
     card_ext_ref_sub: "参照《No Resource, No Benchmarks, No Problem?》公布的 MoonBit McEval-Hard pass@1 水平（统一 0%–30% 标尺）。",
     sec_corpus_eyebrow: "03 / VERIFIED CORPUS ANATOMY",
-    sec_corpus_title: "全量 v1 语料组成与 Stage-6 / Layer-5 质量门禁",
+    sec_corpus_title: "全量 v1 语料组成与质量核验",
     sec_corpus_desc:
-      "覆盖 mooncakes.io 全量 4,106 个模块、官方仓与 339 个社区仓；经物理 LICENSE/SPDX 门控后 ~3,320 个宽容许可模块入库。Stage-6 静态门禁及三大家族全部 15 / 15 项 Layer-5 门禁均已通过（0 泄露）。",
-    qa_ledger_title: "STAGE-6 & LAYER-5 AUDIT LEDGER",
-    qa_ledger_status: "6 / 6 STATIC GATES · 15 / 15 THREE-FAMILY LAYER-5 PASS",
+      "覆盖 mooncakes.io 全量 4,106 个模块、官方仓与 339 个社区仓；经严格开源协议（SPDX / LICENSE）筛查后 ~3,320 个宽松协议模块入库。全部静态质检与三大家族 15 / 15 项评测质量门禁均已通过（0 泄露）。",
+    qa_ledger_title: "CORPUS & EVAL QA LEDGER",
+    qa_ledger_status: "6 / 6 CORPUS CHECKS · 15 / 15 EVAL QA GATES PASSED",
     sec_pipe_eyebrow: "04 / END-TO-END VERIFICATION",
-    sec_pipe_title: "五阶段验证流程与三家族跨模型结论",
+    sec_pipe_title: "端到端验证流程与三家族跨模型结论",
     sec_pipe_desc:
       "Seed-Coder-8B、Qwen2.5-Coder-7B 与 Gemma-4-E4B 三家独立基座锁定完全一致的数据切分、超参数与评测沙箱：三者零警告编译率全部收敛至 61.4%–65.5%，充分证明提分源于语料质量而非基座偶然性。",
     sec_comm_eyebrow: "05 / OPEN LEADERBOARD & COMPUTE",
@@ -588,8 +588,8 @@ const I18N = {
     hero_title_html:
       'Compiler- &amp; Wasm-Verified<br class="hero-br" /> <span class="brand-accent">MoonBit 1.0</span> LLM Training Corpus',
     hero_subtitle:
-      "End-to-end CPT, zero-warning SFT, and verifiable RLVR corpus suite. All 3 independent model families (Seed-Coder-8B, Qwen2.5-Coder-7B, Gemma-4-E4B) completed 12 / 12 stages on 736 locked holdouts (12.6×–48.6× pass@1 leap, 15 / 15 Layer-5 0-leak PASS).",
-    sec_bench_eyebrow: "01 / 4-STAGE PROXY ABLATION",
+      "End-to-end CPT, zero-warning SFT, and verifiable RLVR corpus suite. All 3 independent model families (Seed-Coder-8B, Qwen2.5-Coder-7B, Gemma-4-E4B) completed 12 / 12 stages on 736 locked holdouts (12.6×–48.6× pass@1 leap, 0-leak audit passed).",
+    sec_bench_eyebrow: "01 / 4-STAGE ABLATION",
     sec_bench_title: "Three-Family 4-Stage Evaluation Dashboard (736 Tasks · 12 / 12 Verified)",
     sec_bench_desc:
       "ByteDance Seed-Coder-8B, Alibaba Qwen2.5-Coder-7B, and Google Gemma-4-E4B share identical splits, native BF16 hyperparameters, and Wasm sandbox evaluation. Both absolute scores and net Δ vs Baseline are reported.",
@@ -602,13 +602,13 @@ const I18N = {
     card_ext_ref_title: "McEval-Hard Comparison vs Published IEEE TSE Benchmark",
     card_ext_ref_sub: "Contextualized against published MoonBit McEval-Hard pass@1 scores (unified 0%–30% scale).",
     sec_corpus_eyebrow: "03 / VERIFIED CORPUS ANATOMY",
-    sec_corpus_title: "Full-Scale v1 Corpus & Stage-6 / Layer-5 QA Ledger",
+    sec_corpus_title: "Full-Scale v1 Corpus & Automated QA Audit",
     sec_corpus_desc:
-      "Harvested from 4,106 mooncakes.io modules, official repos, and 339 community repos; ~3,320 permissive modules passed physical license gating. All Stage-6 static checks and 15 / 15 three-family Layer-5 QA gates passed (0 leaks).",
-    qa_ledger_title: "STAGE-6 & LAYER-5 AUDIT LEDGER",
-    qa_ledger_status: "6 / 6 STATIC GATES · 15 / 15 THREE-FAMILY LAYER-5 PASS",
+      "Harvested from 4,106 mooncakes.io modules, official repos, and 339 community repos; ~3,320 permissive modules passed SPDX / LICENSE verification. All corpus checks and 15 / 15 three-family evaluation QA gates passed (0 leaks).",
+    qa_ledger_title: "CORPUS & EVAL QA LEDGER",
+    qa_ledger_status: "6 / 6 CORPUS CHECKS · 15 / 15 EVAL QA GATES PASSED",
     sec_pipe_eyebrow: "04 / END-TO-END VERIFICATION",
-    sec_pipe_title: "5-Stage Verification Pipeline & Cross-Family Proof",
+    sec_pipe_title: "End-to-End Verification Pipeline & Cross-Family Proof",
     sec_pipe_desc:
       "Seed-Coder-8B, Qwen2.5-Coder-7B, and Gemma-4-E4B share identical splits, hyperparameters, and sandbox verification: all three converge to 61.4%–65.5% strict_compile@1, proving corpus-driven generalization.",
     sec_comm_eyebrow: "05 / OPEN LEADERBOARD & COMPUTE",
@@ -973,8 +973,8 @@ function renderStageChartAndTable() {
   if (state.modelTab === "compare") {
     const txt =
       state.lang === "zh"
-        ? "三大家族 736 题全 12 / 12 阶段已收官 · 15 / 15 Layer-5 门禁 PASS"
-        : "All 3 families (12 / 12 stages · 736 tasks) verified · 15 / 15 Layer-5 PASS";
+        ? "三大家族 736 题全 12 / 12 阶段已收官 · 0 泄露核验全通过"
+        : "All 3 families (12 / 12 stages · 736 tasks) verified · 0-leak audit passed";
     statusBox.innerHTML = `<span class="status-dot done"></span><span>${txt}</span>`;
   } else {
     const m = modelsToShow[0];
@@ -1434,8 +1434,8 @@ function derivePipelineSteps() {
       num: "05",
       title_zh: "去污与三家族汇总",
       title_en: "Audit & 3-Family Proof",
-      body_zh: "全部 12 / 12 阶段收官，15 / 15 Layer-5 门禁 PASS（0 泄露），证成语料驱动的跨家族泛化力。",
-      body_en: "12 / 12 stages & 15 / 15 Layer-5 QA gates PASS (0 leaks), proving corpus-driven gains.",
+      body_zh: "全部 12 / 12 阶段收官，三大家族 0 数据泄露核验全部通过，证成语料驱动的跨家族泛化力。",
+      body_en: "All 12 / 12 stages & 0-leak audits passed across 3 families, proving corpus-driven gains.",
       status: "done",
     },
   ];
@@ -1456,7 +1456,7 @@ function renderPipeline() {
             <div class="pipe-connector ${connectorClass}"></div>
           </div>
           <div class="pipe-content">
-            <div class="pipe-num">STAGE ${s.num}</div>
+            <div class="pipe-num">STEP ${s.num}</div>
             <h3 class="pipe-title">${state.lang === "zh" ? s.title_zh : s.title_en}</h3>
             <p class="pipe-body">${state.lang === "zh" ? s.body_zh : s.body_en}</p>
             <div class="pipe-status">${t("status_done")}</div>
@@ -1481,7 +1481,7 @@ function renderCommunityBoard() {
       }</p>
       <ul class="comm-list">
         <li>${zh ? "<strong>统一口径：</strong>Greedy @1、<code>max_new_tokens=512</code>、零编译器重试、<code>moon check --deny-warn</code> 严苛门控。" : "<strong>Unified Protocol:</strong> Greedy @1, <code>max_new_tokens=512</code>, zero retries, <code>moon check --deny-warn</code>."}</li>
-        <li>${zh ? "<strong>可复现凭证：</strong>附带 <code>stages/*_metrics.json</code> 与 Layer-5 去污报告（<code>leaked_training_docs = 0</code>）。" : "<strong>Verifiable Proof:</strong> Attach <code>stages/*_metrics.json</code> and Layer-5 decontam report (<code>leaked_training_docs = 0</code>)."}</li>
+        <li>${zh ? "<strong>可复现凭证：</strong>附带各阶段 <code>metrics.json</code> 与零数据泄露核验报告（<code>leaked_training_docs = 0</code>）。" : "<strong>Verifiable Proof:</strong> Attach per-stage <code>metrics.json</code> and zero-leak decontamination report (<code>leaked_training_docs = 0</code>)."}</li>
         <li>${zh ? "<strong>自动展示：</strong>合入 PR 后看板自动渲染你的模型曲线与分题集拆解。" : "<strong>Instant Listing:</strong> Merged entries render automatically across charts and per-suite breakdowns."}</li>
       </ul>
       <div class="comm-actions">

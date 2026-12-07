@@ -1358,6 +1358,10 @@ table.data-table {
   color: var(--text-primary);
 }
 
+.comm-list code {
+  white-space: nowrap;
+}
+
 .comm-actions {
   margin-top: auto;
   display: flex;

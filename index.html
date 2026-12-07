@@ -46,7 +46,7 @@
           <a href="#benchmarks" data-i18n="nav_benchmarks">评测看板</a>
           <a href="#breakdown" data-i18n="nav_breakdown">分题集拆解</a>
           <a href="#corpus" data-i18n="nav_corpus">语料结构</a>
-          <a href="#pipeline" data-i18n="nav_pipeline">五阶段流程</a>
+          <a href="#pipeline" data-i18n="nav_pipeline">验证流程</a>
           <a href="#community" data-i18n="nav_community">开放榜单</a>
           <a href="https://github.com/wehhew/moonbit-corpus" target="_blank" rel="noopener">GitHub</a>
           <a href="https://huggingface.co/datasets/wehhew/moonbit-corpus" target="_blank" rel="noopener">Hugging Face</a>
@@ -79,7 +79,7 @@
               </h1>
 
               <p class="hero-subtitle" data-i18n="hero_subtitle">
-                覆盖继续预训练（CPT）、零警告微调（SFT）与可验证强化学习（RLVR）。字节 Seed-Coder-8B、阿里 Qwen2.5-Coder-7B 与 Google Gemma-4-E4B 三大家族 736 题全四阶段已全部收官（pass@1 跃升 12.6×–48.6×，15/15 Layer-5 零泄露门禁通过）。
+                覆盖继续预训练（CPT）、零警告微调（SFT）与可验证强化学习（RLVR）。字节 Seed-Coder-8B、阿里 Qwen2.5-Coder-7B 与 Google Gemma-4-E4B 三大家族 736 题全四阶段已全部收官（pass@1 跃升 12.6×–48.6×，零数据泄露核验通过）。
               </p>
 
               <div class="hero-specs" aria-label="Verification Specifications">
@@ -107,7 +107,7 @@
         <div class="container">
           <div class="section-header">
             <div class="section-heading">
-              <div class="section-eyebrow" data-i18n="sec_bench_eyebrow">01 / 4-STAGE PROXY ABLATION</div>
+              <div class="section-eyebrow" data-i18n="sec_bench_eyebrow">01 / 4-STAGE ABLATION</div>
               <h2 class="section-title" data-i18n="sec_bench_title">三家族四阶段实测看板（736 题全量 · 12 / 12 已收官）</h2>
               <p class="section-desc" data-i18n="sec_bench_desc">
                 字节 Seed-Coder-8B、阿里 Qwen2.5-Coder-7B 与 Google Gemma-4-E4B 锁定完全一致的数据切分、原生 BF16 超参与 Wasm 评测沙箱，同步汇报绝对分数与相对 Baseline 净提升（Δ pp / val_ppl）。
@@ -193,9 +193,9 @@
           <div class="section-header">
             <div class="section-heading">
               <div class="section-eyebrow" data-i18n="sec_corpus_eyebrow">03 / VERIFIED CORPUS ANATOMY</div>
-              <h2 class="section-title" data-i18n="sec_corpus_title">全量 v1 语料组成与 Stage-6 / Layer-5 质量门禁</h2>
+              <h2 class="section-title" data-i18n="sec_corpus_title">全量 v1 语料组成与质量核验</h2>
               <p class="section-desc" data-i18n="sec_corpus_desc">
-                覆盖 mooncakes.io 全量 4,106 个模块、官方仓与 339 个社区仓；经物理 LICENSE/SPDX 门控后 ~3,320 个宽容许可模块入库。Stage-6 静态门禁及三大家族全部 15 / 15 项 Layer-5 门禁均已通过（0 泄露）。
+                覆盖 mooncakes.io 全量 4,106 个模块、官方仓与 339 个社区仓；经严格开源协议（SPDX / LICENSE）筛查后 ~3,320 个宽松协议模块入库。全部静态质检与三大家族 15 / 15 项评测质量门禁均已通过（0 泄露）。
               </p>
             </div>
           </div>
@@ -204,8 +204,8 @@
 
           <div class="qa-ledger">
             <div class="qa-ledger-head">
-              <span class="qa-ledger-title" data-i18n="qa_ledger_title">STAGE-6 &amp; LAYER-5 AUDIT LEDGER</span>
-              <span class="qa-ledger-status" data-i18n="qa_ledger_status">6 / 6 STATIC GATES · 15 / 15 THREE-FAMILY LAYER-5 PASS</span>
+              <span class="qa-ledger-title" data-i18n="qa_ledger_title">CORPUS &amp; EVAL QA LEDGER</span>
+              <span class="qa-ledger-status" data-i18n="qa_ledger_status">6 / 6 CORPUS CHECKS · 15 / 15 EVAL QA GATES PASSED</span>
             </div>
             <div class="qa-grid" id="qaGrid"></div>
           </div>
@@ -218,7 +218,7 @@
           <div class="section-header">
             <div class="section-heading">
               <div class="section-eyebrow" data-i18n="sec_pipe_eyebrow">04 / END-TO-END VERIFICATION</div>
-              <h2 class="section-title" data-i18n="sec_pipe_title">五阶段验证流程与三家族跨模型结论</h2>
+              <h2 class="section-title" data-i18n="sec_pipe_title">端到端验证流程与三家族跨模型结论</h2>
               <p class="section-desc" data-i18n="sec_pipe_desc">
                 Seed-Coder-8B、Qwen2.5-Coder-7B 与 Gemma-4-E4B 三家独立基座锁定完全一致的数据切分、超参数与评测沙箱：三者零警告编译率全部收敛至 61.4%–65.5%，充分证明提分源于语料质量而非基座偶然性。
               </p>
@@ -263,6 +263,6 @@
     </footer>
 
     <div id="chartTooltip" class="chart-tooltip" role="tooltip"></div>
-    <script type="module" src="./app.js?v=3"></script>
+    <script type="module" src="./app.js?v=4"></script>
   </body>
 </html>
