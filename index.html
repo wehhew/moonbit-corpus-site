@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>moonbit-corpus · MoonBit 1.0 LLM Corpus & Benchmarks</title>
+    <title>moonbit-corpus v1.5 · MoonBit 1.0 LLM Corpus & Benchmarks</title>
     <meta
       name="description"
-      content="Compiler- and Wasm-sandbox-verified MoonBit 1.0 LLM training corpus (CPT / SFT / RLVR) and three-family 736-task holdout evaluation dashboard."
+      content="Compiler- and Wasm-sandbox-verified MoonBit 1.0 LLM training corpus v1.5 (CPT / Multi-Turn SFT / RLVR). 4.46 GiB Ollama Q4_K_M hits 47.83% 1-shot & 51.09% 3-turn (52.04% BF16, 87.36% compile@1) on 736 locked tasks."
     />
     <link
       rel="icon"
@@ -39,7 +39,7 @@
             />
           </svg>
           <span class="brand-name">moonbit-corpus</span>
-          <span class="brand-version">v1.0</span>
+          <span class="brand-version">v1.5</span>
         </a>
 
         <nav class="nav-links" aria-label="Primary">
@@ -49,8 +49,8 @@
           <a href="#pipeline" data-i18n="nav_pipeline">验证流程</a>
           <a href="#community" data-i18n="nav_community">开放榜单</a>
           <a href="https://github.com/wehhew/moonbit-corpus" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://huggingface.co/datasets/wehhew/moonbit-corpus" target="_blank" rel="noopener">Hugging Face</a>
-          <a href="https://modelscope.cn/datasets/wehhew/moonbit-corpus" target="_blank" rel="noopener">ModelScope</a>
+          <a href="https://huggingface.co/wehhew/Qwen2.5-Coder-7B-MoonBit-1.5-GGUF" target="_blank" rel="noopener">v1.5 GGUF</a>
+          <a href="https://huggingface.co/datasets/wehhew/moonbit-corpus" target="_blank" rel="noopener">Dataset</a>
         </nav>
 
         <div class="nav-actions">
@@ -72,7 +72,7 @@
             <div class="hero-copy">
               <div class="hero-eyebrow">
                 <span class="live-dot" aria-hidden="true"></span>
-                <span data-i18n="hero_live_eyebrow">3 MODEL FAMILIES · 12 / 12 STAGES VERIFIED · 736 HOLDOUTS</span>
+                <span data-i18n="hero_live_eyebrow">v1.5 RELEASE · 4.46 GiB OLLAMA · 52.04% 3-TURN · 736 HOLDOUTS</span>
               </div>
 
               <h1 class="hero-title" id="heroTitle">
@@ -80,19 +80,19 @@
               </h1>
 
               <p class="hero-subtitle" data-i18n="hero_subtitle">
-                覆盖继续预训练（CPT）、零警告微调（SFT）与可验证强化学习（RLVR）。字节 Seed-Coder-8B、阿里 Qwen2.5-Coder-7B 与 Google Gemma-4-E4B 三大家族 736 题全四阶段已全部收官（pass@1 跃升 12.6×–48.6×，零数据泄露核验通过）。
+                v1.5 正式发布：4.46 GiB 本地 Ollama 模型（Qwen2.5-Coder-7B Q4_K_M）在 736 道零泄露题上达到 47.83% 单轮（编译 80.16%）与 51.09% 零泄露 3 轮自修复（BF16 达 52.04% / 编译 87.36% / HumanEval 60.39%），较 2.31% 裸基线跃升 22.5×。
               </p>
 
               <div class="hero-specs" aria-label="Verification Specifications">
-                <span>moonc v1.0.0-rc1+</span>
+                <span>moonc v1.0.0-rc2</span>
                 <span class="spec-sep" aria-hidden="true">/</span>
-                <span>Native BF16</span>
+                <span>4.46 GiB Q4_K_M</span>
                 <span class="spec-sep" aria-hidden="true">/</span>
-                <span>Liger-Kernel</span>
+                <span>721 Multi-Turn SFT</span>
                 <span class="spec-sep" aria-hidden="true">/</span>
-                <span>vLLM</span>
+                <span>415 Organic RLVR</span>
                 <span class="spec-sep" aria-hidden="true">/</span>
-                <span>Zero Leaks</span>
+                <span>Zero Leaks &amp; Zero #cfg</span>
               </div>
             </div>
 
@@ -103,15 +103,15 @@
         </div>
       </section>
 
-      <!-- 01 / Dual-Model 4-Stage Benchmarks -->
+      <!-- 01 / v1.5 5-Way Ablation & Multi-Family Benchmarks -->
       <section class="section" id="benchmarks">
         <div class="container">
           <div class="section-header">
             <div class="section-heading">
-              <div class="section-eyebrow" data-i18n="sec_bench_eyebrow">01 / 4-STAGE ABLATION</div>
-              <h2 class="section-title" data-i18n="sec_bench_title">三家族四阶段实测看板（736 题全量 · 12 / 12 已收官）</h2>
+              <div class="section-eyebrow" data-i18n="sec_bench_eyebrow">01 / v1.5 ABLATION &amp; 3-FAMILY PROOF</div>
+              <h2 class="section-title" data-i18n="sec_bench_title">v1.5 消融与跨家族实测看板（736 题全量 · 0 泄露）</h2>
               <p class="section-desc" data-i18n="sec_bench_desc">
-                字节 Seed-Coder-8B、阿里 Qwen2.5-Coder-7B 与 Google Gemma-4-E4B 锁定完全一致的数据切分、原生 BF16 超参与 Wasm 评测沙箱，同步汇报绝对分数与相对 Baseline 净提升（Δ pp / val_ppl）。
+                同口径对比 Qwen2.5-Coder-7B v1.5（BF16 / 4.46 GiB Q4_K_M / 零泄露 3-turn moonc）及 v1.0 三大家族归档基线，完整呈现 CPT 净增益（+6.11pp, p=0.00015）与多轮修复增益（+3.13pp, p=0.0128）。
               </p>
             </div>
             <div class="editorial-tabs" id="modelTabs" role="tablist" aria-label="Model view"></div>
@@ -145,9 +145,9 @@
           <div class="section-header">
             <div class="section-heading">
               <div class="section-eyebrow" data-i18n="sec_break_eyebrow">02 / BENCHMARK DEEP DIVE</div>
-              <h2 class="section-title" data-i18n="sec_break_title">分题集实测拆解 &amp; 外部论文基准对照</h2>
+              <h2 class="section-title" data-i18n="sec_break_title">分题集实测拆解 &amp; 超越 32B 论文基准对照</h2>
               <p class="section-desc" data-i18n="sec_break_desc">
-                HumanEval（154 题）、MBPP（355 题）与 McEval-Hard（227 题）全部采用确定性贪婪解码一次盲写（@1，零编译器重试），在真机 Wasm 沙箱中执行完整单元测试。
+                HumanEval（154 题）、MBPP（355 题）与 McEval-Hard（227 题）全部在真实 MoonBit 1.0 Wasm 沙箱中执行完整单元测试；v1.5 7B 单轮已追平 4 倍大的 32B 论文基线，零泄露 3 轮直冲 32.16%。
               </p>
             </div>
           </div>
@@ -157,10 +157,10 @@
               <div class="col-head col-head-flex">
                 <div>
                   <h3 class="col-title" id="breakdownModelTitle" data-i18n="card_seed_break_title">
-                    分题集跃升（Baseline → +RLVR）
+                    Qwen-7B v1.5 分题集跃升（Baseline → 3-Turn moonc）
                   </h3>
                   <p class="col-sub" data-i18n="card_seed_break_sub">
-                    仅喂入 8.2% CPT（3.93M tok）+ 0.44 轮 SFT + 24 步 RLVR，三大评测集均录得大幅绝对跃升。
+                    点击右上角切换 v1.5 主力与 v1.0 三大家族，查看三大评测集绝对跃升与零警告编译率。
                   </p>
                 </div>
                 <div class="mini-switcher" id="breakdownModelTabs" role="tablist" aria-label="Breakdown model selector"></div>
@@ -174,10 +174,10 @@
             <div class="split-col">
               <div class="col-head">
                 <h3 class="col-title" data-i18n="card_ext_ref_title">
-                  McEval-Hard 难题横向参照（对比 IEEE TSE 官方论文）
+                  McEval-Hard 难题横向参照（对比 IEEE TSE 32B 论文）
                 </h3>
                 <p class="col-sub" data-i18n="card_ext_ref_sub">
-                  参照《No Resource, No Benchmarks, No Problem?》公布的 MoonBit McEval-Hard pass@1 水平（统一 0%–30% 标尺）。
+                  参照《No Resource, No Benchmarks, No Problem?》公布的 MoonBit McEval-Hard pass@1 水平（统一 0%–35% 标尺）。
                 </p>
               </div>
 
@@ -193,10 +193,10 @@
         <div class="container">
           <div class="section-header">
             <div class="section-heading">
-              <div class="section-eyebrow" data-i18n="sec_corpus_eyebrow">03 / VERIFIED CORPUS ANATOMY</div>
-              <h2 class="section-title" data-i18n="sec_corpus_title">全量 v1 语料组成与质量核验</h2>
+              <div class="section-eyebrow" data-i18n="sec_corpus_eyebrow">03 / VERIFIED v1.5 CORPUS ANATOMY</div>
+              <h2 class="section-title" data-i18n="sec_corpus_title">v1.5 纯有机语料组成与全链路质量门禁</h2>
               <p class="section-desc" data-i18n="sec_corpus_desc">
-                覆盖 mooncakes.io 全量 4,106 个模块、官方仓与 339 个社区仓；经严格开源协议（SPDX / LICENSE）筛查后 ~3,320 个宽松协议模块入库。全部静态质检与三大家族 15 / 15 项评测质量门禁均已通过（0 泄露）。
+                100% 源自宽松协议 MoonBit 1.0 生态仓库（零外部翻译合成题），v1.5 新增 721 条纯有机多轮修复轨迹并将单卡合规 RLVR 题库扩增 +50.9% 至 415 题，静态质检与训后去污双 0 泄露、0 #cfg。
               </p>
             </div>
           </div>
@@ -205,8 +205,8 @@
 
           <div class="qa-ledger">
             <div class="qa-ledger-head">
-              <span class="qa-ledger-title" data-i18n="qa_ledger_title">CORPUS &amp; EVAL QA LEDGER</span>
-              <span class="qa-ledger-status" data-i18n="qa_ledger_status">6 / 6 CORPUS CHECKS · 15 / 15 EVAL QA GATES PASSED</span>
+              <span class="qa-ledger-title" data-i18n="qa_ledger_title">v1.5 CORPUS, EOS &amp; QUANTIZATION QA LEDGER</span>
+              <span class="qa-ledger-status" data-i18n="qa_ledger_status">6 / 6 HARD GATES PASSED · 0 LEAKS · 0 #CFG</span>
             </div>
             <div class="qa-grid" id="qaGrid"></div>
           </div>
@@ -218,10 +218,10 @@
         <div class="container">
           <div class="section-header">
             <div class="section-heading">
-              <div class="section-eyebrow" data-i18n="sec_pipe_eyebrow">04 / END-TO-END VERIFICATION</div>
-              <h2 class="section-title" data-i18n="sec_pipe_title">端到端验证流程与三家族跨模型结论</h2>
+              <div class="section-eyebrow" data-i18n="sec_pipe_eyebrow">04 / v1.5 END-TO-END PROOF</div>
+              <h2 class="section-title" data-i18n="sec_pipe_title">v1.5 端到端验证链路与关键科研发现</h2>
               <p class="section-desc" data-i18n="sec_pipe_desc">
-                Seed-Coder-8B、Qwen2.5-Coder-7B 与 Gemma-4-E4B 三家独立基座锁定完全一致的数据切分、超参数与评测沙箱：三者零警告编译率全部收敛至 61.4%–65.5%，充分证明提分源于语料质量而非基座偶然性。
+                从 Base/Instruct 零样本摸底、无混杂 CPT 消融、Base-EOS lm_head 范数根治、纯有机多轮修复补强到 4.46 GiB Ollama Q4_K_M 实机验收，全过程公开可复现并如实披露小规模 RLVR 零方差饱和现象。
               </p>
             </div>
           </div>
@@ -230,15 +230,15 @@
         </div>
       </section>
 
-      <!-- 05 / Open Community Leaderboard & Data Contribution -->
+      <!-- 05 / Open Community Leaderboard & Compute Sponsorship -->
       <section class="section" id="community">
         <div class="container">
           <div class="section-header">
             <div class="section-heading">
-              <div class="section-eyebrow" data-i18n="sec_comm_eyebrow">05 / OPEN LEADERBOARD &amp; CONTRIBUTE</div>
-              <h2 class="section-title" data-i18n="sec_comm_title">开放评测榜单 &amp; 社区语料共建</h2>
+              <div class="section-eyebrow" data-i18n="sec_comm_eyebrow">05 / OPEN LEADERBOARD &amp; COMPUTE</div>
+              <h2 class="section-title" data-i18n="sec_comm_title">开放评测榜单、语料共建与算力赞助</h2>
               <p class="section-desc" data-i18n="sec_comm_desc">
-                欢迎社区提交任意开源/闭源或自训模型在锁死 736 题基准上的真机成绩，也欢迎推荐更多宽松协议 MoonBit 1.0 优质代码库或探讨定制语料流水线合作。
+                欢迎用 mbcorpus eval-bench 提交任意开源/闭源模型在锁定 736 题上的真机成绩、推荐更多宽松协议 MoonBit 1.0 仓库，或通过爱发电赞助 v2.0 全量 CPT / 14B–32B 与 CISPO RLVR 算力。
               </p>
             </div>
           </div>
@@ -256,14 +256,15 @@
         </div>
         <div class="footer-links">
           <a href="https://github.com/wehhew/moonbit-corpus" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://huggingface.co/datasets/wehhew/moonbit-corpus" target="_blank" rel="noopener">Hugging Face</a>
-          <a href="https://modelscope.cn/datasets/wehhew/moonbit-corpus" target="_blank" rel="noopener">ModelScope</a>
+          <a href="https://huggingface.co/datasets/wehhew/moonbit-corpus" target="_blank" rel="noopener">HF Dataset</a>
+          <a href="https://huggingface.co/wehhew/Qwen2.5-Coder-7B-MoonBit-1.5-GGUF" target="_blank" rel="noopener">v1.5 GGUF</a>
+          <a href="https://afdian.com/a/wehhew" target="_blank" rel="noopener" data-i18n="nav_sponsor">爱发电赞助</a>
           <a href="./metrics/benchmarks.json" target="_blank" rel="noopener">benchmarks.json</a>
         </div>
       </div>
     </footer>
 
     <div id="chartTooltip" class="chart-tooltip" role="tooltip"></div>
-    <script type="module" src="./app.js?v=6"></script>
+    <script type="module" src="./app.js?v=7"></script>
   </body>
 </html>

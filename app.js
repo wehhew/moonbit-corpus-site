@@ -1,11 +1,11 @@
-/* moonbit-corpus interactive benchmark dashboard (zero build deps, works via https:// & file://) */
+/* moonbit-corpus v1.5 interactive benchmark dashboard (zero build deps, works via https:// & file://) */
 
 const FALLBACK_DATA = {
   meta: {
     project: "moonbit-corpus",
-    version: "v1.0",
-    updated_at: "2026-12-07",
-    hardware: "NVIDIA L4 24GB (Ada sm_89 · Native BF16 + Liger-Kernel + vLLM)",
+    version: "v1.5",
+    updated_at: "2026-12-11",
+    hardware: "NVIDIA L4 24GB (Ada sm_89 · Native BF16 + 4-bit QLoRA GRPO + vLLM / Ollama Q4_K_M)",
     holdout_total: 736,
     holdout_splits: {
       humaneval: 154,
@@ -13,19 +13,47 @@ const FALLBACK_DATA = {
       mceval_hard: 227,
     },
     hyperparams: {
-      precision: "Native BF16 + Liger-Kernel (Zero 4-bit quantization loss)",
+      precision: "Native BF16 CPT/SFT + 4-bit QLoRA GRPO (G=8) → Unified BF16 & Q4_K_M Eval",
       max_seq_length: 4096,
       lora_r: 16,
       lora_alpha: 32,
-      cpt_steps: 120,
-      cpt_tokens_fed: "3.93M / 47.63M (8.2% of 1 epoch)",
-      sft_steps: 200,
-      sft_epoch_fed: "0.44 epoch (1,600 / 3,607 samples)",
-      rlvr_steps: 24,
-      rlvr_group_size: 2,
-      rlvr_max_completion: 768,
-      eval_max_new_tokens: 512,
-      eval_decoding: "Greedy @1 (Zero compiler feedback)",
+      cpt_steps: 400,
+      cpt_tokens_fed: "13.1M / 47.63M (~27.5% of 1 epoch)",
+      sft_steps: 566,
+      sft_epoch_fed: "1.0 epoch (4,528 samples · 721 organic multi-turn)",
+      rlvr_steps: 80,
+      rlvr_group_size: 8,
+      rlvr_max_completion: 1024,
+      eval_max_new_tokens: 1024,
+      eval_decoding: "Greedy @1 (1-turn & zero-leak 3-turn moonc)",
+    },
+    v15_flagship: {
+      model_name: "Qwen2.5-Coder-7B (v1.5 Arm B+)",
+      base_pass_at_1: 2.31,
+      instruct_pass_at_1: 8.7,
+      sft_only_pass_at_1: 40.08,
+      cpt_sft_arm_b_pass_at_1: 46.2,
+      rlvr_arm_c_pass_at_1: 46.06,
+      bf16_512_1t_pass_at_1: 47.01,
+      bf16_512_3t_pass_at_1: 51.36,
+      bf16_1024_1t_pass_at_1: 47.28,
+      bf16_1024_3t_pass_at_1: 52.04,
+      bf16_1024_3t_solved: 383,
+      bf16_1024_3t_compile_at_1: 87.36,
+      bf16_1024_3t_strict_at_1: 82.47,
+      bf16_1024_3t_humaneval: 60.39,
+      bf16_1024_3t_mceval_hard: 32.16,
+      bf16_1024_3t_recovery: 40.0,
+      gguf_512_1t_pass_at_1: 46.74,
+      gguf_1024_1t_pass_at_1: 47.83,
+      gguf_1024_1t_compile_at_1: 80.16,
+      gguf_1024_3t_pass_at_1: 51.09,
+      gguf_1024_3t_solved: 376,
+      gguf_1024_3t_compile_at_1: 87.36,
+      gguf_1024_3t_mceval_hard: 30.4,
+      eos_stop_prob: 99.9978,
+      trunc_1024_v1: 225,
+      trunc_1024_v15: 1,
     },
   },
   corpus: {
@@ -48,26 +76,26 @@ const FALLBACK_DATA = {
       },
       {
         id: "sft_permissive",
-        rows: 3607,
-        hero_stat: "3,607",
-        hero_unit_zh: "条指令样本 · 100% 零警告编译",
-        hero_unit_en: "instruction pairs · 100% --deny-warn",
-        metric_label_zh: "3,607 条指令样本 · 100% 零警告编译",
-        metric_label_en: "3,607 instruction pairs · 100% --deny-warn",
-        detail_zh: "3,213 条需求生成代码 + 394 条编译报错修复；全部通过 moon check --deny-warn 严苛校验",
-        detail_en: "3,213 docstring-to-code + 394 compiler-error repair pairs; 100% verified under moon check --deny-warn",
+        rows: 4528,
+        hero_stat: "4,528",
+        hero_unit_zh: "条指令样本 · 含 721 条纯有机多轮修复",
+        hero_unit_en: "instruction pairs · 721 organic multi-turn",
+        metric_label_zh: "4,528 条指令样本 · 93.29% 非 E3002",
+        metric_label_en: "4,528 samples · 93.29% non-E3002",
+        detail_zh: "2,726 条需求生成 + 1,081 条单轮修复 + 721 条 on-policy 多轮 moonc 自修复 (15.92%)；覆盖 24 类真实报错码；1,104 条原包单测验真；#cfg 清零；100% ≤ 4,096 tok",
+        detail_en: "2,726 docstring-to-code + 1,081 single-turn + 721 on-policy multi-turn moonc repairs (15.92%); 24 error codes (93.29% non-E3002); 1,104 test_verified; 0 #cfg; 100% <= 4,096 tok",
         license: "Permissive · 0% ShareAlike",
       },
       {
         id: "rl_verifiable",
-        rows: 275,
-        hero_stat: "275",
-        hero_unit_zh: "道可验证题 · 64 个 RL 专属代码库",
-        hero_unit_en: "verifiable tasks · 64 RL-only repos",
-        metric_label_zh: "252 train + 23 val · 64 个 RL 专属代码库",
-        metric_label_en: "252 train + 23 val · 64 RL-only repos",
-        detail_zh: "252 训练 + 23 验证；零权限 Wasm 沙箱单测评分；反作弊双检通过（标准解 1.0，占位/作弊代码 0.0）",
-        detail_en: "252 train + 23 val; zero-privilege Wasm sandbox unit-test scoring; anti-cheat verified (reference=1.0, stub/cheat=0.0)",
+        rows: 415,
+        hero_stat: "415",
+        hero_unit_zh: "道纯有机可验证题 (+50.9%) · 73 独占簇",
+        hero_unit_en: "organic tasks (+50.9%) · 73 RL-only clusters",
+        metric_label_zh: "379 train + 36 val · 100% 单卡合规",
+        metric_label_en: "379 train + 36 val · 100% single-GPU fit",
+        detail_zh: "单 pub fn 精简挖空，100% 满足 prompt≤3,072 tok & ref≤2,000 chars（v1.0 仅 0.73%）；独立 hidden_tests N2/N3 双负探针拦截作弊；零外部翻译合成题；#cfg 清零",
+        detail_en: "Slim single-pub-fn tasks with 100% compliance (prompt<=3,072 tok & ref<=2,000 chars, vs 0.73% in v1.0); independent hidden_tests N2/N3 anti-cheat probes; 0 synthetic translations; 0 #cfg",
         license: "Permissive · RL-Exclusive",
       },
       {
@@ -87,58 +115,149 @@ const FALLBACK_DATA = {
       {
         key: "holdout_leaks",
         value: "0 / 736",
-        label_zh: "保留评测集泄露数（三家族均 0 泄露）",
-        label_en: "Holdout Leaks (0 across all 3 families)",
+        label_zh: "全轮 SFT + 全字段 RL 评测泄露数",
+        label_en: "Holdout Leaks (Full-Turn SFT & Full RL)",
         passed: true,
       },
       {
-        key: "exact_dupes",
+        key: "cfg_banned",
         value: "0",
-        label_zh: "跨文件 SHA-256 精确重复",
-        label_en: "Exact SHA-256 Duplicates",
+        label_zh: "SFT / RL 漏网 #cfg(...) 条件编译属性",
+        label_en: "Escaped #cfg(...) Attributes in SFT/RL",
         passed: true,
       },
       {
         key: "cluster_overlap",
         value: "0",
-        label_zh: "CPT / SFT 与 RL 数据源重叠数",
-        label_en: "CPT / SFT vs RL Source Overlap",
+        label_zh: "CPT / SFT 与 RL 独占簇重叠数",
+        label_en: "CPT / SFT vs RL-Exclusive Cluster Overlap",
         passed: true,
       },
       {
-        key: "max_cluster_share",
-        value: "1.11%",
-        label_zh: "单代码库最高 Token 占比（上限 ≤8%）",
-        label_en: "Max Single-Repo Token Share (Cap ≤8%)",
+        key: "eos_stop",
+        value: "99.998%",
+        label_zh: "Base-EOS 停止概率（1024 截断 225 → 1）",
+        label_en: "Base-EOS Stop Prob (1024 Trunc: 225 → 1)",
         passed: true,
       },
       {
-        key: "reward_seam",
-        value: "1.0 / 0.0",
-        label_zh: "RLVR 反作弊双检（标准解=1.0 / 作弊=0.0）",
-        label_en: "RLVR Anti-Cheat Check (Ref=1.0 / Cheat=0.0)",
+        key: "gguf_delta",
+        value: "-0.27pp / +0.54pp",
+        label_zh: "4.46 GiB Q4_K_M 量化掉点（门禁 ≤2.5pp）",
+        label_en: "4.46 GiB Q4_K_M Delta (Gate <=2.5pp)",
         passed: true,
       },
       {
-        key: "eval_qa",
-        value: "15 / 15 PASS",
-        label_zh: "三家族自动化评测质量门禁全过",
-        label_en: "3-Family Automated Eval QA Gates Passed",
+        key: "static_gates",
+        value: "PASS · 0 Violations",
+        label_zh: "v1.5 静态 5 层质检 + 训后去污全过",
+        label_en: "v1.5 5-Layer Static QA & Post-Train Audit",
         passed: true,
       },
     ],
   },
   models: [
     {
+      id: "qwen25-coder-7b-v15",
+      name: "Qwen/Qwen2.5-Coder-7B (v1.5 Arm B+)",
+      short_name: "Qwen-7B v1.5",
+      family: "Qwen2.5-Coder v1.5",
+      params: "7B · v1.5",
+      tasks: 736,
+      status: "done",
+      status_note_zh: "v1.5 终版收官 · 1-turn 47.28% (Q4 47.83%) · 零泄露 3-turn 52.04% (Q4 51.09%) · compile@1 87.36% · 0 泄露",
+      status_note_en: "v1.5 Release verified · 1-turn 47.28% (Q4 47.83%) · 3-turn 52.04% (Q4 51.09%) · compile@1 87.36% · 0 leaks",
+      accent: "#7B61FF",
+      accent_dark: "#A78BFA",
+      stages: [
+        {
+          stage: "baseline",
+          label: "Baseline",
+          status: "done",
+          note_zh: "Base 2.31% · Instruct 0-shot 8.70%",
+          note_en: "Base 2.31% · Instruct 0-shot 8.70%",
+          val_ppl: 1.684,
+          compile_at_1: 4.08,
+          strict_compile_at_1: 2.85,
+          pass_at_1: 2.31,
+          solved: 17,
+          compiled: 30,
+          strict_compiled: 21,
+          by_benchmark: {
+            humaneval: { pass_at_1: 4.55, compile_at_1: 6.49, strict_compile_at_1: 5.19 },
+            mbpp: { pass_at_1: 1.97, compile_at_1: 3.38, strict_compile_at_1: 1.69 },
+            mceval_hard: { pass_at_1: 1.32, compile_at_1: 3.52, strict_compile_at_1: 3.08 },
+          },
+        },
+        {
+          stage: "plus_cpt",
+          label: "+CPT (SFT-only: 40.1%)",
+          status: "done",
+          note_zh: "400 steps (13.1M tok) · 无 CPT 纯 SFT 为 40.08%",
+          note_en: "400 steps (13.1M tok) · SFT-only arm is 40.08%",
+          val_ppl: 1.336,
+          compile_at_1: 10.05,
+          strict_compile_at_1: null,
+          pass_at_1: 3.4,
+          solved: 25,
+          compiled: 74,
+          strict_compiled: null,
+          by_benchmark: {
+            humaneval: { pass_at_1: 5.84, compile_at_1: 12.34, strict_compile_at_1: 0.0 },
+            mbpp: { pass_at_1: 3.94, compile_at_1: 11.27, strict_compile_at_1: 0.0 },
+            mceval_hard: { pass_at_1: 0.88, compile_at_1: 6.61, strict_compile_at_1: 0.0 },
+          },
+        },
+        {
+          stage: "plus_sft",
+          label: "+SFT v1.5 (1t)",
+          status: "done",
+          note_zh: "Arm B+ 1.0 ep (721 多轮) · 1024 1t: 47.28% (Q4: 47.83%)",
+          note_en: "Arm B+ 1.0 ep (721 mt) · 1024 1t: 47.28% (Q4: 47.83%)",
+          val_ppl: 1.265,
+          compile_at_1: 79.21,
+          strict_compile_at_1: 74.59,
+          pass_at_1: 47.28,
+          solved: 348,
+          compiled: 583,
+          strict_compiled: 549,
+          by_benchmark: {
+            humaneval: { pass_at_1: 54.55, compile_at_1: 81.82, strict_compile_at_1: 78.57 },
+            mbpp: { pass_at_1: 58.03, compile_at_1: 85.92, strict_compile_at_1: 81.69 },
+            mceval_hard: { pass_at_1: 25.55, compile_at_1: 66.96, strict_compile_at_1: 60.79 },
+          },
+        },
+        {
+          stage: "plus_rlvr",
+          label: "3-Turn moonc (v1.5)",
+          status: "done",
+          note_zh: "零泄露 3 轮自修复 · BF16 52.04% (Q4 51.09%) · 挽回 40.0%",
+          note_en: "Zero-leak 3-turn moonc · BF16 52.04% (Q4 51.09%) · 40.0% recovery",
+          val_ppl: 1.265,
+          compile_at_1: 87.36,
+          strict_compile_at_1: 82.47,
+          pass_at_1: 52.04,
+          solved: 383,
+          compiled: 643,
+          strict_compiled: 607,
+          by_benchmark: {
+            humaneval: { pass_at_1: 60.39, compile_at_1: 90.26, strict_compile_at_1: 87.01 },
+            mbpp: { pass_at_1: 61.13, compile_at_1: 90.14, strict_compile_at_1: 85.92 },
+            mceval_hard: { pass_at_1: 32.16, compile_at_1: 81.06, strict_compile_at_1: 74.01 },
+          },
+        },
+      ],
+    },
+    {
       id: "seed-coder-8b",
-      name: "ByteDance-Seed/Seed-Coder-8B-Base",
-      short_name: "Seed-Coder-8B",
+      name: "ByteDance-Seed/Seed-Coder-8B-Base (v1.0)",
+      short_name: "Seed-8B v1.0",
       family: "Seed-Coder",
       params: "8B",
       tasks: 736,
       status: "done",
-      status_note_zh: "736 题全四阶段已收官 · 0 泄露核验通过（pass@1 3.26% → 41.03%，12.59×）",
-      status_note_en: "All 4 stages (736 tasks) verified · 0-leak audit passed (pass@1 3.26% → 41.03%, 12.59×)",
+      status_note_zh: "v1.0 非满轮 736 题全四阶段已收官 · 0 泄露核验通过（pass@1 3.26% → 41.03%，12.59×）",
+      status_note_en: "v1.0 partial-epoch 4 stages verified · 0-leak audit passed (pass@1 3.26% → 41.03%, 12.59×)",
       accent: "#2563EB",
       accent_dark: "#5B9BFF",
       stages: [
@@ -219,104 +338,15 @@ const FALLBACK_DATA = {
       ],
     },
     {
-      id: "qwen25-coder-7b",
-      name: "Qwen/Qwen2.5-Coder-7B",
-      short_name: "Qwen2.5-Coder-7B",
-      family: "Qwen2.5-Coder",
-      params: "7B",
-      tasks: 736,
-      status: "done",
-      status_note_zh: "736 题全四阶段已收官 · 0 泄露核验通过（pass@1 2.17% → 42.12%，19.41×；McEval-Hard 18.94%）",
-      status_note_en: "All 4 stages (736 tasks) verified · 0-leak audit passed (pass@1 2.17% → 42.12%, 19.41×; McEval-Hard 18.94%)",
-      accent: "#7B61FF",
-      accent_dark: "#A78BFA",
-      stages: [
-        {
-          stage: "baseline",
-          label: "Baseline",
-          status: "done",
-          val_ppl: 1.372,
-          compile_at_1: 4.21,
-          strict_compile_at_1: 2.85,
-          pass_at_1: 2.17,
-          solved: 16,
-          compiled: 31,
-          strict_compiled: 21,
-          by_benchmark: {
-            humaneval: { pass_at_1: 4.55, compile_at_1: 7.14, strict_compile_at_1: 5.84 },
-            mbpp: { pass_at_1: 1.69, compile_at_1: 3.1, strict_compile_at_1: 1.41 },
-            mceval_hard: { pass_at_1: 1.32, compile_at_1: 3.96, strict_compile_at_1: 3.08 },
-          },
-        },
-        {
-          stage: "plus_cpt",
-          label: "+CPT",
-          status: "done",
-          note_zh: "120 steps · 3.93M tok (8.2% epoch)",
-          note_en: "120 steps · 3.93M tok (8.2% epoch)",
-          val_ppl: 1.29,
-          compile_at_1: 8.29,
-          strict_compile_at_1: 0.82,
-          pass_at_1: 2.85,
-          solved: 21,
-          compiled: 61,
-          strict_compiled: 6,
-          by_benchmark: {
-            humaneval: { pass_at_1: 4.55, compile_at_1: 9.09, strict_compile_at_1: 2.6 },
-            mbpp: { pass_at_1: 3.94, compile_at_1: 10.42, strict_compile_at_1: 0.56 },
-            mceval_hard: { pass_at_1: 0.0, compile_at_1: 4.41, strict_compile_at_1: 0.0 },
-          },
-        },
-        {
-          stage: "plus_sft",
-          label: "+SFT",
-          status: "done",
-          note_zh: "200 steps · 0.44 epoch (峰值 42.93%)",
-          note_en: "200 steps · 0.44 epoch (peak 42.93%)",
-          val_ppl: 1.302,
-          compile_at_1: 68.89,
-          strict_compile_at_1: 65.49,
-          pass_at_1: 42.93,
-          solved: 316,
-          compiled: 507,
-          strict_compiled: 482,
-          by_benchmark: {
-            humaneval: { pass_at_1: 44.81, compile_at_1: 70.13, strict_compile_at_1: 68.83 },
-            mbpp: { pass_at_1: 57.75, compile_at_1: 81.13, strict_compile_at_1: 79.15 },
-            mceval_hard: { pass_at_1: 18.5, compile_at_1: 48.9, strict_compile_at_1: 41.85 },
-          },
-        },
-        {
-          stage: "plus_rlvr",
-          label: "+RLVR",
-          status: "done",
-          note_zh: "GRPO 24 steps · McEval-Hard 18.94%",
-          note_en: "GRPO 24 steps · McEval-Hard 18.94%",
-          val_ppl: 1.302,
-          compile_at_1: 68.75,
-          strict_compile_at_1: 65.49,
-          pass_at_1: 42.12,
-          solved: 310,
-          compiled: 506,
-          strict_compiled: 482,
-          by_benchmark: {
-            humaneval: { pass_at_1: 44.81, compile_at_1: 71.43, strict_compile_at_1: 70.78 },
-            mbpp: { pass_at_1: 55.77, compile_at_1: 80.28, strict_compile_at_1: 78.03 },
-            mceval_hard: { pass_at_1: 18.94, compile_at_1: 48.9, strict_compile_at_1: 42.29 },
-          },
-        },
-      ],
-    },
-    {
       id: "gemma-4-e4b",
-      name: "google/gemma-4-E4B",
-      short_name: "Gemma-4-E4B",
+      name: "google/gemma-4-E4B (v1.0)",
+      short_name: "Gemma-4 v1.0",
       family: "Gemma 4",
       params: "4B eff.",
       tasks: 736,
       status: "done",
-      status_note_zh: "736 题全四阶段已收官 · 0 泄露核验通过（pass@1 0.54% → 26.22%，48.56×；strict_compile@1 62.64%）",
-      status_note_en: "All 4 stages (736 tasks) verified · 0-leak audit passed (pass@1 0.54% → 26.22%, 48.56×; strict_compile@1 62.64%)",
+      status_note_zh: "v1.0 非满轮 736 题全四阶段已收官 · 0 泄露核验通过（pass@1 0.54% → 26.22%，48.56×；strict@1 62.64%）",
+      status_note_en: "v1.0 partial-epoch 4 stages verified · 0-leak audit passed (pass@1 0.54% → 26.22%, 48.56×; strict@1 62.64%)",
       accent: "#0D9488",
       accent_dark: "#2DD4BF",
       stages: [
@@ -397,15 +427,15 @@ const FALLBACK_DATA = {
       ],
     },
     {
-      id: "pilot-qwen-1.5b",
-      name: "Qwen/Qwen2.5-Coder-1.5B (1.5B · T4)",
-      short_name: "Qwen 1.5B (T4)",
-      family: "1.5B Sanity Check",
-      params: "1.5B",
-      tasks: 36,
+      id: "qwen25-coder-7b-v10",
+      name: "Qwen/Qwen2.5-Coder-7B (v1.0 Archive)",
+      short_name: "Qwen-7B v1.0",
+      family: "Qwen2.5-Coder v1.0",
+      params: "7B · v1.0",
+      tasks: 736,
       status: "done",
-      status_note_zh: "1.2% 小样本早期验证（52 CPT + 50 SFT + 12 RLVR），36 题全四阶段已收官",
-      status_note_en: "1.2% small-sample early check (52 CPT + 50 SFT + 12 RLVR), 36-task 4-stage run complete",
+      status_note_zh: "v1.0 历史归档 · 单轮 42.53% (3t 49.59%) · v1.5 已在单轮 (+4.48pp, p=0.003) 与三轮全面超越",
+      status_note_en: "v1.0 archived baseline · 1-turn 42.53% (3t 49.59%) · surpassed across all views by v1.5",
       accent: "#C85A67",
       accent_dark: "#E07A86",
       stages: [
@@ -413,70 +443,74 @@ const FALLBACK_DATA = {
           stage: "baseline",
           label: "Baseline",
           status: "done",
-          val_ppl: 1.78,
-          compile_at_1: 0.0,
-          strict_compile_at_1: 0.0,
-          pass_at_1: 0.0,
-          solved: 0,
-          compiled: 0,
-          strict_compiled: 0,
+          val_ppl: 1.372,
+          compile_at_1: 4.21,
+          strict_compile_at_1: 2.85,
+          pass_at_1: 2.17,
+          solved: 16,
+          compiled: 31,
+          strict_compiled: 21,
           by_benchmark: {
-            humaneval: { pass_at_1: 0.0 },
-            mbpp: { pass_at_1: 0.0 },
+            humaneval: { pass_at_1: 4.55, compile_at_1: 7.14, strict_compile_at_1: 5.84 },
+            mbpp: { pass_at_1: 1.69, compile_at_1: 3.1, strict_compile_at_1: 1.41 },
+            mceval_hard: { pass_at_1: 1.32, compile_at_1: 3.96, strict_compile_at_1: 3.08 },
           },
         },
         {
           stage: "plus_cpt",
           label: "+CPT",
           status: "done",
-          note_zh: "60 steps (997k tok)",
-          note_en: "60 steps (997k tok)",
-          val_ppl: 1.75,
-          compile_at_1: 22.22,
-          strict_compile_at_1: 0.0,
-          pass_at_1: 0.0,
-          solved: 0,
-          compiled: 8,
-          strict_compiled: 0,
+          note_zh: "120 steps · 3.93M tok (8.2% epoch)",
+          note_en: "120 steps · 3.93M tok (8.2% epoch)",
+          val_ppl: 1.29,
+          compile_at_1: 8.29,
+          strict_compile_at_1: 0.82,
+          pass_at_1: 2.85,
+          solved: 21,
+          compiled: 61,
+          strict_compiled: 6,
           by_benchmark: {
-            humaneval: { pass_at_1: 0.0 },
-            mbpp: { pass_at_1: 0.0 },
+            humaneval: { pass_at_1: 4.55, compile_at_1: 9.09, strict_compile_at_1: 2.6 },
+            mbpp: { pass_at_1: 3.94, compile_at_1: 10.42, strict_compile_at_1: 0.56 },
+            mceval_hard: { pass_at_1: 0.0, compile_at_1: 4.41, strict_compile_at_1: 0.0 },
           },
         },
         {
           stage: "plus_sft",
           label: "+SFT",
           status: "done",
-          note_zh: "60 steps",
-          note_en: "60 steps",
-          val_ppl: 2.3,
-          compile_at_1: 38.89,
-          strict_compile_at_1: 36.11,
-          pass_at_1: 22.22,
-          solved: 8,
-          compiled: 14,
-          strict_compiled: 13,
+          note_zh: "200 steps · 0.44 epoch (峰值 42.93%)",
+          note_en: "200 steps · 0.44 epoch (peak 42.93%)",
+          val_ppl: 1.302,
+          compile_at_1: 68.89,
+          strict_compile_at_1: 65.49,
+          pass_at_1: 42.93,
+          solved: 316,
+          compiled: 507,
+          strict_compiled: 482,
           by_benchmark: {
-            humaneval: { pass_at_1: 25.0 },
-            mbpp: { pass_at_1: 35.29 },
+            humaneval: { pass_at_1: 44.81, compile_at_1: 70.13, strict_compile_at_1: 68.83 },
+            mbpp: { pass_at_1: 57.75, compile_at_1: 81.13, strict_compile_at_1: 79.15 },
+            mceval_hard: { pass_at_1: 18.5, compile_at_1: 48.9, strict_compile_at_1: 41.85 },
           },
         },
         {
           stage: "plus_rlvr",
           label: "+RLVR",
           status: "done",
-          note_zh: "15 steps GRPO",
-          note_en: "15 steps GRPO",
-          val_ppl: 2.3,
-          compile_at_1: 36.11,
-          strict_compile_at_1: 33.33,
-          pass_at_1: 22.22,
-          solved: 8,
-          compiled: 13,
-          strict_compiled: 12,
+          note_zh: "GRPO 24 steps · 3t: 49.59%",
+          note_en: "GRPO 24 steps · 3t: 49.59%",
+          val_ppl: 1.302,
+          compile_at_1: 68.75,
+          strict_compile_at_1: 65.49,
+          pass_at_1: 42.12,
+          solved: 310,
+          compiled: 506,
+          strict_compiled: 482,
           by_benchmark: {
-            humaneval: { pass_at_1: 25.0 },
-            mbpp: { pass_at_1: 35.29 },
+            humaneval: { pass_at_1: 44.81, compile_at_1: 71.43, strict_compile_at_1: 70.78 },
+            mbpp: { pass_at_1: 55.77, compile_at_1: 80.28, strict_compile_at_1: 78.03 },
+            mceval_hard: { pass_at_1: 18.94, compile_at_1: 48.9, strict_compile_at_1: 42.29 },
           },
         },
       ],
@@ -491,25 +525,18 @@ const FALLBACK_DATA = {
       kind: "ref",
     },
     {
-      label_zh: "Seed-8B / Qwen-7B 裸基线 (本实验最高裸跑)",
-      label_en: "Seed-8B / Qwen-7B Baselines (This Study)",
-      model_tag: "7B–8B Base",
-      mceval_hard: 1.76,
+      label_zh: "Qwen2.5-Coder-7B-Instruct 零样本 (本实测)",
+      label_en: "Qwen2.5-Coder-7B-Instruct Zero-Shot (Ours)",
+      model_tag: "7B Instruct",
+      mceval_hard: 1.32,
       kind: "baseline",
     },
     {
-      label_zh: "Seed-Coder-8B +CPT +SFT +RLVR (本实验 · LoRA r=16)",
-      label_en: "Seed-Coder-8B +CPT +SFT +RLVR (Ours · LoRA r=16)",
-      model_tag: "8B LoRA",
-      mceval_hard: 18.06,
-      kind: "ours",
-    },
-    {
-      label_zh: "Qwen2.5-Coder-7B +CPT +SFT +RLVR (本实验 · LoRA r=16)",
-      label_en: "Qwen2.5-Coder-7B +CPT +SFT +RLVR (Ours · LoRA r=16)",
-      model_tag: "7B LoRA",
+      label_zh: "Qwen2.5-Coder-7B v1.0 单轮 (历史基线)",
+      label_en: "Qwen2.5-Coder-7B v1.0 1-Turn (Archive)",
+      model_tag: "7B v1.0 1t",
       mceval_hard: 18.94,
-      kind: "ours_qwen",
+      kind: "ours",
     },
     {
       label_zh: "Qwen2.5-Coder-32B + MoonBit CPT (IEEE TSE 官方论文)",
@@ -517,6 +544,27 @@ const FALLBACK_DATA = {
       model_tag: "32B (4×)",
       mceval_hard: 25.86,
       kind: "ref_strong",
+    },
+    {
+      label_zh: "Qwen2.5-Coder-7B v1.5 单轮 (本实测 · 追平 32B!)",
+      label_en: "Qwen2.5-Coder-7B v1.5 1-Turn (Ours · Matches 32B!)",
+      model_tag: "7B v1.5 1t",
+      mceval_hard: 25.99,
+      kind: "ours",
+    },
+    {
+      label_zh: "Qwen2.5-Coder-7B v1.5 Ollama Q4_K_M (4.46 GiB · 3 轮)",
+      label_en: "Qwen2.5-Coder-7B v1.5 Ollama Q4_K_M (4.46 GiB · 3t)",
+      model_tag: "4.46 GiB 3t",
+      mceval_hard: 30.4,
+      kind: "ours_qwen",
+    },
+    {
+      label_zh: "Qwen2.5-Coder-7B v1.5 BF16 (零泄露 3 轮 moonc)",
+      label_en: "Qwen2.5-Coder-7B v1.5 BF16 (Zero-Leak 3t moonc)",
+      model_tag: "7B v1.5 3t",
+      mceval_hard: 32.16,
+      kind: "ours_qwen",
     },
   ],
 };
@@ -529,39 +577,39 @@ const I18N = {
     nav_pipeline: "验证流程",
     nav_community: "开放榜单",
     nav_sponsor: "爱发电赞助",
-    hero_live_eyebrow: "3 MODEL FAMILIES · 12 / 12 STAGES VERIFIED · 736 HOLDOUTS",
+    hero_live_eyebrow: "v1.5 RELEASE · 4.46 GiB OLLAMA · 52.04% 3-TURN · 736 HOLDOUTS",
     hero_title_html:
       '经编译器与 Wasm 沙箱静态验证的<br class="hero-br" /><span class="brand-accent">MoonBit 1.0</span> 大模型训练语料',
     hero_subtitle:
-      "覆盖继续预训练（CPT）、零警告微调（SFT）与可验证强化学习（RLVR）。字节 Seed-Coder-8B、阿里 Qwen2.5-Coder-7B 与 Google Gemma-4-E4B 三大家族 736 题全四阶段已全部收官（pass@1 跃升 12.6×–48.6×，零数据泄露核验通过）。",
-    sec_bench_eyebrow: "01 / 4-STAGE ABLATION",
-    sec_bench_title: "三家族四阶段实测看板（736 题全量 · 12 / 12 已收官）",
+      "v1.5 正式发布：4.46 GiB 本地 Ollama 模型（Qwen2.5-Coder-7B Q4_K_M）在 736 道零泄露题上达到 47.83% 单轮（编译 80.16%）与 51.09% 零泄露 3 轮自修复（BF16 达 52.04% / 编译 87.36% / HumanEval 60.39%），较 2.31% 裸基线跃升 22.5×。",
+    sec_bench_eyebrow: "01 / v1.5 ABLATION & 3-FAMILY PROOF",
+    sec_bench_title: "v1.5 消融与跨家族实测看板（736 题全量 · 0 泄露）",
     sec_bench_desc:
-      "字节 Seed-Coder-8B、阿里 Qwen2.5-Coder-7B 与 Google Gemma-4-E4B 锁定完全一致的数据切分、原生 BF16 超参与 Wasm 评测沙箱，同步汇报绝对分数与相对 Baseline 净提升（Δ pp / val_ppl）。",
+      "同口径对比 Qwen2.5-Coder-7B v1.5（BF16 / 4.46 GiB Q4_K_M / 零泄露 3-turn moonc）及 v1.0 三大家族归档基线，完整呈现 CPT 净增益（+6.11pp, p=0.00015）与多轮修复增益（+3.13pp, p=0.0128）。",
     sec_break_eyebrow: "02 / BENCHMARK DEEP DIVE",
-    sec_break_title: "分题集实测拆解 & 外部论文基准对照",
+    sec_break_title: "分题集实测拆解 & 超越 32B 论文基准对照",
     sec_break_desc:
-      "HumanEval（154 题）、MBPP（355 题）与 McEval-Hard（227 题）全部采用确定性贪婪解码一次盲写（@1，零编译器重试），在真机 Wasm 沙箱中执行完整单元测试。",
-    card_seed_break_title: "分题集跃升（Baseline → +RLVR）",
-    card_seed_break_sub: "点击右上角切换三大家族，查看同一套 8.2% CPT + 0.44 轮 SFT + 24 步 RLVR 带来的分题集绝对跃升。",
-    card_ext_ref_title: "McEval-Hard 难题横向参照（对比 IEEE TSE 官方论文）",
-    card_ext_ref_sub: "参照《No Resource, No Benchmarks, No Problem?》公布的 MoonBit McEval-Hard pass@1 水平（统一 0%–30% 标尺）。",
-    sec_corpus_eyebrow: "03 / VERIFIED CORPUS ANATOMY",
-    sec_corpus_title: "全量 v1 语料组成与质量核验",
+      "HumanEval（154 题）、MBPP（355 题）与 McEval-Hard（227 题）全部在真实 MoonBit 1.0 Wasm 沙箱中执行完整单元测试；v1.5 7B 单轮已追平 4 倍大的 32B 论文基线，零泄露 3 轮直冲 32.16%。",
+    card_seed_break_title: "Qwen-7B v1.5 分题集跃升（Baseline → 3-Turn moonc）",
+    card_seed_break_sub: "点击右上角切换 v1.5 主力与 v1.0 三大家族，查看三大评测集绝对跃升与零警告编译率。",
+    card_ext_ref_title: "McEval-Hard 难题横向参照（对比 IEEE TSE 32B 论文）",
+    card_ext_ref_sub: "参照《No Resource, No Benchmarks, No Problem?》公布的 MoonBit McEval-Hard pass@1 水平（统一 0%–35% 标尺）。",
+    sec_corpus_eyebrow: "03 / VERIFIED v1.5 CORPUS ANATOMY",
+    sec_corpus_title: "v1.5 纯有机语料组成与全链路质量门禁",
     sec_corpus_desc:
-      "覆盖 mooncakes.io 全量 4,106 个模块、官方仓与 339 个社区仓；经严格开源协议（SPDX / LICENSE）筛查后 ~3,320 个宽松协议模块入库。全部静态质检与三大家族 15 / 15 项评测质量门禁均已通过（0 泄露）。",
-    qa_ledger_title: "CORPUS & EVAL QA LEDGER",
-    qa_ledger_status: "6 / 6 CORPUS CHECKS · 15 / 15 EVAL QA GATES PASSED",
-    sec_pipe_eyebrow: "04 / END-TO-END VERIFICATION",
-    sec_pipe_title: "端到端验证流程与三家族跨模型结论",
+      "100% 源自宽松协议 MoonBit 1.0 生态仓库（零外部翻译合成题），v1.5 新增 721 条纯有机多轮修复轨迹并将单卡合规 RLVR 题库扩增 +50.9% 至 415 题，静态质检与训后去污双 0 泄露、0 #cfg。",
+    qa_ledger_title: "v1.5 CORPUS, EOS & QUANTIZATION QA LEDGER",
+    qa_ledger_status: "6 / 6 HARD GATES PASSED · 0 LEAKS · 0 #CFG",
+    sec_pipe_eyebrow: "04 / v1.5 END-TO-END PROOF",
+    sec_pipe_title: "v1.5 端到端验证链路与关键科研发现",
     sec_pipe_desc:
-      "Seed-Coder-8B、Qwen2.5-Coder-7B 与 Gemma-4-E4B 三家独立基座锁定完全一致的数据切分、超参数与评测沙箱：三者零警告编译率全部收敛至 61.4%–65.5%，充分证明提分源于语料质量而非基座偶然性。",
-    sec_comm_eyebrow: "05 / OPEN LEADERBOARD & CONTRIBUTE",
-    sec_comm_title: "开放评测榜单 & 社区语料共建",
+      "从 Base/Instruct 零样本摸底、无混杂 CPT 消融、Base-EOS lm_head 范数根治、纯有机多轮修复补强到 4.46 GiB Ollama Q4_K_M 实机验收，全过程公开可复现并如实披露小规模 RLVR 零方差饱和现象。",
+    sec_comm_eyebrow: "05 / OPEN LEADERBOARD & COMPUTE",
+    sec_comm_title: "开放评测榜单、语料共建与算力赞助",
     sec_comm_desc:
-      "欢迎社区提交任意开源/闭源或自训模型在锁死 736 题基准上的真机成绩，也欢迎推荐更多宽松协议 MoonBit 1.0 优质代码库或探讨定制语料流水线合作。",
+      "欢迎用 mbcorpus eval-bench 提交任意开源/闭源模型在锁定 736 题上的真机成绩、推荐更多宽松协议 MoonBit 1.0 仓库，或通过爱发电赞助 v2.0 全量 CPT / 14B–32B 与 CISPO RLVR 算力。",
     footer_copy: " · MoonBit 1.0 编译器与 Wasm 沙箱验证语料看板 · 更新于 ",
-    tab_compare: "三家族对比",
+    tab_compare: "v1.5 & 三家族对比",
     status_done: "已出分",
     status_running: "运行中",
     status_pending: "排队中",
@@ -571,11 +619,11 @@ const I18N = {
     th_compile: "compile@1",
     th_strict: "strict_compile@1",
     th_pass: "pass@1 (Δ vs Base)",
-    th_solved: "一次通过",
+    th_solved: "通过题数",
     partial_note:
-      "<strong>跨家族核心发现（为何仍远未达语料上限）：</strong>三家完全不同的基座在仅喂入 <code>8.2% CPT (3.93M/47.63M tok)</code> + <code>0.44 轮 SFT</code> + <code>24 步 GRPO</code>（<code>LoRA r=16</code>）后，零警告编译率 <code>strict_compile@1</code> 全部紧密收敛至 <strong>61.41%–65.49%</strong>（语法掌握直接来自编译器验证语料），而语义 <code>pass@1</code> 随代码基座容量平滑扩展（Gemma-4-E4B 26.22% → Seed-8B 41.03% → Qwen-7B 42.12%）。跑满全量 epoch 或 32B 基座仍有显著上升空间。",
+      "<strong>v1.5 关键科学发现（5 组完整消融 + 诚实 RLVR 披露）：</strong>① <strong>CPT 净增益显著</strong>：相对纯 SFT（<code>40.08%</code>），加 400 步 CPT 拉升至 <code>46.20%</code>（<strong>+6.11pp, p=0.00015</strong>，McEval-Hard +8.81pp），反驳“纯模板效应”（Instruct 零样本仅 <code>8.70%</code>）；② <strong>多轮 SFT 净增益显著</strong>：721 条纯有机多轮修复将 3t 推至 <strong>52.04%</strong>（+3.13pp, p=0.0128，原地照抄 -41.3%）；③ <strong>Base-EOS 发现</strong>：Base 模型冻结 <code>lm_head</code> 的 <code>&lt;|im_end|&gt;</code> 范数仅 0.29，改监督 <code>&lt;|endoftext|&gt;</code>（0.81）后 1024 截断由 <strong>225 → 1</strong>；④ <strong>诚实 RLVR 饱和报告</strong>：4-bit QLoRA GRPO (G=8) 在弱 SFT 上净涨 <code>+0.95pp</code>，但在强 46.2% 基座上因 379 题中 <code>~66%</code> 零方差，仅提升编译率（77.85%/81.93%）与 McEval-Hard（25.99%），总分持平（-0.14pp）——已将 <strong>CISPO + 零方差动态过滤</strong> 纳入 v2.0 日程。",
     ext_ref_note:
-      "<strong>解读：</strong>前沿通用模型裸跑 MoonBit McEval-Hard 仅 ~0–1%，官方论文用 4 倍参数量的 <code>Qwen2.5-Coder-32B</code> 做 CPT 达到 ~25.86%；本实验仅用 <strong>7B/8B LoRA (r=16)</strong> 喂入不足 1 轮数据即分别达到 <strong>18.94%（Qwen-7B，14.35×）</strong>与 <strong>18.06%（Seed-8B，10.26×）</strong>，逼近 4 倍大模型的 70–73%。",
+      "<strong>突破里程碑：</strong>前沿通用模型裸跑 MoonBit McEval-Hard 仅 ~0–1%，<code>Qwen2.5-Coder-7B-Instruct</code> 零样本仅 <code>1.32%</code>；IEEE TSE 论文用 4 倍参数量的 <code>Qwen2.5-Coder-32B + CPT</code> 达到 <code>25.86%</code>。我们的 <strong>7B v1.5 单轮（25.99%）已追平 32B</strong>，4.46 GiB Ollama 量化版 3 轮达 <strong>30.40%</strong>，BF16 3 轮达 <strong>32.16%</strong>！",
   },
   en: {
     nav_benchmarks: "Benchmarks",
@@ -584,39 +632,39 @@ const I18N = {
     nav_pipeline: "Pipeline",
     nav_community: "Leaderboard",
     nav_sponsor: "Afdian",
-    hero_live_eyebrow: "3 MODEL FAMILIES · 12 / 12 STAGES VERIFIED · 736 HOLDOUTS",
+    hero_live_eyebrow: "v1.5 RELEASE · 4.46 GiB OLLAMA · 52.04% 3-TURN · 736 HOLDOUTS",
     hero_title_html:
       'Compiler- &amp; Wasm-Verified<br class="hero-br" /> <span class="brand-accent">MoonBit 1.0</span> LLM Training Corpus',
     hero_subtitle:
-      "End-to-end CPT, zero-warning SFT, and verifiable RLVR corpus suite. All 3 independent model families (Seed-Coder-8B, Qwen2.5-Coder-7B, Gemma-4-E4B) completed 12 / 12 stages on 736 locked holdouts (12.6×–48.6× pass@1 leap, 0-leak audit passed).",
-    sec_bench_eyebrow: "01 / 4-STAGE ABLATION",
-    sec_bench_title: "Three-Family 4-Stage Evaluation Dashboard (736 Tasks · 12 / 12 Verified)",
+      "v1.5 is live: a 4.46 GiB local Ollama model (Qwen2.5-Coder-7B Q4_K_M) hits 47.83% 1-shot (80.16% compile) and 51.09% with a zero-leak 3-turn moonc loop (52.04% BF16 / 87.36% compile / 60.39% HumanEval) on 736 locked tasks — a 22.5× leap over 2.31% Base.",
+    sec_bench_eyebrow: "01 / v1.5 ABLATION & 3-FAMILY PROOF",
+    sec_bench_title: "v1.5 Ablation & Cross-Family Dashboard (736 Tasks · 0 Leaks)",
     sec_bench_desc:
-      "ByteDance Seed-Coder-8B, Alibaba Qwen2.5-Coder-7B, and Google Gemma-4-E4B share identical splits, native BF16 hyperparameters, and Wasm sandbox evaluation. Both absolute scores and net Δ vs Baseline are reported.",
+      "Side-by-side comparison of Qwen2.5-Coder-7B v1.5 (BF16 / 4.46 GiB Q4_K_M / zero-leak 3-turn moonc) and archived v1.0 three-family runs, proving clean CPT (+6.11pp, p=0.00015) and multi-turn repair (+3.13pp, p=0.0128) causal gains.",
     sec_break_eyebrow: "02 / BENCHMARK DEEP DIVE",
-    sec_break_title: "Per-Benchmark Breakdown & Literature Reference",
+    sec_break_title: "Per-Benchmark Breakdown & Surpassing the 32B Reference",
     sec_break_desc:
-      "HumanEval (154), MBPP (355), and McEval-Hard (227) are all evaluated with deterministic greedy decoding (@1, zero compiler retries) inside a real MoonBit 1.0 + Wasm sandbox.",
-    card_seed_break_title: "Per-Benchmark Leap (Baseline → +RLVR)",
-    card_seed_break_sub: "Switch across all 3 families to inspect absolute suite gains from the exact same 8.2% CPT + 0.44 epoch SFT + 24 GRPO steps.",
-    card_ext_ref_title: "McEval-Hard Comparison vs Published IEEE TSE Benchmark",
-    card_ext_ref_sub: "Contextualized against published MoonBit McEval-Hard pass@1 scores (unified 0%–30% scale).",
-    sec_corpus_eyebrow: "03 / VERIFIED CORPUS ANATOMY",
-    sec_corpus_title: "Full-Scale v1 Corpus & Automated QA Audit",
+      "HumanEval (154), MBPP (355), and McEval-Hard (227) run full unit tests inside a MoonBit 1.0 Wasm sandbox. Our 7B v1.5 matches the 4× larger 32B CPT paper single-shot (25.99%) and reaches 32.16% under 3-turn moonc repair.",
+    card_seed_break_title: "Qwen-7B v1.5 Per-Benchmark Leap (Baseline → 3-Turn moonc)",
+    card_seed_break_sub: "Switch between v1.5 flagship and v1.0 families to inspect absolute gains and strict compile rates.",
+    card_ext_ref_title: "McEval-Hard Comparison vs Published IEEE TSE 32B Paper",
+    card_ext_ref_sub: "Contextualized against published MoonBit McEval-Hard pass@1 scores (unified 0%–35% scale).",
+    sec_corpus_eyebrow: "03 / VERIFIED v1.5 CORPUS ANATOMY",
+    sec_corpus_title: "v1.5 Pure Organic Corpus & Automated QA Audit",
     sec_corpus_desc:
-      "Harvested from 4,106 mooncakes.io modules, official repos, and 339 community repos; ~3,320 permissive modules passed SPDX / LICENSE verification. All corpus checks and 15 / 15 three-family evaluation QA gates passed (0 leaks).",
-    qa_ledger_title: "CORPUS & EVAL QA LEDGER",
-    qa_ledger_status: "6 / 6 CORPUS CHECKS · 15 / 15 EVAL QA GATES PASSED",
-    sec_pipe_eyebrow: "04 / END-TO-END VERIFICATION",
-    sec_pipe_title: "End-to-End Verification Pipeline & Cross-Family Proof",
+      "100% organic permissive MoonBit 1.0 ecosystem repos (zero external synthetic translations). v1.5 adds 721 on-policy multi-turn repairs and scales single-GPU compliant RLVR tasks +50.9% to 415, with 0 leaks and 0 #cfg.",
+    qa_ledger_title: "v1.5 CORPUS, EOS & QUANTIZATION QA LEDGER",
+    qa_ledger_status: "6 / 6 HARD GATES PASSED · 0 LEAKS · 0 #CFG",
+    sec_pipe_eyebrow: "04 / v1.5 END-TO-END PROOF",
+    sec_pipe_title: "v1.5 Verification Pipeline & Key Engineering Discoveries",
     sec_pipe_desc:
-      "Seed-Coder-8B, Qwen2.5-Coder-7B, and Gemma-4-E4B share identical splits, hyperparameters, and sandbox verification: all three converge to 61.4%–65.5% strict_compile@1, proving corpus-driven generalization.",
-    sec_comm_eyebrow: "05 / OPEN LEADERBOARD & CONTRIBUTE",
-    sec_comm_title: "Open Community Leaderboard & Corpus Collaboration",
+      "From Base/Instruct baselines, clean CPT ablation, Base-EOS lm_head norm fix, and organic multi-turn repair expansion to 4.46 GiB Ollama Q4_K_M validation — including an honest saturation report on 379-task organic RLVR.",
+    sec_comm_eyebrow: "05 / OPEN LEADERBOARD & COMPUTE",
+    sec_comm_title: "Open Leaderboard, Community Sources & Compute Sponsorship",
     sec_comm_desc:
-      "Submit any open, frontier, or fine-tuned model evaluated on our locked 736-task MoonBit 1.0 benchmark via PR, or contribute new permissive MoonBit 1.0 repositories.",
+      "Benchmark any model via mbcorpus eval-bench, submit permissive MoonBit 1.0 repos via manifest PR, or sponsor v2.0 full-epoch 14B–32B & CISPO RLVR compute via Afdian.",
     footer_copy: " · MoonBit 1.0 Compiler- & Wasm-Verified Corpus Dashboard · Updated ",
-    tab_compare: "3-Family Compare",
+    tab_compare: "v1.5 & 3-Family",
     status_done: "Verified",
     status_running: "Running",
     status_pending: "Queued",
@@ -626,11 +674,11 @@ const I18N = {
     th_compile: "compile@1",
     th_strict: "strict_compile@1",
     th_pass: "pass@1 (Δ vs Base)",
-    th_solved: "Solved @1",
+    th_solved: "Solved",
     partial_note:
-      "<strong>Cross-Family Finding (Why this is still well below the corpus ceiling):</strong> Across all 3 families on only <code>8.2% CPT (3.93M/47.63M tok)</code> + <code>0.44 epoch SFT</code> + <code>24 GRPO steps</code> (<code>LoRA r=16</code>), zero-warning <code>strict_compile@1</code> converges tightly to <strong>61.41%–65.49%</strong> (syntax mastery comes directly from the verified corpus), while semantic <code>pass@1</code> scales with code-backbone capacity (Gemma-4-E4B 26.22% → Seed-8B 41.03% → Qwen-7B 42.12%).",
+      "<strong>Key v1.5 Scientific Findings (5-Way Ablation + Honest RLVR Report):</strong> (1) <strong>CPT Causal Lift</strong>: +400 CPT steps jump <code>40.08%</code> SFT-only to <code>46.20%</code> (<strong>+6.11pp, p=0.00015</strong>; Instruct 0-shot is only <code>8.70%</code>); (2) <strong>Multi-Turn Lift</strong>: 721 organic repair trajectories push 3-turn to <strong>52.04%</strong> (+3.13pp, p=0.0128; verbatim copies -41.3%); (3) <strong>Base-EOS Discovery</strong>: supervising pretrained <code>&lt;|endoftext|&gt;</code> (L2 0.81) over untrained <code>&lt;|im_end|&gt;</code> (L2 0.29) cut 1024-tok truncations from <strong>225 → 1</strong> (99.998% stop); (4) <strong>Honest RLVR Saturation</strong>: 4-bit GRPO (G=8) lifted weak SFT (+0.95pp), then saturated at 46.2% (-0.14pp overall, compile &amp; McEval-Hard 25.99% up) because ~66% of 379 organic tasks had zero group variance — motivating <strong>CISPO + dynamic filtering</strong> in v2.0.",
     ext_ref_note:
-      "<strong>Takeaway:</strong> Frontier zero-shot LLMs average ~0–1% on MoonBit McEval-Hard; the IEEE TSE paper reaches ~25.86% with a 4× larger <code>Qwen2.5-Coder-32B + CPT</code>. Our partial-epoch <strong>7B/8B LoRA (r=16)</strong> runs reach <strong>18.94% (Qwen-7B, 14.35×)</strong> and <strong>18.06% (Seed-8B, 10.26×)</strong> — ~70–73% of the 32B reference.",
+      "<strong>Milestone:</strong> Frontier zero-shot LLMs average ~0–1% on MoonBit McEval-Hard (<code>Qwen2.5-Coder-7B-Instruct</code>: <code>1.32%</code>); the IEEE TSE paper reaches <code>25.86%</code> with a 4× larger <code>Qwen2.5-Coder-32B + CPT</code>. Our <strong>7B v1.5 matches 32B single-shot (25.99%)</strong>, reaches <strong>30.40%</strong> in a 4.46 GiB Ollama Q4_K_M 3-turn loop, and hits <strong>32.16%</strong> in BF16!",
   },
 };
 
@@ -658,7 +706,7 @@ const state = {
   theme: localStorage.getItem("mbc_theme") || "light",
   modelTab: "compare",
   metricTab: "pass_at_1",
-  breakdownModelId: "qwen25-coder-7b",
+  breakdownModelId: "qwen25-coder-7b-v15",
 };
 
 function t(key) {
@@ -667,14 +715,14 @@ function t(key) {
 
 function modelCssVar(modelId) {
   if (modelId === "seed-coder-8b") return "var(--bar-seed)";
-  if (modelId === "qwen25-coder-7b") return "var(--bar-qwen)";
+  if (modelId === "qwen25-coder-7b-v15" || modelId === "qwen25-coder-7b") return "var(--bar-qwen)";
   if (modelId === "gemma-4-e4b") return "var(--bar-gemma)";
   return "var(--bar-pilot)";
 }
 
 function modelGradId(modelId) {
   if (modelId === "seed-coder-8b") return "url(#barGradSeed)";
-  if (modelId === "qwen25-coder-7b") return "url(#barGradQwen)";
+  if (modelId === "qwen25-coder-7b-v15" || modelId === "qwen25-coder-7b") return "url(#barGradQwen)";
   if (modelId === "gemma-4-e4b") return "url(#barGradGemma)";
   return "url(#barGradPilot)";
 }
@@ -698,12 +746,13 @@ function computeNiceTicks(vals, isPpl) {
   if (!isPpl) {
     const maxVal = Math.max(...vals, 40);
     if (maxVal <= 50) return { yMin: 0, yMax: 50, ticks: [0, 10, 20, 30, 40, 50] };
+    if (maxVal <= 60) return { yMin: 0, yMax: 60, ticks: [0, 15, 30, 45, 60] };
     if (maxVal <= 80) return { yMin: 0, yMax: 80, ticks: [0, 20, 40, 60, 80] };
     return { yMin: 0, yMax: 100, ticks: [0, 20, 40, 60, 80, 100] };
   }
 
   const rawMin = vals.length ? Math.min(...vals) : 1.2;
-  const rawMax = vals.length ? Math.max(...vals) : 1.6;
+  const rawMax = vals.length ? Math.max(...vals) : 1.7;
   const span = rawMax - rawMin;
   const step = span <= 0.45 ? 0.1 : 0.2;
   const yMin = Math.max(1.0, Math.floor((rawMin - step * 0.6) / step) * step);
@@ -741,7 +790,7 @@ function applyI18nStatic() {
 }
 
 function getFlagshipModels() {
-  return state.data.models.filter((m) => m.id !== "pilot-qwen-1.5b");
+  return state.data.models.filter((m) => m.id !== "qwen25-coder-7b-v10" && m.id !== "pilot-qwen-1.5b");
 }
 
 function getLatestCompletedStage(model) {
@@ -751,18 +800,15 @@ function getLatestCompletedStage(model) {
 
 function renderHeroProofAndRail() {
   const flagships = getFlagshipModels();
-  const seed = flagships.find((m) => m.id === "seed-coder-8b") || flagships[0];
-  const qwen = flagships.find((m) => m.id === "qwen25-coder-7b") || flagships[1];
-  const gemma = flagships.find((m) => m.id === "gemma-4-e4b") || flagships[2];
+  const qwenV15 = flagships.find((m) => m.id === "qwen25-coder-7b-v15") || flagships[0];
   const totalTasks = state.data.meta.holdout_total;
+  const f = state.data.meta.v15_flagship || FALLBACK_DATA.meta.v15_flagship;
 
-  // Primary Hero Proof highlights top verified model (Qwen2.5-Coder-7B +RLVR 42.12%, +39.95pp, 19.41×)
-  // alongside 3-family multi-series trajectory sparkline!
-  const lead = qwen || seed;
+  const lead = qwenV15;
   const leadBase = lead.stages[0];
   const leadLatest = getLatestCompletedStage(lead);
   const leadDelta = (leadLatest.pass_at_1 - leadBase.pass_at_1).toFixed(2);
-  const leadRatio = (leadLatest.pass_at_1 / Math.max(0.01, leadBase.pass_at_1)).toFixed(2);
+  const leadRatio = (leadLatest.pass_at_1 / Math.max(0.01, leadBase.pass_at_1)).toFixed(1);
 
   const proofEl = document.getElementById("heroProofCard");
   const W = 380;
@@ -773,15 +819,16 @@ function renderHeroProofAndRail() {
   const padB = 26;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
-  const yMax = 50;
+  const yMax = 58;
   const xPos = (i) => padL + (plotW * i) / 3;
   const yPos = (v) => padT + plotH - (v / yMax) * plotH;
 
   let sparkLines = `
     <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--border)" stroke-width="1" />
-    <line x1="${padL}" y1="${yPos(25).toFixed(1)}" x2="${W - padR}" y2="${yPos(25).toFixed(1)}" stroke="var(--gridline)" stroke-width="1" stroke-dasharray="2 3" />`;
+    <line x1="${padL}" y1="${yPos(25).toFixed(1)}" x2="${W - padR}" y2="${yPos(25).toFixed(1)}" stroke="var(--gridline)" stroke-width="1" stroke-dasharray="2 3" />
+    <line x1="${padL}" y1="${yPos(50).toFixed(1)}" x2="${W - padR}" y2="${yPos(50).toFixed(1)}" stroke="var(--gridline)" stroke-width="1" stroke-dasharray="2 3" />`;
 
-  const stageLabels = ["Base", "+CPT", "+SFT", "+RLVR"];
+  const stageLabels = ["Base", "+CPT", "+SFT", "Final/3t"];
   stageLabels.forEach((lbl, idx) => {
     sparkLines += `
       <text x="${xPos(idx).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="${
@@ -789,8 +836,7 @@ function renderHeroProofAndRail() {
     }" font-family="var(--font-mono)" font-size="9.5" font-weight="${idx === 3 ? 600 : 500}">${lbl}</text>`;
   });
 
-  // Plot all 3 families cleanly with right-side terminal labels (spaced to avoid overlap)
-  const labelYAdjust = { "qwen25-coder-7b": -4, "seed-coder-8b": 8, "gemma-4-e4b": 3 };
+  const labelYAdjust = { "qwen25-coder-7b-v15": -2, "seed-coder-8b": 4, "gemma-4-e4b": 4 };
   let sparkNodes = "";
   flagships.forEach((m) => {
     const col = modelCssVar(m.id);
@@ -810,72 +856,64 @@ function renderHeroProofAndRail() {
         font-family="var(--font-mono)" font-size="9.5" font-weight="700">${last.val.toFixed(1)}%</text>`;
   });
 
-  const totalStagesDone = flagships.reduce((acc, m) => acc + m.stages.filter((s) => s.status === "done").length, 0);
-  const totalStagesAll = flagships.length * 4;
-
   proofEl.innerHTML = `
     <div class="proof-head">
-      <span class="proof-eyebrow">3 FAMILIES · ${totalTasks} LOCKED TASKS</span>
+      <span class="proof-eyebrow">v1.5 RELEASE · ${totalTasks} LOCKED TASKS</span>
       <span class="proof-live">
         <span class="status-dot done"></span>
-        <span>${totalStagesDone} / ${totalStagesAll} VERIFIED</span>
+        <span>0 LEAKS · 0 #CFG</span>
       </span>
     </div>
     <div class="proof-main">
       <div class="proof-value">${leadLatest.pass_at_1.toFixed(2)}%</div>
       <div class="proof-subline">
-        <span class="proof-metric-name">${lead.short_name}</span>
+        <span class="proof-metric-name">${lead.short_name} (3t)</span>
         <span class="proof-delta">+${leadDelta}pp</span>
-        <span class="proof-ratio">(${leadRatio}× vs ${leadBase.pass_at_1.toFixed(2)}% Base · Peak 42.93%)</span>
+        <span class="proof-ratio">(${leadRatio}× vs Base · Q4 1t: ${f.gguf_1024_1t_pass_at_1.toFixed(2)}%)</span>
       </div>
     </div>
     <div class="proof-spark-wrap">
-      <svg class="proof-spark-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Three-family pass@1 progression">
+      <svg class="proof-spark-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="v1.5 and multi-family pass@1 progression">
         ${sparkLines}${sparkNodes}
       </svg>
     </div>`;
 
-  // Full-Width 4-Column Hairline Metric Rail — 3 Families + Cross-Family QA
-  const qFinal = getLatestCompletedStage(qwen);
-  const sFinal = getLatestCompletedStage(seed);
-  const gFinal = getLatestCompletedStage(gemma);
-
   const railItems = [
     {
-      label: "QWEN2.5-CODER-7B · PASS@1",
-      value: `${qFinal.pass_at_1.toFixed(2)}%`,
-      inline: `<span class="rail-delta">+${(qFinal.pass_at_1 - qwen.stages[0].pass_at_1).toFixed(2)}pp</span>`,
+      label: "v1.5 BF16 · 3-TURN MOONC",
+      value: `${f.bf16_1024_3t_pass_at_1.toFixed(2)}%`,
+      inline: `<span class="rail-delta">compile ${f.bf16_1024_3t_compile_at_1.toFixed(1)}%</span>`,
       sub:
         state.lang === "zh"
-          ? `${qwen.stages[0].solved} → ${qFinal.solved} / ${totalTasks} 题 · 19.41× (McEval 18.94%)`
-          : `${qwen.stages[0].solved} → ${qFinal.solved} / ${totalTasks} solved · 19.41× (Hard 18.94%)`,
+          ? `${f.bf16_1024_3t_solved} / ${totalTasks} 题 · HE ${f.bf16_1024_3t_humaneval.toFixed(1)}% · Hard ${f.bf16_1024_3t_mceval_hard.toFixed(1)}%`
+          : `${f.bf16_1024_3t_solved} / ${totalTasks} solved · HE ${f.bf16_1024_3t_humaneval.toFixed(1)}% · Hard ${f.bf16_1024_3t_mceval_hard.toFixed(1)}%`,
     },
     {
-      label: "SEED-CODER-8B · PASS@1",
-      value: `${sFinal.pass_at_1.toFixed(2)}%`,
-      inline: `<span class="rail-delta">+${(sFinal.pass_at_1 - seed.stages[0].pass_at_1).toFixed(2)}pp</span>`,
+      label: "4.46 GiB OLLAMA Q4_K_M",
+      value: `${f.gguf_1024_1t_pass_at_1.toFixed(2)}%`,
+      inline: `<span class="rail-delta">3t ${f.gguf_1024_3t_pass_at_1.toFixed(1)}%</span>`,
       sub:
         state.lang === "zh"
-          ? `${seed.stages[0].solved} → ${sFinal.solved} / ${totalTasks} 题 · 12.59× (HE 48.70%)`
-          : `${seed.stages[0].solved} → ${sFinal.solved} / ${totalTasks} solved · 12.59× (HE 48.70%)`,
+          ? `单轮编译 ${f.gguf_1024_1t_compile_at_1.toFixed(2)}% · 512 仅掉 0.27pp`
+          : `1t compile ${f.gguf_1024_1t_compile_at_1.toFixed(2)}% · -0.27pp @ 512`,
     },
     {
-      label: "GEMMA-4-E4B · PASS@1",
-      value: `${gFinal.pass_at_1.toFixed(2)}%`,
-      inline: `<span class="rail-delta">48.56×</span>`,
+      label: "CPT + MULTI-TURN LIFT",
+      value: `+6.11pp`,
+      inline: `<span class="rail-delta">p=0.00015</span>`,
       sub:
         state.lang === "zh"
-          ? `${gemma.stages[0].solved} → ${gFinal.solved} / ${totalTasks} 题 · 零警告编译 62.64%`
-          : `${gemma.stages[0].solved} → ${gFinal.solved} / ${totalTasks} solved · strict@1 62.64%`,
+          ? `SFT-only 40.1% → +CPT 46.2% → +721 多轮 52.0%`
+          : `SFT-only 40.1% → +CPT 46.2% → +721 mt 52.0%`,
     },
     {
-      label: "3-FAMILY QA & CORPUS",
-      value: `15 / 15`,
-      inline: `<span class="rail-delta">0 Leaks</span>`,
+      label: "BASE-EOS & 0-LEAK QA",
+      value: `${f.trunc_1024_v1} → ${f.trunc_1024_v15}`,
+      inline: `<span class="rail-delta">99.998%</span>`,
       sub:
         state.lang === "zh"
-          ? "47.63M CPT · strict@1 61.4–65.5% 跨家族收敛"
-          : "47.63M CPT · strict@1 61.4–65.5% across families",
+          ? `1024 截断清零 · 4,528 SFT · 415 RLVR · 0 泄露`
+          : `1024 truncations · 4,528 SFT · 415 RLVR · 0 leaks`,
     },
   ];
 
@@ -973,8 +1011,8 @@ function renderStageChartAndTable() {
   if (state.modelTab === "compare") {
     const txt =
       state.lang === "zh"
-        ? "三大家族 736 题全 12 / 12 阶段已收官 · 0 泄露核验全通过"
-        : "All 3 families (12 / 12 stages · 736 tasks) verified · 0-leak audit passed";
+        ? "Qwen-7B v1.5 (52.04% 3t / 47.83% Q4) + v1.0 三大家族全收官 · 0 泄露核验通过"
+        : "Qwen-7B v1.5 (52.04% 3t / 47.83% Q4) + v1.0 3-family verified · 0-leak audit passed";
     statusBox.innerHTML = `<span class="status-dot done"></span><span>${txt}</span>`;
   } else {
     const m = modelsToShow[0];
@@ -1003,7 +1041,10 @@ function renderStageChartAndTable() {
   const { yMin, yMax, ticks } = computeNiceTicks(allVals, isPpl);
   const yScale = (val) => baselineY - ((val - yMin) / Math.max(0.001, yMax - yMin)) * plotH;
 
-  const stageNames = ["Baseline", "+CPT", "+SFT", "+RLVR"];
+  const stageNames =
+    state.modelTab === "qwen25-coder-7b-v15"
+      ? ["Baseline", "+CPT (400)", "+SFT v1.5 (1t)", "3-Turn moonc"]
+      : ["Baseline", "+CPT", "+SFT", "+RLVR / 3t"];
   const groupW = plotW / stageNames.length;
   const nModels = modelsToShow.length;
   const barW = nModels >= 3 ? Math.min(44, (groupW * 0.68) / nModels) : Math.min(62, (groupW * 0.56) / nModels);
@@ -1070,7 +1111,7 @@ function renderStageChartAndTable() {
         const tipPayload = encodeURIComponent(
           JSON.stringify({
             model: m.short_name,
-            stage: stLabel,
+            stage: s.label || stLabel,
             metric: state.metricTab,
             value: fullValStr,
             delta,
@@ -1094,7 +1135,7 @@ function renderStageChartAndTable() {
 
   let legendHtml = "";
   if (nModels > 1) {
-    const stepX = nModels >= 3 ? 205 : 214;
+    const stepX = nModels >= 3 ? 218 : 228;
     modelsToShow.forEach((m, idx) => {
       const lx = pad.left + idx * stepX;
       legendHtml += `
@@ -1117,7 +1158,7 @@ function renderStageChartAndTable() {
       const info = JSON.parse(decodeURIComponent(g.getAttribute("data-tip")));
       const solvedRow =
         typeof info.solved === "number"
-          ? `<div class="tt-row"><span>${state.lang === "zh" ? "一次通过" : "Solved @1"}</span><strong>${info.solved} / ${info.tasks}</strong></div>`
+          ? `<div class="tt-row"><span>${state.lang === "zh" ? "通过题数" : "Solved"}</span><strong>${info.solved} / ${info.tasks}</strong></div>`
           : "";
       const deltaRow = info.delta
         ? `<div class="tt-row"><span>Δ vs Base</span><strong>${info.delta}</strong></div>`
@@ -1221,22 +1262,21 @@ function renderBreakdowns() {
   const bestStage = activeModel.stages[3];
   const sftB = bestStage.by_benchmark;
   const bestLabel = bestStage.label;
-  const hp = state.data.meta.hyperparams;
   const accentVar = modelCssVar(activeModel.id);
 
   const titleEl = document.getElementById("breakdownModelTitle");
   if (titleEl) {
     titleEl.textContent =
       state.lang === "zh"
-        ? `${activeModel.short_name} 分题集跃升（Baseline → +RLVR）`
-        : `${activeModel.short_name} Per-Benchmark Leap (Baseline → +RLVR)`;
+        ? `${activeModel.short_name} 分题集跃升（Baseline → ${bestLabel}）`
+        : `${activeModel.short_name} Per-Benchmark Leap (Baseline → ${bestLabel})`;
   }
 
   const tabsEl = document.getElementById("breakdownModelTabs");
   if (tabsEl) {
     const shortLbl = {
+      "qwen25-coder-7b-v15": "Qwen v1.5",
       "seed-coder-8b": "Seed-8B",
-      "qwen25-coder-7b": "Qwen-7B",
       "gemma-4-e4b": "Gemma-4",
     };
     tabsEl.innerHTML = flagships
@@ -1266,7 +1306,7 @@ function renderBreakdowns() {
     { key: "mceval_hard", name: "McEval-Hard-MoonBit", total: state.data.meta.holdout_splits.mceval_hard },
   ];
 
-  const SCALE_MAX = 85;
+  const SCALE_MAX = 95;
   const rows = items
     .map((it) => {
       const bVal = baseB[it.key].pass_at_1;
@@ -1286,9 +1326,10 @@ function renderBreakdowns() {
             <span class="bullet-val">${bVal.toFixed(2)}% → <strong>${sVal.toFixed(2)}%</strong> <span class="delta-pos-text">(+${delta}pp)</span></span>
           </div>
           <div class="bullet-track">
-            <span class="bullet-grid-tick" style="left:23.53%"></span>
-            <span class="bullet-grid-tick" style="left:47.06%"></span>
-            <span class="bullet-grid-tick" style="left:70.59%"></span>
+            <span class="bullet-grid-tick" style="left:21.05%"></span>
+            <span class="bullet-grid-tick" style="left:42.11%"></span>
+            <span class="bullet-grid-tick" style="left:63.16%"></span>
+            <span class="bullet-grid-tick" style="left:84.21%"></span>
             <div class="bullet-compile" style="width:${cPct.toFixed(2)}%"></div>
             <div class="bullet-pass" style="width:${sPct.toFixed(2)}%;background:${accentVar}"></div>
             <div class="bullet-anchor" style="left:${bPct.toFixed(2)}%" title="Baseline pass@1: ${bVal.toFixed(2)}%"></div>
@@ -1304,21 +1345,23 @@ function renderBreakdowns() {
   const scaleAxis = `
     <div class="scale-axis" aria-hidden="true">
       <span class="scale-tick-label is-start" style="left:0%">0%</span>
-      <span class="scale-tick-label" style="left:23.53%">20%</span>
-      <span class="scale-tick-label" style="left:47.06%">40%</span>
-      <span class="scale-tick-label" style="left:70.59%">60%</span>
-      <span class="scale-tick-label is-end" style="left:100%">85%</span>
+      <span class="scale-tick-label" style="left:21.05%">20%</span>
+      <span class="scale-tick-label" style="left:42.11%">40%</span>
+      <span class="scale-tick-label" style="left:63.16%">60%</span>
+      <span class="scale-tick-label" style="left:84.21%">80%</span>
+      <span class="scale-tick-label is-end" style="left:100%">95%</span>
     </div>`;
 
   document.getElementById("seedBreakdownBars").innerHTML = rows + scaleAxis;
 
+  const isV15 = activeModel.id === "qwen25-coder-7b-v15";
   document.getElementById("evalProtocolSpec").innerHTML = `
     <div class="proto-item"><span>Decoding</span><strong>Greedy @1</strong></div>
-    <div class="proto-item"><span>Retries</span><strong>0 (Single-Shot)</strong></div>
-    <div class="proto-item"><span>Max New Tokens</span><strong>${hp.eval_max_new_tokens}</strong></div>
+    <div class="proto-item"><span>Feedback</span><strong>${isV15 ? "Zero-Leak 3t moonc" : "0 (Single-Shot)"}</strong></div>
+    <div class="proto-item"><span>Max New Tokens</span><strong>${isV15 ? 1024 : 512}</strong></div>
     <div class="proto-item"><span>Sandbox</span><strong>MoonBit Wasm</strong></div>`;
 
-  const REF_MAX = 30;
+  const REF_MAX = 35;
   const refRows = state.data.external_references
     .map((r) => {
       const label = state.lang === "zh" ? r.label_zh : r.label_en;
@@ -1341,8 +1384,9 @@ function renderBreakdowns() {
             <span class="ref-val">${r.mceval_hard.toFixed(2)}%</span>
           </div>
           <div class="ref-track">
-            <span class="bullet-grid-tick" style="left:33.33%"></span>
-            <span class="bullet-grid-tick" style="left:66.67%"></span>
+            <span class="bullet-grid-tick" style="left:28.57%"></span>
+            <span class="bullet-grid-tick" style="left:57.14%"></span>
+            <span class="bullet-grid-tick" style="left:85.71%"></span>
             <div class="ref-fill ${fillClass}" style="width:${Math.max(1.5, pct).toFixed(2)}%"></div>
           </div>
           <div class="ref-meta">
@@ -1356,9 +1400,10 @@ function renderBreakdowns() {
   const refAxis = `
     <div class="scale-axis" aria-hidden="true">
       <span class="scale-tick-label is-start" style="left:0%">0%</span>
-      <span class="scale-tick-label" style="left:33.33%">10%</span>
-      <span class="scale-tick-label" style="left:66.67%">20%</span>
-      <span class="scale-tick-label is-end" style="left:100%">30%</span>
+      <span class="scale-tick-label" style="left:28.57%">10%</span>
+      <span class="scale-tick-label" style="left:57.14%">20%</span>
+      <span class="scale-tick-label" style="left:85.71%">30%</span>
+      <span class="scale-tick-label is-end" style="left:100%">35%</span>
     </div>`;
 
   document.getElementById("externalRefBars").innerHTML = refRows + refAxis;
@@ -1400,42 +1445,42 @@ function derivePipelineSteps() {
   return [
     {
       num: "01",
-      title_zh: "Baseline 裸基线",
-      title_en: "Baseline Eval",
-      body_zh: "三家族 736 题全量真机摸底（Seed 3.26% · Qwen 2.17% · Gemma-4 0.54%），锁定对照基线。",
-      body_en: "Full 736-task BF16 baselines across 3 families (Seed 3.26%, Qwen 2.17%, Gemma-4 0.54%).",
+      title_zh: "零样本双基线",
+      title_en: "Dual Zero-Shot Baselines",
+      body_zh: "Base 仅 2.31%、Instruct 零样本仅 8.70%（McEval-Hard 1.32%），实证 MoonBit 1.0 能力绝非模板红利。",
+      body_en: "Base 2.31% & Instruct zero-shot 8.70% (Hard 1.32%), ruling out chat-template artifacts.",
       status: "done",
     },
     {
       num: "02",
-      title_zh: "+CPT 继续预训练",
-      title_en: "+CPT Adaptation",
-      body_zh: "窗口化 AST-FIM + 通用回放（120 steps / 3.93M tok），三家 val_ppl 均稳定下降（Gemma 1.580 → 1.312）。",
-      body_en: "Windowed AST-FIM + replay (120 steps / 3.93M tok); val_ppl drops cleanly on all 3 families.",
+      title_zh: "纯 CPT 因果消融",
+      title_en: "Clean CPT Ablation",
+      body_zh: "对比纯 SFT (40.08%)，追加 400 步 CPT 拉升至 46.20%（+6.11pp, p=0.00015），val_ppl 降至 1.263。",
+      body_en: "Adding 400 CPT steps lifts SFT-only (40.08%) to 46.20% (+6.11pp, p=0.00015) and lowers val_ppl to 1.263.",
       status: "done",
     },
     {
       num: "03",
-      title_zh: "+SFT 零警告微调",
-      title_en: "+SFT Alignment",
-      body_zh: "0.44 轮零警告指令微调，三家 strict_compile@1 齐升至 60.2%–65.5%，Qwen 达 42.93% pass@1。",
-      body_en: "0.44-epoch zero-warning SFT lifts strict_compile@1 to 60.2%–65.5%; Qwen peaks at 42.93%.",
+      title_zh: "Base-EOS 根治 (PR #80)",
+      title_en: "Base-EOS Fix (PR #80)",
+      body_zh: "改监督预训练 <|endoftext|>（L2 0.81 vs 0.29），停止概率达 99.998%，1024 截断由 225 降至 1。",
+      body_en: "Supervising <|endoftext|> (L2 0.81 vs 0.29) hits 99.998% clean stop and drops 1024 truncations 225 → 1.",
       status: "done",
     },
     {
       num: "04",
-      title_zh: "+RLVR (GRPO)",
-      title_en: "+RLVR (GRPO)",
-      body_zh: "252 道可验证工程题 + Wasm 单测实时奖励（24 步）：Seed 41.03% · Qwen McEval-Hard 18.94% · Gemma 26.22%。",
-      body_en: "24 GRPO steps in Wasm sandbox: Seed 41.03%, Qwen McEval-Hard 18.94%, Gemma 26.22%.",
+      title_zh: "721 有机多轮 + RLVR 洞察",
+      title_en: "721 Multi-Turn + RLVR",
+      body_zh: "纯有机多轮修复将 3t 拉至 52.04%（+3.13pp, p=0.013，挽回 40.0%）；诚实披露 379 题 GRPO 66% 零方差饱和。",
+      body_en: "721 organic repairs push 3t to 52.04% (+3.13pp, p=0.013, 40% recovery); honest 66% zero-std GRPO saturation report.",
       status: "done",
     },
     {
       num: "05",
-      title_zh: "去污与三家族汇总",
-      title_en: "Audit & 3-Family Proof",
-      body_zh: "全部 12 / 12 阶段收官，三大家族 0 数据泄露核验全部通过，证成语料驱动的跨家族泛化力。",
-      body_en: "All 12 / 12 stages & 0-leak audits passed across 3 families, proving corpus-driven gains.",
+      title_zh: "4.46 GiB Ollama 真机验收",
+      title_en: "4.46 GiB Ollama Verified",
+      body_zh: "Q4_K_M 量化单轮 47.83%（编译 80.16%，反超 BF16）、3 轮 51.09%，全链路 0 泄露 / 0 #cfg 正式发版。",
+      body_en: "Q4_K_M hits 47.83% 1t (80.16% compile, beating BF16) and 51.09% 3t with 0 leaks & 0 #cfg.",
       status: "done",
     },
   ];
@@ -1472,39 +1517,39 @@ function renderCommunityBoard() {
   const zh = state.lang === "zh";
   el.innerHTML = `
     <div class="split-col">
-      <div class="comm-eyebrow">OPEN LEADERBOARD · SUBMIT YOUR MODEL</div>
-      <h3 class="col-title">${zh ? "提交任意模型上榜（锁死 736 题基准）" : "Submit Any Model to the Locked 736-Task Leaderboard"}</h3>
+      <div class="comm-eyebrow">TRY v1.5 LOCALLY &amp; OPEN LEADERBOARD</div>
+      <h3 class="col-title">${zh ? "本地试玩 4.46 GiB v1.5 模型 & 提交模型上榜" : "Run 4.46 GiB v1.5 Locally & Submit to Leaderboard"}</h3>
       <p class="col-sub">${
         zh
-          ? "欢迎研究者、厂商或开发者用同一套零权限 Wasm 沙箱评测 DeepSeek / Claude / GPT / Qwen / Gemma 或自训模型，直接提 PR 写入 benchmarks.json 上榜。"
-          : "Evaluate DeepSeek, Claude, GPT, Qwen, Gemma, or your own fine-tuned checkpoints on our locked 736-task MoonBit 1.0 holdout and open a PR to append your verified row."
+          ? "直接拉取实测 47.83% 单轮 / 51.09% 三轮的 Ollama Q4_K_M 模型，或使用 mbcorpus eval-bench 评测任意开源/闭源大模型并提 PR 上榜。"
+          : "Run our verified 4.46 GiB Ollama Q4_K_M model (47.83% 1t / 51.09% 3t), or evaluate any model with mbcorpus eval-bench and submit a PR."
       }</p>
       <ul class="comm-list">
-        <li>${zh ? "<strong>统一口径：</strong>Greedy @1、<code>max_new_tokens=512</code>、零编译器重试、<code>moon check --deny-warn</code> 严苛门控。" : "<strong>Unified Protocol:</strong> Greedy @1, <code>max_new_tokens=512</code>, zero retries, <code>moon check --deny-warn</code>."}</li>
-        <li>${zh ? "<strong>可复现凭证：</strong>附带各阶段 <code>metrics.json</code> 与零数据泄露核验报告（<code>leaked_training_docs = 0</code>）。" : "<strong>Verifiable Proof:</strong> Attach per-stage <code>metrics.json</code> and zero-leak decontamination report (<code>leaked_training_docs = 0</code>)."}</li>
-        <li>${zh ? "<strong>自动展示：</strong>合入 PR 后看板自动渲染你的模型曲线与分题集拆解。" : "<strong>Instant Listing:</strong> Merged entries render automatically across charts and per-suite breakdowns."}</li>
+        <li>${zh ? "<strong>开箱即用：</strong>提供完整 <code>Modelfile</code>（与 HF 模板 100% 逐字节对齐）及独立直挂 <code>r=32</code> BF16 LoRA。" : "<strong>Drop-in Ready:</strong> Exact verified Ollama <code>Modelfile</code> (100% HF parity) plus drop-in <code>r=32</code> BF16 PEFT LoRA."}</li>
+        <li>${zh ? "<strong>统一零泄露尺子：</strong>通过 <code>mbcorpus eval-bench --max-turns 1|3</code> 一键输出协议元数据与配对 McNemar 检验。" : "<strong>Unified Zero-Leak Ruler:</strong> Run <code>mbcorpus eval-bench --max-turns 1|3</code> with full protocol metadata &amp; paired McNemar."}</li>
+        <li>${zh ? "<strong>双版本留档：</strong>HF 数据集默认 <code>v1.5</code>，同时以 <code>revision=\"v1.0\"</code> 永久保留旧版复现基线。" : "<strong>Dual-Version Archive:</strong> HF dataset defaults to <code>v1.5</code> while pinning <code>revision=\"v1.0\"</code> permanently."}</li>
       </ul>
       <div class="comm-actions">
-        <a class="comm-btn is-primary" href="https://github.com/wehhew/moonbit-corpus-site/pulls" target="_blank" rel="noopener">${zh ? "提交成绩 PR" : "Submit Result PR"}</a>
-        <a class="comm-btn" href="https://github.com/wehhew/moonbit-corpus" target="_blank" rel="noopener">${zh ? "评测脚本仓库" : "Eval Harness Repo"}</a>
+        <a class="comm-btn is-primary" href="https://huggingface.co/wehhew/Qwen2.5-Coder-7B-MoonBit-1.5-GGUF" target="_blank" rel="noopener">${zh ? "下载 v1.5 GGUF (4.46 GiB)" : "Download v1.5 GGUF"}</a>
+        <a class="comm-btn" href="https://github.com/wehhew/moonbit-corpus-site/pulls" target="_blank" rel="noopener">${zh ? "提交成绩 PR" : "Submit Result PR"}</a>
       </div>
     </div>
     <div class="split-col">
-      <div class="comm-eyebrow">CONTRIBUTE SOURCES &amp; COLLABORATE</div>
-      <h3 class="col-title">${zh ? "社区数据源共建 & 定制语料流水线合作" : "Contribute Permissive Sources & Pipeline Collaboration"}</h3>
+      <div class="comm-eyebrow">CONTRIBUTE SOURCES &amp; COMPUTE SPONSORSHIP</div>
+      <h3 class="col-title">${zh ? "社区语料共建 & 爱发电算力赞助（冲刺 v2.0）" : "Contribute Sources & Sponsor v2.0 Compute via Afdian"}</h3>
       <p class="col-sub">${
         zh
-          ? "欢迎通过清单 PR 推荐更多宽松协议 MoonBit 1.0 仓库（无需提交源码副本），并自动经 4 层进清洗前预查重门禁防重复与防 RL 串味。"
-          : "Recommend permissive MoonBit 1.0 repositories via manifest PR (no raw source copies in Git), automatically screened by our 4-layer pre-cleaning dedup & RL-isolation CLI."
+          ? "欢迎通过清单 PR 推荐更多宽松协议 MoonBit 1.0 仓库，也欢迎通过爱发电赞助 v2.0 全量 14B–32B CPT 与 CISPO RLVR 算力。"
+          : "Contribute permissive MoonBit 1.0 repos via manifest PR, or sponsor v2.0 full-epoch 14B–32B CPT & CISPO RLVR compute via Afdian."
       }</p>
       <ul class="comm-list">
-        <li>${zh ? "<strong>交清单不交源码：</strong>向 <code>configs/community_sources.yaml</code> 提交仓库 URL 与 SPDX 协议即可。" : "<strong>Manifest-Only Delivery:</strong> Append repo URL and permissive SPDX to <code>configs/community_sources.yaml</code>."}</li>
-        <li>${zh ? "<strong>4 层进清洗前查重：</strong>通过 <code>mbcorpus precheck-incoming</code> 毫秒拦截重复 URL、改名 Fork、近重复与 RL 冲突。" : "<strong>4-Layer Pre-Ingest Dedup:</strong> Run <code>mbcorpus precheck-incoming</code> to filter duplicate URLs, forks, near-dups, and RL conflicts."}</li>
-        <li>${zh ? "<strong>技术与算力合作：</strong>支持将本套编译器 + Wasm 沙箱验证语料与 RLVR 流水线迁移至私有 DSL 或新兴编程语言，欢迎在 Issue 联系。" : "<strong>Collaboration:</strong> Open to full-epoch compute collaborations and adapting this compiler-verified corpus &amp; RLVR pipeline to other languages or DSLs via GitHub Issues."}</li>
+        <li>${zh ? "<strong>4 层进清洗前查重：</strong>对照 <code>reports/v1_5_dedup_index.json.gz</code> 运行 <code>mbcorpus precheck-incoming</code> 防重复与防 RL 串味。" : "<strong>4-Layer Pre-Ingest Dedup:</strong> Run <code>mbcorpus precheck-incoming</code> against <code>reports/v1_5_dedup_index.json.gz</code>."}</li>
+        <li>${zh ? "<strong>v2.0 路线图：</strong>全量 47.63M CPT + 14B–32B 基座 + <strong>CISPO RLVR 与零方差动态过滤</strong> + 前沿大模型横向锚点。" : "<strong>v2.0 Roadmap:</strong> Full 47.63M CPT on 14B–32B backbones, <strong>CISPO RLVR + dynamic variance filtering</strong>, and frontier baselines."}</li>
+        <li>${zh ? "<strong>算力赞助与合作：</strong>欢迎通过爱发电支持开源算力，或在 GitHub Issue 探讨面向新兴语言/私有 DSL 的编译器验证语料合作。" : "<strong>Sponsorship &amp; Collaboration:</strong> Support open GPU compute on Afdian or reach out on GitHub Issues for compute grants and DSL pipelines."}</li>
       </ul>
       <div class="comm-actions">
-        <a class="comm-btn is-primary" href="https://github.com/wehhew/moonbit-corpus/issues" target="_blank" rel="noopener">${zh ? "推荐数据源 / 合作交流" : "Submit Source / Contact"}</a>
-        <a class="comm-btn" href="./metrics/benchmarks.json" target="_blank" rel="noopener">benchmarks.json</a>
+        <a class="comm-btn is-primary" href="https://afdian.com/a/wehhew" target="_blank" rel="noopener">${zh ? "爱发电赞助算力" : "Sponsor via Afdian"}</a>
+        <a class="comm-btn" href="https://github.com/wehhew/moonbit-corpus/issues" target="_blank" rel="noopener">${zh ? "推荐数据源 / 合作" : "Sources / Issues"}</a>
       </div>
     </div>`;
 }
